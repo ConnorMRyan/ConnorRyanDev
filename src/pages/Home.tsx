@@ -25,6 +25,13 @@ const projects: Project[] = [
     link: 'See the results',
   },
   {
+    name: 'NigiriMon',
+    text: 'A creature battle game you can play here. Its engine began in 2020 as a Java command-line game, and the TypeScript port is tested against the original.',
+    tech: 'Java, TypeScript, React',
+    href: '/nigirimon/',
+    link: 'Play it',
+  },
+  {
     name: 'ProjectNadir',
     text: 'Benchmarks 17 optimizers, from plain gradient descent to CMA-ES, on 19 classic test functions and records how close each one gets to the true minimum.',
     tech: 'Python, SciPy, Nevergrad',

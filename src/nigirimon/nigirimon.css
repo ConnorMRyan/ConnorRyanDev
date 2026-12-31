@@ -1,0 +1,88 @@
+.nigiri { background: var(--yellow); padding: clamp(20px, 3vw, 40px) var(--gutter) clamp(32px, 5vw, 64px); }
+.nigiri .intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin-bottom: 20px; }
+.nigiri .intro p { margin: 0; font-size: 1.15rem; }
+.nigiri :focus-visible { outline-color: var(--blue); }
+.nigiri button { border-radius: 10px; }
+.nigiri button:disabled { cursor: default; }
+.nigiri .go { background: var(--blue); border-color: var(--blue); color: #fff; }
+.nigiri .go:hover:enabled { background: #174cb0; }
+.nigiri .go:disabled { background: #fff; border-color: var(--ink); color: var(--muted); }
+.game { scroll-margin-top: 12px; }
+.sprite { display: block; width: 100%; }
+
+.type { font-style: normal; font-size: 0.82rem; font-weight: 600; line-height: 1.5; padding: 0 8px; border-radius: 99px; background: #dfe3ec; color: var(--ink); display: inline-block; }
+.types { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.type.fire { background: #ffb199; } .type.water { background: #a9ccff; } .type.electric { background: #ffe27a; }
+.type.grass { background: #bfe39a; } .type.ice { background: #bdeef2; } .type.fighting { background: #f3b48c; }
+.type.poison { background: #e0b8ea; } .type.ground { background: #e6cf9c; } .type.flying { background: #cfdcff; }
+.type.psychic { background: #ffc0d3; } .type.rock { background: #d8cdb0; } .type.ghost { background: #cdbdf0; }
+.type.dragon { background: #ff9fae; }
+
+.roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.roster button { width: 100%; height: 100%; padding: 10px 10px 14px; border-color: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.05rem; }
+.roster button > span:not(.types) { font-weight: 400; font-size: 0.95rem; }
+.roster .types { justify-content: center; margin-top: 4px; }
+.roster button:hover:enabled { border-color: var(--ink); background: #fff; }
+.roster button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.roster button[aria-pressed='true']:hover { background: var(--ink); }
+.roster button:disabled { background: #ffe9ad; }
+.roster .sprite { max-width: 130px; }
+.tray { position: sticky; bottom: 0; background: var(--yellow); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 14px 0; }
+.tray p { margin: 0; }
+.tray div { display: flex; gap: 10px; }
+
+.arena { background: var(--ink); border-radius: 18px; padding: clamp(10px, 1.6vw, 18px); color: #fff; }
+.scene { position: relative; overflow: hidden; border-radius: 10px; height: clamp(330px, 44vw, 430px); background: linear-gradient(#2f6fe4 0 46%, #d99a5b 46% 48%, #c27f42 48%); color: var(--ink); }
+.noren { position: absolute; inset: 0 0 auto; height: 13%; display: flex; gap: 5px; border-top: 7px solid var(--ink); }
+.noren i { flex: 1; background: var(--red); border-radius: 0 0 5px 5px; }
+.noren i:nth-child(odd) { background: #fff; }
+.fighter { position: absolute; inset-inline: 0; height: 50%; }
+.fighter.foe { top: 11%; }
+.fighter.player { bottom: 6%; }
+.plate { position: absolute; bottom: 0; width: clamp(140px, 27%, 260px); }
+.foe .plate { right: 7%; width: clamp(120px, 22%, 210px); }
+.player .plate { left: 6%; }
+.plate::before { content: ''; position: absolute; left: -9%; right: -9%; bottom: -5%; height: 34%; border-radius: 50%; background: #fff; box-shadow: 0 7px 0 #cfd6e6, 0 14px 0 rgb(17 24 43 / 0.22); }
+.body { position: relative; animation: arrive 0.3s ease-out; }
+.body.hit { animation: shake 0.35s linear; }
+.body.down { transform: translateY(12%) rotate(80deg) scale(0.7); opacity: 0.55; transition: 0.35s; }
+.status { position: absolute; background: #fff; border-radius: 10px; padding: 9px 13px; width: min(46%, 310px); }
+.foe .status { left: 4%; top: 16%; }
+.player .status { right: 4%; bottom: 8%; }
+.status p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 0.95rem; line-height: 1.4; }
+.status p b { font-size: 1.1rem; }
+.hp { height: 10px; margin: 6px 0; background: #d5dae6; border-radius: 9px; overflow: hidden; }
+.hp i { display: block; height: 100%; background: #2f9e58; transition: width 0.5s; }
+.hp .mid { background: #e59b00; }
+.hp .low { background: var(--red); }
+.left { margin-left: auto; display: inline-flex; gap: 4px; }
+.left i { width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
+.left .out { background: none; box-shadow: inset 0 0 0 2px #a9b1c4; }
+
+.arena .log { display: flex; align-items: center; width: 100%; min-height: 60px; background: none; border: 0; color: #fff; text-align: left; font-size: 1.15rem; padding: 6px 8px; }
+.arena .log:hover { background: none; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.choices button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 9px 14px; text-align: left; border-color: transparent; }
+.choices button b { font-size: 1.08rem; }
+.choices button span { font-weight: 400; }
+.choices button.go { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.choices button.go:hover:enabled { background: #ffd970; }
+.choices button:disabled, .extras button:disabled { opacity: 0.6; }
+.extras { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.extras button { background: none; color: #fff; border-color: #6f7a94; }
+.extras button:hover:enabled { background: #26304a; }
+
+@keyframes arrive { from { transform: translateY(-14px); opacity: 0; } }
+@keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+@media (max-width: 900px) { .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .roster button { padding: 8px 4px 10px; font-size: 0.98rem; }
+  .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .choices button { padding: 8px 10px; }
+  .scene { height: 370px; }
+  .status { width: 56%; padding: 8px 10px; }
+  .foe .plate { right: 5%; width: 112px; }
+  .player .plate { left: 5%; width: 124px; }
+}
+@media (prefers-reduced-motion: reduce) { .body, .body.hit { animation: none; } .hp i, .body.down { transition: none; } }
