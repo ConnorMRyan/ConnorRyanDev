@@ -1,7 +1,15 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
 
+// Each page is its own HTML file, so links work on any static host.
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      input: ['index.html', 'coffeeshop/index.html', 'redistricting/index.html'].map((p) =>
+        resolve(import.meta.dirname, p),
+      ),
+    },
+  },
 });
