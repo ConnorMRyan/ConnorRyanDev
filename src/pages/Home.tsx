@@ -1,5 +1,5 @@
 import DistrictMap from '../components/DistrictMap';
-import { GITHUB, LINKEDIN } from '../components/Layout';
+import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
 
 interface Project {
   name: string;
@@ -61,6 +61,7 @@ export default function Home() {
           <p className="actions">
             <a className="primary" href={GITHUB}>GitHub</a>
             <a href={LINKEDIN}>LinkedIn</a>
+            <a href={`mailto:${EMAIL}`}>Email</a>
           </p>
         </div>
         <div className="map-block">

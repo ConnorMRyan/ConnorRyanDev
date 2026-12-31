@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 export const GITHUB = 'https://github.com/ConnorMRyan';
 export const LINKEDIN = 'https://www.linkedin.com/in/connor-ryan-50637a183/';
+export const EMAIL = 'connor@connorryan.dev';
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -18,6 +19,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <footer>
         <h2>Get in touch</h2>
         <p>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <a href={GITHUB}>GitHub</a>
           <a href={LINKEDIN}>LinkedIn</a>
         </p>
