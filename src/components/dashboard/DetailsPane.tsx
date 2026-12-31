@@ -22,9 +22,9 @@ const DetailsPane: React.FC<DetailsPaneProps> = ({ agent, onSave }) => {
         <div>
           <h2 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Analysis Console</h2>
           <div className="bg-gray-900 rounded-lg p-4 font-mono text-[10px] text-green-400 space-y-2">
-            <p>> initializing_simulation...</p>
-            <p>> loading_marl_policies... OK</p>
-            <p>> environment_state: active</p>
+            <p>&gt; initializing_simulation...</p>
+            <p>&gt; loading_marl_policies... OK</p>
+            <p>&gt; environment_state: active</p>
             <div className="h-1 w-full bg-gray-800 rounded-full overflow-hidden">
               <div className="h-full bg-green-500 animate-[loading_2s_ease-in-out_infinite]" style={{ width: '65%' }}></div>
             </div>

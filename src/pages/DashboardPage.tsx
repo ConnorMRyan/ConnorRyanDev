@@ -57,7 +57,7 @@ const DashboardPage: React.FC = () => {
             {error ? (
               <div className="p-8 text-center text-red-600 font-medium">{error}</div>
             ) : (
-              <MainCanvas agents={storeAgents.length > 0 ? storeAgents : (fetchedAgents as any)} isLoading={loading} />
+              <MainCanvas agents={fetchedAgents} isLoading={loading} />
             )}
           </ErrorBoundary>
         </main>
