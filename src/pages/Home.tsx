@@ -52,7 +52,7 @@ export default function Home() {
           <p className="role">Backend &amp; AI/ML Engineer</p>
           <p>
             Mathematician turned software engineer focused on backend systems, reinforcement learning, and applied
-            optimization. Currently building Java/Spring and Python (FastAPI/Django) services.
+            optimization, with a toolkit of Java/Spring and Python (FastAPI/Django). Software engineer at JPMorgan Chase.
           </p>
           <p>
             Outside of work, I build RL agents, document-understanding pipelines, and occasionally demake things that
