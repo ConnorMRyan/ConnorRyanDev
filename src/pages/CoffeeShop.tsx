@@ -36,6 +36,10 @@ interface Group {
   open: number | 'slider' | 'adaptive';
   /** Agents copy one teacher at a time, and only if it pays off. */
   trust?: boolean;
+  /** Agents choose which advice to take by how those moves went for them. */
+  picky?: boolean;
+  /** A line on how the group works, in place of its openness. */
+  how?: string;
 }
 
 interface Scene {
@@ -100,8 +104,34 @@ const SCENES: Scene[] = [
     ),
   },
   {
+    id: 'picking-advice',
+    tab: '3. Picking advice',
+    title: 'Don’t listen less. Listen to what works for you.',
+    text: 'In bigger trap mazes, adaptive agents often get stuck. Whichever route is found first fills the group’s shared memory, and the half that it traps keep being sent back into it. Openness can only turn all advice up or down. These agents stay fully open and choose between tips instead: they ignore any move that has ever trapped them, and put the moves from their own latest way out first.',
+    groups: [
+      { name: 'Adaptive openness', open: 'adaptive', how: 'Agents change how much they listen' },
+      { name: 'Picking advice', open: 1, picky: true, how: 'Agents choose which tips to take' },
+    ],
+    traps: true,
+    controls: ['size'],
+    size: 17,
+    more: (
+      <details>
+        <summary>See the numbers</summary>
+        <p>
+          These are the last 50 of 600 rounds. In 20 runs of the 17 by 17 maze, 99.7% of the agents that pick their advice got out, compared
+          with 53% of adaptive agents. In 16 more runs at each of the 13 sizes, picking finished ahead or level at every one.
+        </p>
+        <p>
+          It isn’t perfect. In the mazes 19, 27 and 31 cells wide, 63% to 88% got out. Agents also never retry a tip that trapped them,
+          which would be a problem if the traps could move.
+        </p>
+      </details>
+    ),
+  },
+  {
     id: 'when-it-hurts',
-    tab: '3. When sharing hurts',
+    tab: '4. When sharing hurts',
     title: 'Advice that helps one agent can trap another',
     text: 'Here the sharing agents can’t adapt, and the perfect route for one is a dead end for its neighbor. You set their openness. Turn it up and they lead each other straight into traps. Turn it down and some of them recover. Then try a bigger maze, where agents on their own rarely get out and even flawed advice beats none.',
     groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
@@ -110,7 +140,7 @@ const SCENES: Scene[] = [
   },
   {
     id: 'who-to-trust',
-    tab: '4. Who to trust',
+    tab: '5. Who to trust',
     title: 'One agent starts lying. Who falls for it?',
     text: `At round ${LIAR_FROM}, one agent turns. It claims it gets out every time and passes off bad moves as the way to the exit. Agents that trust everyone follow it and forget what they knew. With earned trust, an agent copies one teacher at a time, only if that teacher claims to be doing better, and drops it if copying doesn’t pay off. By round ${LIAR_FROM} most of them know the way out, so they have no reason to listen.`,
     groups: [{ name: 'Trusting everyone', open: 'slider' }, { name: 'Earned trust', open: 'slider', trust: true }],
@@ -135,7 +165,7 @@ const SCENES: Scene[] = [
   },
   {
     id: 'build',
-    tab: '5. Build a maze',
+    tab: '6. Build a maze',
     title: 'Draw a maze and see who gets out',
     text: 'Now it’s your turn. Draw winding corridors, leave it wide open or start from a random maze, and see when sharing makes a difference.',
     groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
@@ -166,20 +196,21 @@ function Demo({ scene }: { scene: Scene }) {
   const sizes = traps ? TRAP_SIZES : SIZES;
   const adapting = groups.some((g) => g.open === 'adaptive');
 
-  const maze = ({ name, open, trust }: Group, track: (p: Population) => void, now: number, onAlone?: (p: Population) => void) => (
+  const maze = ({ name, open, trust, picky, how }: Group, track: (p: Population) => void, now: number, onAlone?: (p: Population) => void) => (
     <div>
       <h3>{name}</h3>
       {/* The first scene doesn't explain openness yet, so it describes the groups in words. */}
       <p>
-        {!controls.includes('openness')
+        {how ?? (!controls.includes('openness')
           ? open === 0 ? 'Each agent learns only from itself' : 'Agents learn from each other’s finds'
-          : open === 'adaptive' ? `Average openness now ${now.toFixed(2)}` : `Openness ${(open === 'slider' ? openness : open).toFixed(2)}`}
+          : open === 'adaptive' ? `Average openness now ${now.toFixed(2)}` : `Openness ${(open === 'slider' ? openness : open).toFixed(2)}`)}
       </p>
       <Mazes
         openness={open === 'adaptive' ? 1 : open === 'slider' ? openness : open}
         adaptive={open === 'adaptive'}
         traps={traps}
-        bars={adapting}
+        picky={picky}
+        bars={adapting && controls.includes('openness')}
         liarFrom={scene.liar ? LIAR_FROM : undefined}
         trust={trust}
         size={size}

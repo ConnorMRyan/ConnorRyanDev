@@ -190,12 +190,16 @@ const CUT = 0.5;
 const LEAST_OPEN = 0.02;
 /** ...and opens up a little each round while it fails more often than it succeeds. */
 const REOPEN = 0.01;
+/** How much more a picky agent values advice that matches its own latest way out. */
+const WORKED = 4;
 
 interface Options {
   size?: number;
   traps?: boolean;
   /** Each agent sets its own openness, starting fully open. */
   adaptive?: boolean;
+  /** Each agent puts advice that matches its latest way out first, and ignores advice to make a move that ever trapped it. */
+  picky?: boolean;
   /** From this round on, the last agent claims it always gets out, and shares bad moves as if each one led to the exit. */
   liarFrom?: number;
   /** Agents copy one teacher at a time, and only trust those that copying has paid off with. */
@@ -218,6 +222,11 @@ export class Population {
   private readonly success = Array<number>(AGENTS).fill(0);
   private letDown = Array<boolean>(AGENTS).fill(false);
   private out = Array<boolean>(AGENTS).fill(false);
+  private readonly picky: boolean;
+  /** For each picky agent, its moves this round, those of its latest round that reached the exit, and those that trapped it. */
+  private readonly tried = Array.from({ length: AGENTS }, () => new Set<number>());
+  private readonly worked = Array.from({ length: AGENTS }, () => new Set<number>());
+  private readonly deadly = Array.from({ length: AGENTS }, () => new Set<number>());
   private readonly random: () => number;
   private reached = Array<boolean>(AGENTS).fill(false);
   private pool: Experience[] = [];
@@ -232,7 +241,7 @@ export class Population {
   readonly maxSteps: number;
 
   constructor(openness: number, random: () => number = Math.random, options: Options = {}) {
-    const { traps = false, adaptive = false, liarFrom = Infinity, trust = false, custom } = options;
+    const { traps = false, adaptive = false, picky = false, liarFrom = Infinity, trust = false, custom } = options;
     const size = custom?.size ?? options.size ?? DEFAULT_SIZE;
     const cells = size * size;
     this.maze = custom ?? (traps ? trapMaze(size) : maze(size));
@@ -240,6 +249,7 @@ export class Population {
     this.goal = cells - 1;
     this.maxSteps = custom ? drawnStepLimit(custom) : stepLimit(this.maze);
     this.adaptive = adaptive;
+    this.picky = picky;
     this.open = Array<number>(AGENTS).fill(adaptive ? 1 : openness);
     this.random = random;
     this.liarFrom = liarFrom;
@@ -304,6 +314,10 @@ export class Population {
       e.surprise = Math.abs(error);
       if (trapped && error < -LET_DOWN) this.letDown[n] = true;
       if (e.surprise > 0.01) this.pool.push(e);
+      if (this.picky) {
+        this.tried[n].add(s * 4 + a);
+        if (trapped) this.deadly[n].add(s * 4 + a);
+      }
       this.at[n] = next;
       this.reached[n] = won;
       this.out[n] = e.last;
@@ -322,9 +336,13 @@ export class Population {
     const claims = this.success.slice();
     for (let n = 0; n < taking; n++) {
       if (this.adaptive) this.adapt(n);
+      if (this.picky) {
+        if (this.reached[n]) [this.worked[n], this.tried[n]] = [this.tried[n], this.worked[n]];
+        this.tried[n].clear();
+      }
       if (!this.open[n]) continue;
       const teacher = this.earned?.teacher(n, claims);
-      const from = teacher === undefined ? this.pool : this.pool.filter((e) => e.from === teacher);
+      const from = teacher !== undefined ? this.pool.filter((e) => e.from === teacher) : this.picky ? this.favored(n) : this.pool;
       for (const e of from.slice(0, LESSONS)) if (e.from !== n) this.learn(n, e, LEARNING_RATE * this.open[n]);
     }
     // Each agent keeps its own best finds on offer when trust decides who to copy.
@@ -341,6 +359,12 @@ export class Population {
     this.letDown = Array<boolean>(AGENTS).fill(false);
     this.at.fill(0);
     this.step = 0;
+  }
+
+  /** The pool as a picky agent ranks it: moves from its latest way out first, and none that ever trapped it. */
+  private favored(n: number): Experience[] {
+    const weight = (e: Experience) => e.surprise * (this.worked[n].has(e.s * 4 + e.a) ? WORKED : 1);
+    return this.pool.filter((e) => !this.deadly[n].has(e.s * 4 + e.a)).sort((x, y) => weight(y) - weight(x));
   }
 
   private adapt(n: number) {

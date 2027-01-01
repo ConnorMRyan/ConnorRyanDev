@@ -24,6 +24,8 @@ interface Props {
   traps?: boolean;
   /** Let each agent set its own openness. */
   adaptive?: boolean;
+  /** Agents favor advice that has worked for them, and ignore moves that trapped them. */
+  picky?: boolean;
   /** The last agent starts lying at this round. */
   liarFrom?: number;
   /** Agents copy one teacher at a time, and only if it pays off. */
@@ -37,7 +39,7 @@ interface Props {
 }
 
 /** Eight agents, each in its own copy of the maze. Cells fill in as an agent learns they lead to the exit. */
-export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, custom, traps = false, adaptive = false, bars = false, liarFrom, trust = false, restartKey, onEpisode, onAlone }: Props) {
+export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, custom, traps = false, adaptive = false, picky = false, bars = false, liarFrom, trust = false, restartKey, onEpisode, onAlone }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const population = useRef<Population | null>(null);
   const alone = useRef<Population | null>(null);
@@ -112,12 +114,12 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
   };
 
   useEffect(() => {
-    population.current = new Population(openness, Math.random, { size, traps, adaptive, custom, liarFrom, trust });
+    population.current = new Population(openness, Math.random, { size, traps, adaptive, picky, custom, liarFrom, trust });
     alone.current = onAlone ? new Population(0, Math.random, { size, traps, custom }) : null;
     if (alone.current) onAlone!(alone.current);
     report();
     draw();
-  }, [restartKey, size, traps, adaptive, custom, liarFrom, trust]);
+  }, [restartKey, size, traps, adaptive, picky, custom, liarFrom, trust]);
   useEffect(() => {
     population.current!.openness = openness;
   }, [openness]);

@@ -146,6 +146,20 @@ test('with traps, agents that adapt beat agents that trust everything', () => {
   assert.ok(late(0.5, false) < 0.6);
 });
 
+test('agents that pick their advice all get out of a maze where adapting leaves half of them stuck', () => {
+  const late = (options: { adaptive?: boolean; picky?: boolean }) => {
+    let sum = 0;
+    for (const seed of [201, 202, 203, 204]) {
+      const p = new Population(1, mulberry32(seed), { size: 17, traps: true, ...options });
+      while (p.history.length < 600) p.tick();
+      sum += p.history.slice(-50).reduce((a, b) => a + b) / 50;
+    }
+    return sum / 4;
+  };
+  assert.ok(late({ picky: true }) > 0.95);
+  assert.ok(late({ adaptive: true }) < 0.7);
+});
+
 test('a liar ruins a group that trusts everyone, but not one where trust is earned', () => {
   const after = (trust: boolean) => {
     let sum = 0;

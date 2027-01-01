@@ -352,8 +352,8 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
   .race .surface { height: 88vw; max-height: 60svh; }
 }
 @media (max-width: 600px) {
-  .tabs { gap: 3px; padding: 0; }
-  .cafe .tabs button { flex: 1; padding: 8px 6px; font-size: 0.95rem; line-height: 1.2; }
+  .tabs { gap: 3px; padding: 0; flex-wrap: wrap; }
+  .cafe .tabs button { flex: 1 0 30%; padding: 8px 6px; font-size: 0.95rem; line-height: 1.2; }
   .pair, .builder { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .builder canvas { max-width: 300px; }
   .wide-only { display: none !important; }
