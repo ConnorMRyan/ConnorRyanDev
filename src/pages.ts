@@ -38,6 +38,11 @@ export const PAGES = [
     description: 'A PDF you can measure. See an engine pull the geometry out of a blueprint, read its scale and spot what changed.',
   },
   {
+    path: '/zetastar/',
+    title: 'ZetaStar | Connor Ryan',
+    description: 'Watch a StarCraft II bot come back from behind and beat the VeryHard AI, replayed from the real game.',
+  },
+  {
     path: '/notes/',
     title: 'Engineering notes | Connor Ryan',
     description: 'The detective work behind the projects: three hard problems, the evidence and the fixes.',

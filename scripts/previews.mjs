@@ -13,6 +13,7 @@ const CARDS = [
   { id: 'dooom', path: '/dooom/', pick: '.screen canvas', wait: 4000, title: 'DOOOM', text: 'A shooter with no image files. Play it in your browser.', bg: '#2a0c07', ink: '#fff' },
   { id: 'nigirimon', path: '/nigirimon/', pick: '.roster', wait: 800, title: 'NigiriMon', text: 'Sushi with opinions', bg: '#ffc93c', ink: '#11182b', size: 82 },
   { id: 'blueprints', path: '/blueprints/', pick: '.plan', wait: 3500, title: 'A PDF you can measure', text: 'BluePrints reads drawings as geometry', bg: '#123a8c', ink: '#fff', size: 72, fit: 'contain' },
+  { id: 'zetastar', path: '/zetastar/', pick: '.battle', wait: 12000, title: 'Outgunned, then unstoppable', text: 'A StarCraft II bot’s comeback win', bg: '#11182b', ink: '#fff', size: 64, fit: 'contain' },
 ];
 
 const browser = await chromium.launch();

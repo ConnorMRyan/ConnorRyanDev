@@ -13,6 +13,7 @@ import Compactness from './pages/notes/Compactness';
 import NearMisses from './pages/notes/NearMisses';
 import Notes from './pages/Notes';
 import Redistricting from './pages/Redistricting';
+import ZetaStar from './pages/ZetaStar';
 
 export { PAGES, SITE } from './pages';
 
@@ -24,6 +25,7 @@ const components: Record<PagePath, ComponentType> = {
   '/dooom/': Dooom,
   '/nigirimon/': NigiriMon,
   '/blueprints/': Blueprints,
+  '/zetastar/': ZetaStar,
   '/notes/': Notes,
   '/notes/compactness/': Compactness,
   '/notes/near-misses/': NearMisses,

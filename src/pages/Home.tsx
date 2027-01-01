@@ -4,6 +4,7 @@ import LiveMap from '../components/LiveMap';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
 import { NOTES } from './Notes';
 import Mazes from '../components/Mazes';
+import Battle, { END } from '../components/Battle';
 import Plan from '../components/Plan';
 import Surface from '../components/Surface';
 import { LANDSCAPES } from '../live/optimizers';
@@ -11,12 +12,6 @@ import { useMotion } from '../live/useLoop';
 import Sprite from '../nigirimon/Sprite';
 
 const more = [
-  {
-    name: 'ZetaStar',
-    text: 'A StarCraft II bot that scouts its opponent, adapts its strategy and runs an entire economy and army on its own. It already has wins against the game’s built-in VeryHard AI.',
-    tech: 'Python, python-sc2',
-    href: `${GITHUB}/ZetaStar`,
-  },
   {
     name: 'Collatz paper',
     text: '“Structural Bounds, Entropic Collapse, and Transcendence in the Collatz Process”, 2025.',
@@ -27,6 +22,7 @@ const more = [
 export default function Home() {
   const [motion, toggleMotion] = useMotion();
   const [round, setRound] = useState(0);
+  const [game, setGame] = useState(375);
 
   return (
     <>
@@ -108,6 +104,18 @@ export default function Home() {
             </div>
           </article>
 
+          <article className="tile ink full flip">
+            <Battle t={game} playing={motion} onTime={(t) => setGame(t >= END ? 375 : t)} />
+            <div>
+              <h3><a href="/zetastar/">ZetaStar</a></h3>
+              <p>
+                A StarCraft II bot that scouts its opponent, adapts its strategy and runs an entire economy and army on its own.
+                Here it is in yellow, outgunned at first, on its way to beating the game’s VeryHard AI.
+              </p>
+              <p className="tech">Python, python-sc2</p>
+            </div>
+          </article>
+
           <article className="tile print full">
             <Plan />
             <div>
@@ -139,7 +147,7 @@ export default function Home() {
         <ul>
           {more.map((p) => (
             <li key={p.name}>
-              <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
+              <h3>{p.name}</h3>
               <p>{p.text}</p>
               <p className="tech">{p.tech}</p>
             </li>
