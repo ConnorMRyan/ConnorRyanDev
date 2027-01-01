@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { frameAtTick, timeLabel, type Replay } from '../src/live/kilnrunReplay.ts';
+import { frameAtTick, smoothFrame, timeLabel, type Replay } from '../src/live/kilnrunReplay.ts';
 import { KilnrunGame } from '../src/live/kilnrunGame.ts';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/kilnrun-replay.json', import.meta.url), 'utf8')) as Replay;
@@ -58,4 +58,14 @@ test('the browser player can move in at least one direction from every nontermin
     });
     assert.ok(moved, `${run.policy} tick ${f.tick}`);
   }
+});
+
+test('smooth playback passes through every recorded position and stays between them', () => {
+  const run = data.runs[0];
+  run.frames.slice(0, -1).forEach((f, i) => {
+    assert.deepEqual(smoothFrame(run, f.tick), f);
+    const next = run.frames[i + 1];
+    const mid = smoothFrame(run, (f.tick + next.tick) / 2).player[0];
+    assert.ok(Math.abs(mid - (f.player[0] + next.player[0]) / 2) < 1e-9);
+  });
 });

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Frame, Replay } from '../live/kilnrunReplay';
-import { timeLabel } from '../live/kilnrunReplay';
 import { KilnrunGame } from '../live/kilnrunGame';
 import { useLoop } from '../live/useLoop';
+import { Hud } from './KilnrunReplay';
 import KilnrunRoom, { palette } from './KilnrunRoom';
 
 type Held = 'moveUp' | 'moveLeft' | 'moveDown' | 'moveRight' | 'shootUp' | 'shootLeft' | 'shootDown' | 'shootRight';
@@ -109,7 +109,6 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
     onContextMenu: (e: { preventDefault(): void }) => e.preventDefault(),
   });
 
-  const [, , hp, maxHp] = frame.player;
   const heading = phase === 'clear' ? 'Room cleared!'
     : phase === 'death' ? 'You fell in battle'
     : phase === 'timeout' ? 'Time limit reached'
@@ -119,7 +118,7 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
 
   return (
     <div
-      className="kilnrun-play"
+      className="kiln-play"
       ref={stage}
       tabIndex={0}
       role="region"
@@ -130,47 +129,42 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
         if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget as Node)) pause();
       }}
     >
-      <div className="kilnrun-play-head">
-        <div><p className="eyebrow">{handoff ? `Taken over from ${origin.toLowerCase()}` : 'Fresh room'}</p><h3>{heading}</h3></div>
-        <button type="button" onClick={onBack}>Back to replays</button>
-      </div>
-      <div className="kilnrun-play-room" ref={room}>
+      <div className="kiln-stage" ref={room}>
         <KilnrunRoom replay={replay} frame={frame} color={palette.player} id="human" label="your playable room" />
         {!running && (
-          <div className="kilnrun-play-message" role="status">
+          <div className="kiln-message" role="status">
             <strong>{heading}</strong>
             {phase === 'playing' ? (
-              <button type="button" onClick={begin}>{started ? 'Resume game' : 'Start playing'}</button>
+              <button type="button" className="go" onClick={begin}>{started ? 'Resume' : 'Start playing'}</button>
             ) : (
-              <button type="button" onClick={fresh}>Try a fresh run</button>
+              <button type="button" className="go" onClick={fresh}>Try again</button>
             )}
           </div>
         )}
       </div>
-      <div className="kilnrun-board-foot kilnrun-hud">
-        <span>Health <b>{hp / 2}/{maxHp / 2}</b></span>
-        <span>Enemies <b>{frame.enemies.length}</b></span>
-        <span>Time <b>{timeLabel(frame.tick, replay.ticksPerSecond)}</b></span>
-      </div>
-      <div className="kilnrun-human-controls">
-        {(['move', 'shoot'] as const).map((mode) => (
-          <fieldset key={mode} className="kilnrun-dpad">
-            <legend>{mode === 'move' ? 'Move (WASD)' : 'Shoot (arrow keys)'}</legend>
-            {directions.map(([dir, symbol]) => (
-              <button type="button" key={dir} disabled={phase !== 'playing' || (started && !active)}
-                aria-label={`${mode} ${dir.toLowerCase()}`} className={`pad-${dir.toLowerCase()}`} {...touch(`${mode}${dir}` as Held)}>
-                {symbol}
-              </button>
-            ))}
-          </fieldset>
-        ))}
-        <div className="kilnrun-human-actions">
-          <p>Hold WASD to move and the arrow keys to shoot at the same time. On touchscreens, hold the two direction pads.</p>
-          {phase === 'playing' && <button type="button" onClick={running ? pause : begin}>{running ? 'Pause game' : started ? 'Resume game' : 'Start game'}</button>}
-          <button type="button" onClick={fresh}>Start a fresh run</button>
+      <div className="kiln-side">
+        <h2>{handoff ? `You took over from the ${origin.toLowerCase()}` : 'Your run'}</h2>
+        <Hud frame={frame} />
+        <p>Move with WASD and shoot with the arrow keys, both at once if you like. On a touch screen, hold the two pads.</p>
+        <div className="kiln-pads">
+          {(['move', 'shoot'] as const).map((mode) => (
+            <fieldset key={mode} className="kiln-pad">
+              <legend>{mode === 'move' ? 'Move' : 'Shoot'}</legend>
+              {directions.map(([dir, symbol]) => (
+                <button type="button" key={dir} disabled={phase !== 'playing' || (started && !active)}
+                  aria-label={`${mode} ${dir.toLowerCase()}`} className={`pad-${dir.toLowerCase()}`} {...touch(`${mode}${dir}` as Held)}>
+                  {symbol}
+                </button>
+              ))}
+            </fieldset>
+          ))}
+        </div>
+        <div className="kiln-buttons">
+          {running && <button type="button" onClick={pause}>Pause</button>}
+          <button type="button" onClick={fresh}>Start over</button>
+          <button type="button" onClick={onBack}>Back to the replays</button>
         </div>
       </div>
-      <p className="note">Playable browser adaptation. Taking over preserves the recorded room, health, enemies and elapsed time; projectiles and attack timers reset. The browser uses simplified combat and AI rather than the official benchmark engine.</p>
     </div>
   );
 }

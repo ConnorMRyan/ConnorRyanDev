@@ -1,4 +1,6 @@
-import KilnrunReplay from './KilnrunReplay';
+import { useMotion } from '../live/useLoop';
+import { project } from '../projects';
+import { KilnrunAttract } from './KilnrunReplay';
 
 /** Three complementary projects, not three claims of a solved research problem. */
 const STAGES = [
@@ -17,7 +19,7 @@ const STAGES = [
     result: '1,000 unseen levels',
     meaning: 'Played in every evaluation of this fast room-crawler. It tests control, exploration and item combinations under one fixed protocol, with PPO baselines over several seeds.',
     status: 'Python, Numba, Gymnasium. Source not public.',
-    href: '#kilnrun-demo',
+    href: '/kilnrun/',
     link: 'Watch it and play it',
   },
   {
@@ -30,6 +32,7 @@ const STAGES = [
 ];
 
 export default function Research() {
+  const [motion] = useMotion();
   return (
     <section className="band tone" id="research" aria-labelledby="research-title">
       <div className="band-head">
@@ -51,7 +54,17 @@ export default function Research() {
           </article>
         ))}
       </div>
-      <KilnrunReplay />
+      <article className="tile wide kiln" id="kilnrun-demo">
+        <KilnrunAttract playing={motion} />
+        <div>
+          <h3><a href="/kilnrun/">Kilnrun</a></h3>
+          <p>
+            A game built to test learning agents, where thousands of rooms run at once and every fight can be replayed exactly.
+            This is a scripted bot clearing one in nine seconds. Watch a random player try the same room, then take over.
+          </p>
+          <p className="tech">{project('Kilnrun').tech}</p>
+        </div>
+      </article>
       <p className="next-step">
         <b>Next experiment:</b> compare independent PPO with fixed and adaptive experience sharing on matched training budgets,
         using unseen levels and several training seeds. Whether learned openness wins is still an open question.

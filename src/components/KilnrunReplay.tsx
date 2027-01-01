@@ -1,33 +1,54 @@
 import { useEffect, useRef, useState } from 'react';
 import recorded from '../data/kilnrun-replay.json';
-import { frameAtTick, timeLabel, type Frame, type Replay, type ReplayRun } from '../live/kilnrunReplay';
+import { frameAtTick, smoothFrame, timeLabel, type Frame, type Replay, type ReplayRun } from '../live/kilnrunReplay';
 import { useLoop, useMotion } from '../live/useLoop';
 import KilnrunPlay from './KilnrunPlay';
 import KilnrunRoom, { palette } from './KilnrunRoom';
 
 const replay = recorded as unknown as Replay;
 const endTick = Math.max(...replay.runs.map((run) => run.durationTicks));
-const names = { bot: 'Scripted bot', random: 'Random actions' };
+const names = { bot: 'Scripted bot', random: 'Random player' };
 const outcomes = { clear: 'Room cleared', death: 'Defeated', timeout: 'Time limit reached' };
 
 function Board({ run, tick, onTakeOver }: { run: ReplayRun; tick: number; onTakeOver: (run: ReplayRun) => void }) {
-  const frame = frameAtTick(run, Math.min(tick, run.durationTicks));
-  const [, , hp, maxHp] = frame.player;
-  const result = tick >= run.durationTicks ? outcomes[run.outcome] : 'In progress';
-  const color = palette[run.policy];
+  const over = tick >= run.durationTicks;
+  const frame = smoothFrame(run, Math.min(tick, run.durationTicks));
   return (
-    <div className="kilnrun-board">
-      <div className="kilnrun-board-head">
-        <h3><i aria-hidden="true" style={{ background: color }} />{names[run.policy]}</h3>
-        <span className={`kilnrun-outcome ${tick >= run.durationTicks ? run.outcome : ''}`}>{result}</span>
-      </div>
-      <KilnrunRoom replay={replay} frame={frame} color={color} id={run.policy} label={names[run.policy]} />
-      <div className="kilnrun-board-foot">
-        <span>Health <b>{hp / 2}/{maxHp / 2}</b></span>
-        <span>Enemies <b>{frame.enemies.length}</b></span>
-        <span>Time <b>{timeLabel(Math.min(tick, run.durationTicks), replay.ticksPerSecond)}</b></span>
-      </div>
-      <button type="button" className="kilnrun-takeover" title={tick >= run.durationTicks ? 'Restart or seek earlier to take control' : 'Take over at this recorded frame'} disabled={tick >= run.durationTicks} aria-label={`Take control of ${names[run.policy].toLowerCase()}`} onClick={() => onTakeOver(run)}>Take control →</button>
+    <div>
+      <h2>{names[run.policy]}</h2>
+      <p>{over ? outcomes[run.outcome] : 'In progress'}</p>
+      <KilnrunRoom replay={replay} frame={frame} color={palette[run.policy]} id={run.policy} label={names[run.policy]} />
+      <Hud frame={frame} />
+      <button type="button" title={over ? 'Restart or move the timeline back to take control' : undefined} disabled={over} aria-label={`Take control here, from the ${names[run.policy].toLowerCase()}`} onClick={() => onTakeOver(run)}>Take control here</button>
+    </div>
+  );
+}
+
+export function Hud({ frame }: { frame: Frame }) {
+  const [, , hp, maxHp] = frame.player;
+  return (
+    <p className="kiln-hud">
+      <span>Health <b>{hp / 2}/{maxHp / 2}</b></span>
+      <span>Enemies <b>{frame.enemies.length}</b></span>
+      <span>Time <b>{timeLabel(frame.tick, replay.ticksPerSecond)}</b></span>
+    </p>
+  );
+}
+
+/** The scripted bot's run on a loop, for the home page. */
+export function KilnrunAttract({ playing }: { playing: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const clock = useRef(0);
+  const [tick, setTick] = useState(120);
+  const run = replay.runs.find((r) => r.policy === 'bot')!;
+  useLoop(box, (dt) => {
+    clock.current = (clock.current || 120) + dt * replay.ticksPerSecond / 1000;
+    if (clock.current > run.durationTicks + 90) clock.current = 1;
+    setTick(clock.current);
+  }, playing);
+  return (
+    <div className="kiln-attract" ref={box}>
+      <KilnrunRoom replay={replay} frame={smoothFrame(run, Math.min(tick, run.durationTicks))} color={palette.bot} id="attract" label="the scripted bot" />
     </div>
   );
 }
@@ -66,56 +87,41 @@ export default function KilnrunReplay() {
       return;
     }
     clock.current = Math.min(endTick, clock.current + dt * speed * replay.ticksPerSecond / 1000);
-    const next = clock.current >= endTick ? endTick : Math.floor(clock.current / replay.sampleEveryTicks) * replay.sampleEveryTicks;
-    setTick(next);
+    setTick(clock.current);
   }, running);
 
+  if (gameStart) {
+    return <KilnrunPlay replay={replay} startFrame={gameStart.frame} origin={gameStart.label} onBack={() => { setGameStart(null); setPlaying(motion); }} />;
+  }
   return (
-    <section className="kilnrun-demo" id="kilnrun-demo" aria-labelledby="kilnrun-demo-title">
-      <div className="kilnrun-demo-head">
-        <div>
-          <h3 id="kilnrun-demo-title">Kilnrun: one room, two very different players</h3>
-        </div>
-        <p>Two actual runs from Basic-Clear-v1, starting on the same held-out level. Watch a hand-written bot and a random agent, take over mid-fight, or try the room yourself.</p>
-      </div>
-
-      {gameStart ? (
-        <KilnrunPlay replay={replay} startFrame={gameStart.frame} origin={gameStart.label} onBack={() => { setGameStart(null); setPlaying(motion); }} />
-      ) : (
-      <>
-      <div className="kilnrun-boards" ref={boards}>
+    <>
+      <div className="pair kiln-pair" ref={boards}>
         {replay.runs.map((run) => <Board key={run.policy} run={run} tick={tick} onTakeOver={takeOver} />)}
       </div>
-
-      <div className="kilnrun-controls">
-        <div className="kilnrun-buttons">
+      <div className="kiln-controls">
+        <div className="kiln-buttons">
+          <button type="button" className="go" onClick={freshRun}>Play it yourself</button>
           <button type="button" onClick={() => {
             if (!running && tick >= endTick) seek(0);
             setPlaying(!running);
-          }}>{running ? 'Pause replay' : 'Play replay'}</button>
-          <button type="button" onClick={() => { seek(0); setPlaying(true); }}>Restart replay</button>
-          <button type="button" className="kilnrun-fresh" onClick={freshRun}>Start a fresh run</button>
-          <label>Speed <select value={speed} onChange={(e) => setSpeed(+e.target.value)} aria-label="Replay speed">
+          }}>{running ? 'Pause' : 'Play the replay'}</button>
+          <button type="button" onClick={() => { seek(0); setPlaying(true); }}>Start over</button>
+          <label>Speed <select value={speed} onChange={(e) => setSpeed(+e.target.value)}>
             <option value={1}>1×</option><option value={2}>2×</option><option value={4}>4×</option>
           </select></label>
         </div>
-        <div className="kilnrun-timeline">
-          <label htmlFor="kilnrun-time">Replay timeline <output>{timeLabel(tick, replay.ticksPerSecond)} / {timeLabel(endTick, replay.ticksPerSecond)}</output></label>
+        <div>
+          <label className="kiln-time" htmlFor="kilnrun-time">Time in the room <output>{timeLabel(tick, replay.ticksPerSecond)} of {timeLabel(endTick, replay.ticksPerSecond)}</output></label>
           <input id="kilnrun-time" type="range" min="0" max={endTick} step="1" value={tick} onChange={(e) => { setPlaying(false); seek(+e.target.value); }} />
         </div>
       </div>
-
-      </>
-      )}
-
-      <div className="kilnrun-caption">
-        <ul aria-label="Replay legend">
-          <li><i style={{ background: palette.enemy }} /> Enemy</li>
-          <li><i style={{ background: palette.bullet }} /> Enemy projectile</li>
-          <li><i style={{ background: palette.shot }} /> Player projectile</li>
-        </ul>
-        <p className="note">Level seed {replay.levelSeed.toLocaleString('en-US')} · {gameStart ? 'A fresh run resets the same room, so you can compare your play with the recordings.' : `Recorded at ${replay.ticksPerSecond / replay.sampleEveryTicks} FPS. Pause and scrub to choose a takeover moment. This is a single recorded comparison, not live training or an aggregate benchmark result.`}</p>
-      </div>
-    </section>
+      <ul className="maze-key kiln-key" aria-label="How to read the rooms">
+        <li><i style={{ background: palette.bot }} />Scripted bot</li>
+        <li><i style={{ background: palette.random }} />Random player</li>
+        <li><i style={{ background: palette.enemy }} />Enemy</li>
+        <li><i style={{ background: palette.bullet }} />Enemy shot</li>
+        <li><i style={{ background: palette.shot }} />Player shot</li>
+      </ul>
+    </>
   );
 }

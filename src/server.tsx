@@ -6,6 +6,7 @@ import Blueprints from './pages/Blueprints';
 import CoffeeShop from './pages/CoffeeShop';
 import Dooom from './pages/Dooom';
 import Home from './pages/Home';
+import Kilnrun from './pages/Kilnrun';
 import Nadir from './pages/Nadir';
 import NigiriMon from './pages/NigiriMon';
 import Adam from './pages/notes/Adam';
@@ -28,6 +29,7 @@ const components: Record<PagePath, ComponentType> = {
   '/nadir/': Nadir,
   '/coffeeshop/': CoffeeShop,
   '/dooom/': Dooom,
+  '/kilnrun/': Kilnrun,
   '/nigirimon/': NigiriMon,
   '/blueprints/': Blueprints,
   '/zetastar/': ZetaStar,

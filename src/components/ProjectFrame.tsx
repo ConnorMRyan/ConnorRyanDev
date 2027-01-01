@@ -11,8 +11,9 @@ export default function ProjectFrame({ name, children }: { name: ProjectName; ch
     <>
       <div className="project-facts">
         <b>{p.name}</b>
+        {'since' in p && <span>Started in {p.since}</span>}
         <span>{p.tech}</span>
-        <a href={source(name)}>Source on GitHub</a>
+        {source(name) ? <a href={source(name)}>Source on GitHub</a> : <span>Source not public</span>}
         {note && <a href={note.path}>Note: {note.title}</a>}
       </div>
       {children}

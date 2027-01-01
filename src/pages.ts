@@ -23,6 +23,11 @@ export const PAGES = [
     description: 'An experimental multi-agent PPO framework for choosing, sharing and evaluating experience, with live maze demos.',
   },
   {
+    path: '/kilnrun/',
+    title: 'Kilnrun | Connor Ryan',
+    description: 'A fast, repeatable game for testing learning agents. Watch a scripted bot and a random player face the same room, then play it yourself.',
+  },
+  {
     path: '/dooom/',
     title: 'DOOOM | Connor Ryan',
     description: 'A first-person shooter with no game engine and not a single image file. Play it in your browser.',
