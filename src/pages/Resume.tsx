@@ -41,7 +41,7 @@ const PROJECTS = [
     name: 'CoffeeShop',
     href: 'https://connorryan.dev/coffeeshop/',
     tech: 'Python, PyTorch',
-    text: 'A framework for multi-agent reinforcement learning experiments, with vectorized environments, composable wrappers, checkpointing and training metrics.',
+    text: 'A framework for multi-agent reinforcement learning in which agents learn from each other’s experience, with controlled tests of when sharing helps and when it hurts.',
   },
   {
     name: 'ZetaStar',
