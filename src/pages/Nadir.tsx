@@ -78,9 +78,9 @@ export default function Nadir() {
         </p>
         <dl>
           <dt>SmarterAdaptive</dt>
-          <dd>A method of my own. It tests 5 to 20 directions at each step, always including straight downhill and the way it was already going, and tests more of them where the ground is flat.</dd>
+          <dd>My own variation on random direction search, a known family of methods. It tests 5 to 20 directions at each step, always including straight downhill and the way it was already going, and tests more of them where the ground is flat.</dd>
           <dt>CMA-ES</dt>
-          <dd>Also written from scratch for the project. It samples a cloud of points, keeps the better half, and stretches the next cloud toward them. It never asks for a gradient.</dd>
+          <dd>A well-known method, implemented in the project instead of taken from a library. It samples a cloud of points, keeps the better half, and stretches the next cloud toward them. It never asks for a gradient.</dd>
         </dl>
         <p><a href={`${GITHUB}/ProjectNadir`}>ProjectNadir on GitHub</a></p>
       </section>
