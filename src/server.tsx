@@ -7,6 +7,10 @@ import Dooom from './pages/Dooom';
 import Home from './pages/Home';
 import Nadir from './pages/Nadir';
 import NigiriMon from './pages/NigiriMon';
+import Benchmark from './pages/notes/Benchmark';
+import Compactness from './pages/notes/Compactness';
+import NearMisses from './pages/notes/NearMisses';
+import Notes from './pages/Notes';
 import Redistricting from './pages/Redistricting';
 
 export { PAGES, SITE } from './pages';
@@ -18,6 +22,10 @@ const components: Record<PagePath, ComponentType> = {
   '/coffeeshop/': CoffeeShop,
   '/dooom/': Dooom,
   '/nigirimon/': NigiriMon,
+  '/notes/': Notes,
+  '/notes/compactness/': Compactness,
+  '/notes/near-misses/': NearMisses,
+  '/notes/benchmark/': Benchmark,
 };
 
 /** The page as HTML, so it can be read before any script loads. */

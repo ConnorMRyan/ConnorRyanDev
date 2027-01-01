@@ -11,8 +11,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         <a href="/" className="name">Connor Ryan</a>
         <nav aria-label="Main">
           <a href="/#projects">Projects</a>
+          <a href="/notes/">Notes</a>
           <a href={GITHUB}>GitHub</a>
-          <a href={LINKEDIN}>LinkedIn</a>
+          <a href={LINKEDIN} className="wide-only">LinkedIn</a>
         </nav>
       </header>
       <main>{children}</main>

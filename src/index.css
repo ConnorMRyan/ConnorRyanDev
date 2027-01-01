@@ -174,6 +174,39 @@ dd { margin: 0.2em 0 1.3em; }
 .keys th { text-align: left; padding: 7px 24px 7px 0; }
 .keys td { padding: 7px 0; }
 
+pre { background: var(--ink); color: #fff; padding: 18px 20px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.2em; }
+code { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+.notes { padding: clamp(28px, 4vw, 56px) var(--gutter) 0; }
+.notes ul { list-style: none; margin: clamp(28px, 4vw, 52px) 0 0; padding: 0; }
+.notes li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px clamp(28px, 5vw, 80px); align-items: baseline; padding: 28px 0; border-top: 2px solid var(--ink); }
+.notes li p { margin: 0; }
+.note-page header { background: var(--yellow); padding: clamp(28px, 5vw, 72px) var(--gutter) clamp(28px, 4vw, 56px); }
+.note-page header h1 { max-width: 18ch; font-weight: 800; }
+.note-page header p { font-size: 1.25rem; margin-bottom: 0; max-width: 56ch; }
+.note-figure, .note-body, .note-next { max-width: 880px; margin-inline: auto; padding: 0 16px; }
+.note-figure { margin-top: clamp(28px, 4vw, 52px); }
+.note-figure figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+.note-body { max-width: 712px; margin-top: 12px; }
+.note-body h2 { font-size: 1.5rem; margin: 1.8em 0 0.5em; }
+.note-body p { margin: 0 0 1em; }
+.note-body li + li { margin-top: 0.5em; }
+.note-body ul { margin: 0 0 1.2em; padding-left: 1.2em; }
+.note-next { max-width: 712px; margin-top: 2em; font-weight: 600; }
+.squares > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 36px); }
+.squares svg { display: block; width: 100%; }
+.squares p { margin: 8px 0 0; line-height: 1.35; }
+.squares p b { font-size: clamp(1.5rem, 4vw, 2.3rem); display: block; line-height: 1.1; }
+.squares p + p { font-size: 0.95rem; color: var(--muted); margin-top: 2px; }
+.heat.compare { min-width: 0; table-layout: fixed; }
+.heat.compare thead th { height: auto; padding: 0 6px 8px; line-height: 1.3; }
+.heat.compare thead th:first-child { text-align: left; padding-left: 0; }
+.heat.compare td { height: 42px; width: auto; font-size: 1.05rem; }
+.before-after { width: 100%; border-collapse: collapse; }
+.before-after th { text-align: left; padding: 8px 12px 8px 0; font-weight: 600; width: 34%; }
+.before-after thead th { font-weight: 500; color: var(--muted); font-size: 0.95rem; }
+.before-after i { display: inline-block; height: 1.3em; background: var(--blue); vertical-align: middle; margin-right: 6px; }
+.before-after .was { background: var(--red); }
+
 footer { background: var(--blue); color: #fff; margin-top: clamp(44px, 6vw, 84px); padding: clamp(36px, 5vw, 64px) var(--gutter); }
 footer a { color: #fff; font-size: 1.2rem; font-weight: 600; margin-right: 28px; display: inline-flex; min-height: 44px; align-items: center; }
 
@@ -200,6 +233,10 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 @media (max-width: 600px) {
   .maze-key { grid-template-columns: minmax(0, 1fr); }
   .maze-key li { grid-template-columns: 102px minmax(0, 1fr); }
+  .wide-only { display: none !important; }
+  .notes li { grid-template-columns: minmax(0, 1fr); }
+  .squares > div { gap: 12px; }
+  .squares p { font-size: 0.9rem; }
   .pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .cafe svg text { font-size: 26px; }
   .facts { gap: 12px; }

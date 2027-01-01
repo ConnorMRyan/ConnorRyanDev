@@ -32,6 +32,26 @@ export const PAGES = [
     title: 'NigiriMon | Connor Ryan',
     description: 'Pick three sushi creatures and battle the computer, on an engine ported from Java.',
   },
+  {
+    path: '/notes/',
+    title: 'Engineering notes | Connor Ryan',
+    description: 'Three problems from my projects: what went wrong, how it showed up, and what the fix cost.',
+  },
+  {
+    path: '/notes/compactness/',
+    title: 'The square that scored 3.14 | Connor Ryan',
+    description: 'A perfect score was 1. A bug in the perimeter count gave a plain square more than three, except in the corner.',
+  },
+  {
+    path: '/notes/near-misses/',
+    title: 'Give a search credit for getting close | Connor Ryan',
+    description: 'Same algorithm, same 3 million moves. One way of scoring hit a hard target 0 times in 20, and the other hit it 19 times.',
+  },
+  {
+    path: '/notes/benchmark/',
+    title: 'The benchmark that failed its best optimizer | Connor Ryan',
+    description: 'Powell’s method solved these problems every time. The results file said it crashed.',
+  },
 ] as const;
 
 export type PagePath = (typeof PAGES)[number]['path'];

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Attract from '../dooom/Attract';
 import LiveMap from '../components/LiveMap';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
+import { NOTES } from './Notes';
 import Mazes from '../components/Mazes';
 import Surface from '../components/Surface';
 import { LANDSCAPES } from '../live/optimizers';
@@ -111,6 +112,18 @@ export default function Home() {
             </div>
           </article>
         </div>
+      </section>
+
+      <section className="more">
+        <h2>Engineering notes</h2>
+        <ul>
+          {NOTES.map((n) => (
+            <li key={n.path}>
+              <h3><a href={n.path}>{n.title}</a></h3>
+              <p>{n.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="more">
