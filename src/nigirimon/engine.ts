@@ -29,6 +29,8 @@ const CHART: readonly (readonly number[])[] = [
 /** As in Generation 1, a move's type decides whether it uses attack or special. */
 const SPECIAL: readonly Type[] = ['fire', 'water', 'electric', 'grass', 'ice', 'psychic', 'dragon'];
 
+export const isSpecial = (move: Move) => move.type !== undefined && SPECIAL.includes(move.type);
+
 export const LEVEL = 50;
 export const TEAM_SIZE = 3;
 export const POTION_HEAL = 60;
@@ -151,7 +153,7 @@ export const moveAt = (m: Monster, index: number): Move =>
   outOfPp(m) ? STRUGGLE : m.species.moves[index];
 
 function damageFor(move: Move, user: Monster, target: Monster, roll: number, crit: boolean): number {
-  const special = move.type !== undefined && SPECIAL.includes(move.type);
+  const special = isSpecial(move);
   const attack = stat(user, special ? 'spc' : 'atk');
   const defense = stat(target, special ? 'spc' : 'def');
   const sameType = move.type && user.species.types.includes(move.type) ? 1.5 : 1;

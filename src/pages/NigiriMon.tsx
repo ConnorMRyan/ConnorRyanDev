@@ -7,7 +7,7 @@ export default function NigiriMon() {
       <section className="nigiri">
         <div className="intro">
           <h1>NigiriMon</h1>
-          <p>Twelve sushi with opinions. Pick three, then take on the computer.</p>
+          <p>Twelve sushi with opinions. Pick three, then take on the computer. The dex has everyone’s stats, moves and matchups.</p>
         </div>
         <Game />
       </section>

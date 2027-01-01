@@ -1,4 +1,4 @@
-import raw from './data/redistricting.json';
+import raw from './data/redistricting.json' with { type: 'json' };
 
 export const SIZE = 50;
 export const DISTRICTS = 18;

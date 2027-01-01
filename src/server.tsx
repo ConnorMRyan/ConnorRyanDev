@@ -1,0 +1,27 @@
+import { StrictMode, type ComponentType } from 'react';
+import { renderToString } from 'react-dom/server';
+import Layout from './components/Layout';
+import type { PagePath } from './pages';
+import CoffeeShop from './pages/CoffeeShop';
+import Dooom from './pages/Dooom';
+import Home from './pages/Home';
+import Nadir from './pages/Nadir';
+import NigiriMon from './pages/NigiriMon';
+import Redistricting from './pages/Redistricting';
+
+export { PAGES, SITE } from './pages';
+
+const components: Record<PagePath, ComponentType> = {
+  '/': Home,
+  '/redistricting/': Redistricting,
+  '/nadir/': Nadir,
+  '/coffeeshop/': CoffeeShop,
+  '/dooom/': Dooom,
+  '/nigirimon/': NigiriMon,
+};
+
+/** The page as HTML, so it can be read before any script loads. */
+export function html(path: PagePath): string {
+  const Page = components[path];
+  return renderToString(<StrictMode><Layout><Page /></Layout></StrictMode>);
+}

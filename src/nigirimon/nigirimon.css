@@ -19,7 +19,8 @@
 .type.dragon { background: #ff9fae; }
 
 .roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.roster button { width: 100%; height: 100%; padding: 10px 10px 14px; border-color: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.05rem; }
+.roster li { display: flex; flex-direction: column; background: #fff; border-radius: 10px; }
+.roster button { flex: 1; width: 100%; padding: 10px 10px 14px; border-color: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.05rem; }
 .roster button > span:not(.types) { font-weight: 400; font-size: 0.95rem; }
 .roster .types { justify-content: center; margin-top: 4px; }
 .roster button:hover:enabled { border-color: var(--ink); background: #fff; }
@@ -27,6 +28,66 @@
 .roster button[aria-pressed='true']:hover { background: var(--ink); }
 .roster button:disabled { background: #ffe9ad; }
 .roster .sprite { max-width: 130px; }
+.roster .peek { flex: none; min-height: 44px; padding: 4px 8px; font-size: 0.9rem; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.roster .peek:hover { background: #edf1fa; border-color: transparent !important; }
+.mini { display: grid; gap: 3px; width: 100%; margin-top: 10px; font-size: 0.8rem; line-height: 1.25; font-weight: 400; }
+.mini > span { display: grid; grid-template-columns: 3.8em 1fr; align-items: center; gap: 6px; text-align: left; }
+.mini > span > i { height: 7px; background: #d5dae6; border-radius: 4px; overflow: hidden; }
+.mini i i { display: block; height: 100%; background: var(--blue); }
+[aria-pressed='true'] .mini i i { background: var(--yellow); }
+[aria-pressed='true'] .mini > span > i { background: #3a445f; }
+.tray .plan { display: block; }
+.plan p + p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+.status button { min-height: 28px; padding: 0 8px; border: 0; background: none; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; position: relative; }
+.status button::after { content: ''; position: absolute; inset: -8px 0; }
+
+.dex { border: 0; padding: 0; margin: 0 0 0 auto; width: min(760px, 100vw); max-width: none; height: 100dvh; max-height: none; background: #fff; color: var(--ink); overflow: hidden; }
+.dex[open] { display: flex; flex-direction: column; animation: slide 0.22s ease-out; }
+.dex::backdrop { background: rgb(17 24 43 / 0.55); }
+.dex-bar { background: var(--red); display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; }
+.dex-bar h2 { font-size: 1.5rem; }
+.dex-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.dex nav { overflow-y: auto; background: #edf1fa; padding: 12px; }
+.dex nav h3 { font-size: 0.95rem; margin: 14px 8px 4px; }
+.dex nav h3:first-child { margin-top: 0; }
+.dex nav p { margin: 4px 8px; font-size: 0.9rem; color: var(--muted); }
+.dex ul { list-style: none; margin: 0; padding: 0; }
+.dex nav button { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; border: 0; background: none; padding: 2px 8px; }
+.dex nav button:hover { background: #d9e1f2; }
+.dex nav button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.dex nav .sprite { width: 42px; flex: none; }
+.dex nav small { font-weight: 400; display: block; line-height: 1.1; }
+.dex-page { overflow-y: auto; padding: 20px clamp(16px, 4vw, 32px) 40px; }
+.dex-page header { display: flex; align-items: center; gap: 20px; }
+.dex-page header .sprite { width: 150px; flex: none; }
+.dex-page header h3 { font-size: 2rem; }
+.dex-page header p { margin: 2px 0 8px; }
+.dex-page .now { background: var(--yellow); padding: 8px 14px; margin: 14px 0 0; max-width: none; }
+.radar { display: block; width: 100%; max-width: 430px; margin: 12px auto 0; }
+.radar text { font-size: 13px; fill: var(--ink); }
+.dex .key { text-align: center; font-size: 0.9rem; color: var(--muted); margin: 0 auto; }
+.dex h4 { font-size: 1.2rem; margin: 24px 0 8px; }
+.moves li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1.5px solid var(--line); }
+.moves b { font-size: 1.05rem; }
+.moves .power { text-align: right; }
+.moves small { font-size: 0.92rem; color: var(--muted); }
+.moves .tags { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 8px; }
+.moves em { font-style: normal; font-weight: 700; }
+.moves .good { background: var(--ink); color: #fff; padding: 0 8px; border-radius: 99px; }
+.taking div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 8px; padding: 5px 0; align-items: baseline; }
+.taking dt { font-weight: 600; }
+.taking dd { margin: 0; }
+@keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+@media (max-width: 600px) {
+  .dex-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .dex nav { display: flex; align-items: center; overflow-x: auto; padding: 8px; }
+  .dex nav ul { display: flex; flex: none; }
+  .dex nav li { flex: none; }
+  .dex nav h3, .dex nav p, .dex nav h3:first-child { flex: none; margin: 0 6px; max-width: 5rem; }
+  .dex nav button { flex-direction: column; gap: 0; font-size: 0.85rem; padding: 4px 8px; }
+  .dex-page header .sprite { width: 110px; }
+}
+
 .tray { position: sticky; bottom: 0; background: var(--yellow); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 14px 0; }
 .tray p { margin: 0; }
 .tray div { display: flex; gap: 10px; }
@@ -80,9 +141,13 @@
   .roster button { padding: 8px 4px 10px; font-size: 0.98rem; }
   .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .choices button { padding: 8px 10px; }
-  .scene { height: 370px; }
+  .scene { height: 410px; }
+  .tray { padding: 10px 0; }
+  .tray button { padding: 0 10px; }
+  .tray > div:last-child { width: 100%; }
+  .tray .go { flex: 1; }
   .status { width: 56%; padding: 8px 10px; }
   .foe .plate { right: 5%; width: 112px; }
   .player .plate { left: 5%; width: 124px; }
 }
-@media (prefers-reduced-motion: reduce) { .body, .body.hit { animation: none; } .hp i, .body.down { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .body, .body.hit, .dex[open] { animation: none; } .hp i, .body.down { transition: none; } }

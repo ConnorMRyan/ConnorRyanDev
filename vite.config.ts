@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'coffeeshop/index.html', 'redistricting/index.html', 'nigirimon/index.html'].map((p) =>
+      input: ['index.html', 'redistricting/index.html', 'nadir/index.html', 'coffeeshop/index.html', 'dooom/index.html', 'nigirimon/index.html', '404.html'].map((p) =>
         resolve(import.meta.dirname, p),
       ),
     },

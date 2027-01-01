@@ -1,22 +1,101 @@
-import Openness from '../components/Openness';
+import { useCallback, useState } from 'react';
 import { GITHUB } from '../components/Layout';
+import Mazes from '../components/Mazes';
+import type { Population } from '../live/sharing';
+
+const ROUNDS = 600;
+const SMOOTH = 15;
+
+/** Share of agents at the exit, averaged over the last few rounds. */
+function curve(history: number[]): string {
+  let sum = 0;
+  return history
+    .map((h, i) => {
+      sum += h - (i >= SMOOTH ? history[i - SMOOTH] : 0);
+      const y = 190 - (sum / Math.min(i + 1, SMOOTH)) * 170;
+      return `${i ? 'L' : 'M'}${((i / (ROUNDS - 1)) * 600).toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join('');
+}
 
 export default function CoffeeShop() {
+  const [openness, setOpenness] = useState(0.5);
+  const [running, setRunning] = useState(true);
+  const [round, setRound] = useState(0);
+  const [alone, setAlone] = useState({ d: '', n: 0 });
+  const [together, setTogether] = useState({ d: '', n: 0 });
+
+  const trackAlone = useCallback((p: Population) => setAlone({ d: curve(p.history), n: p.history.length }), []);
+  const trackTogether = useCallback((p: Population) => setTogether({ d: curve(p.history), n: p.history.length }), []);
+  const finished = alone.n >= ROUNDS && together.n >= ROUNDS;
+  const restart = () => {
+    setRound(round + 1);
+    setRunning(true);
+  };
+
   return (
     <>
-      <section className="hero dark">
-        <div>
+      <section className="cafe">
+        <div className="cafe-head">
           <h1>What if agents could choose who to listen to?</h1>
           <p>
             CoffeeShop is a multi-agent reinforcement learning framework. Agents train on their own, post what they
-            learned to a shared pool, and take in other agents’ experience according to how open they are.
-          </p>
-          <p className="actions">
-            <a className="primary" href={`${GITHUB}/CoffeeShop`}>Code on GitHub</a>
-            <a href={`${GITHUB}/CoffeeShop/blob/master/COFFEESHOP.MD`}>Read the paper draft</a>
+            learned to a shared pool, and take in other agents’ experience according to how open they are. Here is the
+            idea at its smallest: the same maze, learned alone and learned together.
           </p>
         </div>
-        <Openness />
+        <div className="pair">
+          <div>
+            <h2>On their own</h2>
+            <Mazes openness={0} running={running} limit={ROUNDS} restartKey={round} label="On their own" onEpisode={trackAlone} />
+          </div>
+          <div>
+            <h2>Sharing surprises</h2>
+            <Mazes openness={openness} running={running} limit={ROUNDS} restartKey={round} label="Sharing surprises" onEpisode={trackTogether} />
+          </div>
+        </div>
+        <div className="cafe-foot">
+          <div className="cafe-controls">
+            <label htmlFor="openness">Openness <output>{openness.toFixed(2)}</output></label>
+            <input id="openness" type="range" min="0.05" max="1" step="0.05" value={openness} onChange={(e) => setOpenness(+e.target.value)} />
+            <p>
+              <button className="go" onClick={restart}>Start over</button>{' '}
+              {!finished && <button onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Keep going'}</button>}
+            </p>
+            <p className="note">
+              Blue dots are agents, and red is the exit. Nothing pays until they reach it. Yellow shows which cells an
+              agent has learned lead there.
+            </p>
+          </div>
+          <figure>
+            <svg viewBox="-44 0 660 222" role="img" aria-label="Share of agents reaching the exit, round by round, alone and sharing.">
+              <path d="M0 20H600M0 105H600M0 190H600" stroke="#fff" strokeOpacity="0.3" />
+              <g fill="#fff" fontSize="15">
+                <text x="-8" y="25" textAnchor="end">All</text>
+                <text x="-8" y="195" textAnchor="end">0</text>
+                <text x="0" y="214">Round 1</text>
+                <text x="600" y="214" textAnchor="end">{ROUNDS}</text>
+              </g>
+              <path d={together.d} fill="none" stroke="var(--yellow)" strokeWidth="4" strokeLinejoin="round" />
+              <path d={alone.d} fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+            </svg>
+            <figcaption>
+              Agents reaching the exit: <b className="together">sharing</b> and <b>on their own</b>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="prose">
+        <h2>What the toy shows, and what it doesn’t</h2>
+        <p>
+          In 40 test runs of 500 rounds, sharing agents ended up reaching the exit 84 to 90% of the time, depending on
+          openness. Agents on their own almost never did. Even a little openness went most of the way.
+        </p>
+        <p>
+          This is simple table-based Q-learning in a maze built to make rewards rare. It is an illustration of the idea
+          and no evidence about CoffeeShop itself, which uses neural networks and has no published results yet.
+        </p>
       </section>
 
       <section className="prose">
@@ -29,7 +108,7 @@ export default function CoffeeShop() {
       </section>
 
       <section className="prose">
-        <h2>How sharing works</h2>
+        <h2>How sharing works in CoffeeShop</h2>
         <ol>
           <li><b>Score.</b> A central critic measures how surprising each experience was, using its TD error.</li>
           <li><b>Keep the best.</b> A fixed-size buffer holds the highest-priority experiences, and older ones fade over time.</li>
@@ -42,11 +121,15 @@ export default function CoffeeShop() {
         <dl>
           <dt>Built</dt>
           <dd>The critic, the priority buffer, a PPO agent, openness-weighted imitation, a population diversity metric, and wrappers for Overcooked, Crafter, NetHack and Melting Pot.</dd>
-          <dt>Proposed in the paper</dt>
-          <dd>Openness that each agent adjusts itself, rising with its own uncertainty, filtering by each agent’s average reward as shown above, and a “gossip factor” that cuts sharing when the whole population gets worse.</dd>
+          <dt>Proposed in the paper draft</dt>
+          <dd>Openness that each agent adjusts itself, rising with its own uncertainty, filtering by each agent’s average reward, and a “gossip factor” that cuts sharing when the whole population gets worse.</dd>
           <dt>Next</dt>
-          <dd>Benchmark runs on Crafter and Overcooked against a plain PPO baseline. There are no published results yet.</dd>
+          <dd>Benchmark runs on Crafter and Overcooked against a plain PPO baseline. Alongside it, I’m developing AIsaac, an environment inspired by The Binding of Isaac.</dd>
         </dl>
+        <p>
+          <a href={`${GITHUB}/CoffeeShop`}>Code on GitHub</a> and{' '}
+          <a href={`${GITHUB}/CoffeeShop/blob/master/COFFEESHOP.MD`}>the paper draft</a>
+        </p>
       </section>
     </>
   );

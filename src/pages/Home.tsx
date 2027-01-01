@@ -1,42 +1,19 @@
-import DistrictMap from '../components/DistrictMap';
+import { useState } from 'react';
+import Attract from '../dooom/Attract';
+import LiveMap from '../components/LiveMap';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
+import Mazes from '../components/Mazes';
+import Surface from '../components/Surface';
+import { LANDSCAPES } from '../live/optimizers';
+import { useMotion } from '../live/useLoop';
+import Sprite from '../nigirimon/Sprite';
 
-interface Project {
-  name: string;
-  text: string;
-  tech: string;
-  href?: string;
-  link?: string;
-}
-
-const projects: Project[] = [
+const more = [
   {
-    name: 'CoffeeShop',
-    text: 'A multi-agent RL framework where agents pool their most surprising experiences, and an openness setting controls how much each one learns from the rest. AIsaac, an environment inspired by The Binding of Isaac, is in development alongside it.',
-    tech: 'PyTorch, NumPy, ONNX',
-    href: '/coffeeshop/',
-    link: 'How it works',
-  },
-  {
-    name: 'Redistricting simulator',
-    text: 'Draws district maps over a fixed set of voters and searches for the outcome you ask for. The map at the top of this page is its output.',
-    tech: 'Python, Django, Celery, Streamlit',
-    href: '/redistricting/',
-    link: 'See the results',
-  },
-  {
-    name: 'NigiriMon',
-    text: 'A creature battle game you can play here. Its engine began in 2020 as a Java command-line game, and the TypeScript port is tested against the original.',
-    tech: 'Java, TypeScript, React',
-    href: '/nigirimon/',
-    link: 'Play it',
-  },
-  {
-    name: 'ProjectNadir',
-    text: 'Benchmarks 17 optimizers, from plain gradient descent to CMA-ES, on 19 classic test functions and records how close each one gets to the true minimum.',
-    tech: 'Python, SciPy, Nevergrad',
-    href: `${GITHUB}/ProjectNadir`,
-    link: 'Code on GitHub',
+    name: 'ZetaStar',
+    text: 'A StarCraft II bot that scouts its opponent, picks a build to match, and runs its economy and army through separate managers.',
+    tech: 'Python, python-sc2',
+    href: `${GITHUB}/ZetaStar`,
   },
   {
     name: 'CAD/PDF blueprint engine',
@@ -51,46 +28,99 @@ const projects: Project[] = [
 ];
 
 export default function Home() {
+  const [motion, toggleMotion] = useMotion();
+  const [round, setRound] = useState(0);
+
   return (
     <>
-      <section className="hero">
-        <div>
-          <h1>Connor Ryan</h1>
-          <p className="role">Backend &amp; AI/ML Engineer</p>
-          <p>
-            Mathematician turned software engineer focused on backend systems, reinforcement learning, and applied
-            optimization, with a toolkit of Java/Spring and Python (FastAPI/Django). Software engineer at JPMorgan Chase.
-          </p>
-          <p>
-            Outside of work, I build RL agents, document-understanding pipelines, and occasionally demake things that
-            shouldn’t be demade.
-          </p>
-          <p className="actions">
-            <a className="primary" href={GITHUB}>GitHub</a>
-            <a href={LINKEDIN}>LinkedIn</a>
-            <a href={`mailto:${EMAIL}`}>Email</a>
-          </p>
+      <section className="opening">
+        <LiveMap initial={13}>
+          <div className="intro">
+            <h1>Connor Ryan</h1>
+            <p className="role">Backend &amp; AI/ML Engineer</p>
+            <p>
+              Mathematician turned software engineer focused on backend systems, reinforcement learning, and applied
+              optimization, with a toolkit of Java/Spring and Python (FastAPI/Django). Software engineer at JPMorgan
+              Chase.
+            </p>
+            <p>
+              Outside of work, I build RL agents, document-understanding pipelines, and occasionally demake things that
+              shouldn’t be demade.
+            </p>
+            <p className="actions">
+              <a className="primary" href={`mailto:${EMAIL}`}>Email me</a>
+              <a href={GITHUB}>GitHub</a>
+              <a href={LINKEDIN}>LinkedIn</a>
+            </p>
+          </div>
+        </LiveMap>
+        <p className="aside">
+          An optimizer running in this page draws that map. <a href="/redistricting/">How it works</a>
+        </p>
+      </section>
+
+      <section className="work" id="projects">
+        <div className="work-head">
+          <h2>Projects you can play with</h2>
+          <button aria-pressed={!motion} onClick={toggleMotion}>{motion ? 'Pause the demos' : 'Play the demos'}</button>
         </div>
-        <div className="map-block">
-          <DistrictMap />
-          <p className="note">
-            Same 2,500 voters every time, split exactly in half. Only the lines move.{' '}
-            <a href="/redistricting/">How this works</a>
-          </p>
+
+        <div className="mosaic">
+          <article className="tile ink wide">
+            <Surface land={LANDSCAPES[0]} auto={motion} />
+            <div>
+              <h3><a href="/nadir/">ProjectNadir</a></h3>
+              <p>
+                Five ways to find the bottom of a landscape, racing. Press the surface to drop them somewhere else. The
+                full benchmark runs 17 optimizers on 19 functions.
+              </p>
+              <p className="tech">Python, SciPy, Nevergrad</p>
+            </div>
+          </article>
+
+          <article className="tile brick">
+            <Attract playing={motion} />
+            <div>
+              <h3><a href="/dooom/">DOOOM</a></h3>
+              <p>A raycasting shooter with no image files. It’s playing itself until you take over.</p>
+              <p className="tech">Python and pygame, ported to TypeScript</p>
+            </div>
+          </article>
+
+          <article className="tile yellow">
+            <div className="sushi" aria-hidden="true">
+              {['wasabuff', 'sakeshi', 'ebiblade', 'tamagolem'].map((id) => <Sprite key={id} id={id} />)}
+            </div>
+            <div>
+              <h3><a href="/nigirimon/">NigiriMon</a></h3>
+              <p>Sushi battles on an engine that began in 2020 as a Java command-line game. The port is tested against the original.</p>
+              <p className="tech">Java, TypeScript, React</p>
+            </div>
+          </article>
+
+          <article className="tile blue wide">
+            <Mazes openness={0.5} running={motion} limit={600} restartKey={round} label="Agents sharing experience" />
+            <div>
+              <h3><a href="/coffeeshop/">CoffeeShop</a></h3>
+              <p>
+                Eight agents, one hard maze. Each learns from the others’ biggest surprises, and the yellow is what they
+                know so far. CoffeeShop is the multi-agent RL framework behind the idea.
+              </p>
+              <p className="tech">PyTorch, NumPy, ONNX</p>
+              <button onClick={() => setRound(round + 1)}>Start them over</button>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section className="projects" id="projects">
-        <h2>Projects</h2>
+      <section className="more">
+        <h2>Also built</h2>
         <ul>
-          {projects.map((p) => (
+          {more.map((p) => (
             <li key={p.name}>
-              <h3>{p.name}</h3>
-              <div>
-                <p>{p.text}</p>
-                <p className="tech">{p.tech}</p>
-              </div>
-              {p.href && <a href={p.href}>{p.link}</a>}
+              <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
+              <p>{p.text}</p>
+              <p className="tech">{p.tech}</p>
             </li>
           ))}
         </ul>

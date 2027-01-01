@@ -23,7 +23,10 @@ export default function Layout({ children }: { children: ReactNode }) {
           <a href={GITHUB}>GitHub</a>
           <a href={LINKEDIN}>LinkedIn</a>
         </p>
-        <small>© 2026 Connor Ryan</small>
+        <p className="source">
+          The demos on this site are written from scratch, with no game, chart or 3D libraries.{' '}
+          <a className="inline" href={`${GITHUB}/ConnorRyanDev`}>Read the source</a>
+        </p>
       </footer>
     </>
   );

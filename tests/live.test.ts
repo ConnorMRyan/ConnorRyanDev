@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { Annealer, compactness, efficiencyGap, mulberry32, POPULATION_TOLERANCE } from '../src/live/annealer.ts';
+import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
+import { Population } from '../src/live/sharing.ts';
+import { castRay, Game, isWall } from '../src/dooom/engine.ts';
+import { DISTRICTS, plans, SIZE, voters } from '../src/redistricting.ts';
+
+const even = plans.find((p) => p.wins === 9)!.map;
+const STEPS = 3_000_000;
+
+function pieces(map: Uint8Array): number {
+  const seen = new Set<number>();
+  let count = 0;
+  map.forEach((d, start) => {
+    if (seen.has(start)) return;
+    count++;
+    const stack = [start];
+    seen.add(start);
+    while (stack.length) {
+      const i = stack.pop()!;
+      const next = [i - SIZE, i + SIZE, i % SIZE ? i - 1 : -1, (i + 1) % SIZE ? i + 1 : -1];
+      for (const j of next) {
+        if (map[j] !== d || seen.has(j)) continue;
+        seen.add(j);
+        stack.push(j);
+      }
+    }
+  });
+  return count;
+}
+
+for (const target of [2, 9, 14]) {
+  test(`the live search draws a legal map where blue wins ${target}`, () => {
+    const found = [1, 2, 3, 4].some((seed) => {
+      const a = new Annealer(voters, even, mulberry32(seed));
+      a.aim(target, STEPS);
+      a.run(STEPS);
+      assert.equal(pieces(a.map), DISTRICTS, 'every district is one piece');
+      assert.ok(a.maxDeviation <= POPULATION_TOLERANCE + 1e-9, `population is off by ${a.maxDeviation}`);
+      const lead = Array<number>(DISTRICTS).fill(0);
+      a.map.forEach((d, i) => (lead[d] += voters[i] === '0' ? 1 : -1));
+      assert.deepEqual([...a.lead], lead, 'running totals match a recount');
+      return a.wins === target;
+    });
+    assert.ok(found);
+  });
+}
+
+test('compactness matches the Python simulator', () => {
+  for (const p of plans) {
+    const map = Uint8Array.from(p.map, (ch) => ch.charCodeAt(0) - 97);
+    assert.ok(Math.abs(compactness(map) - p.compactness) < 0.001);
+  }
+});
+
+test('the efficiency gap favours whoever wins more seats from an even split', () => {
+  const gaps = plans.map((p) => efficiencyGap(new Annealer(voters, p.map)));
+  assert.ok(gaps[0] < 0 && gaps.at(-1)! > 0);
+});
+
+test('CMA-ES finds the bottom of Ackley, and nobody spends more than one step over budget', () => {
+  const found = [1, 2, 3, 4, 5].filter((seed) => {
+    const race = new Race(LANDSCAPES[0], [2.5, -3], mulberry32(seed));
+    race.advance(BUDGET);
+    for (const r of race.runners) assert.ok(r.used >= BUDGET && r.used < BUDGET + 25);
+    return race.runners.find((r) => r.id === 'cma')!.error < 1e-3;
+  });
+  assert.ok(found.length >= 4);
+});
+
+test('agents that share learn the maze and agents on their own do not', () => {
+  const late = (openness: number) => {
+    let sum = 0;
+    for (let seed = 0; seed < 10; seed++) {
+      const p = new Population(openness, mulberry32(seed));
+      while (p.history.length < 500) p.tick();
+      sum += p.history.slice(-20).reduce((a, b) => a + b) / 20;
+    }
+    return sum / 10;
+  };
+  assert.ok(late(0) < 0.1);
+  assert.ok(late(0.5) > 0.7);
+});
+
+test('rays stop at walls', () => {
+  assert.ok(Math.abs(castRay(1.5, 1.5, Math.PI).depth - 0.5) < 1e-6);
+  assert.ok(Math.abs(castRay(1.5, 1.5, 0).depth - 12.5) < 1e-6);
+});
+
+test('the autopilot clears the first wave without leaving the map', () => {
+  const cleared = [1, 2, 3, 4, 5, 6].filter((seed) => {
+    const g = new Game(mulberry32(seed));
+    for (let t = 0; t < 120_000 && g.phase === 'playing'; t += 16) {
+      if (g.ammo === 0) g.startReload();
+      g.update(16, g.autopilot());
+      assert.ok(!isWall(g.x, g.y));
+    }
+    return g.phase === 'clear';
+  });
+  assert.ok(cleared.length >= 4, `cleared ${cleared.length} of 6`);
+});
