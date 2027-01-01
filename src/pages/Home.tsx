@@ -3,6 +3,7 @@ import Attract from '../dooom/Attract';
 import LiveMap from '../components/LiveMap';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
 import { NOTES } from './Notes';
+import { QUOTE } from './Readme';
 import Mazes from '../components/Mazes';
 import Battle, { END } from '../components/Battle';
 import Plan from '../components/Plan';
@@ -128,6 +129,11 @@ export default function Home() {
             </div>
           </article>
         </div>
+      </section>
+
+      <section className="pledge">
+        <blockquote>{QUOTE}</blockquote>
+        <p><a href="/readme/">README for Future Employers</a></p>
       </section>
 
       <section className="more">

@@ -14,10 +14,13 @@ const CARDS = [
   { id: 'nigirimon', path: '/nigirimon/', pick: '.roster', wait: 800, title: 'NigiriMon', text: 'Sushi with opinions', bg: '#ffc93c', ink: '#11182b', size: 82 },
   { id: 'blueprints', path: '/blueprints/', pick: '.plan-view', wait: 3500, title: 'A PDF you can measure', text: 'BluePrints reads drawings as geometry', bg: '#123a8c', ink: '#fff', size: 72, fit: 'contain' },
   { id: 'zetastar', path: '/zetastar/', pick: '.battle', wait: 12000, title: 'Outgunned, then unstoppable', text: 'A StarCraft II bot’s comeback win', bg: '#11182b', ink: '#fff', size: 64, fit: 'contain' },
+  { id: 'readme', path: '/readme/', pick: '.readme blockquote', wait: 300, title: 'README for Future Employers', text: 'What I value, and what I won’t compromise', bg: '#11182b', ink: '#fff', size: 62, fit: 'contain' },
 ];
 
 const browser = await chromium.launch();
+const only = process.argv[2]; // Optional: redraw a single card, such as `readme`.
 for (const card of CARDS) {
+  if (only && card.id !== only) continue;
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(SITE + card.path);
   await page.waitForTimeout(card.wait);

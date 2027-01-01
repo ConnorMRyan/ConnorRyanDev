@@ -12,6 +12,7 @@ import Benchmark from './pages/notes/Benchmark';
 import Compactness from './pages/notes/Compactness';
 import NearMisses from './pages/notes/NearMisses';
 import Notes from './pages/Notes';
+import Readme from './pages/Readme';
 import Redistricting from './pages/Redistricting';
 import ZetaStar from './pages/ZetaStar';
 
@@ -26,6 +27,7 @@ const components: Record<PagePath, ComponentType> = {
   '/nigirimon/': NigiriMon,
   '/blueprints/': Blueprints,
   '/zetastar/': ZetaStar,
+  '/readme/': Readme,
   '/notes/': Notes,
   '/notes/compactness/': Compactness,
   '/notes/near-misses/': NearMisses,

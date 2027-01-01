@@ -14,7 +14,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <nav aria-label="Main">
           <a href="/#projects">Projects</a>
           <a href="/notes/">Notes</a>
-          <a href={GITHUB}>GitHub</a>
+          <a href="/readme/">README</a>
+          <a href={GITHUB} className="wide-only">GitHub</a>
           <a href={LINKEDIN} className="wide-only">LinkedIn</a>
           <button className="theme" aria-label="Dark mode" aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
             <svg viewBox="0 0 24 24" aria-hidden="true">

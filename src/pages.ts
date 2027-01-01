@@ -43,6 +43,11 @@ export const PAGES = [
     description: 'Watch a StarCraft II bot come back from behind and beat the VeryHard AI, replayed from the real game.',
   },
   {
+    path: '/readme/',
+    title: 'README for Future Employers | Connor Ryan',
+    description: 'What I value, what I won’t compromise, and how I evaluate the ethics of the systems I join.',
+  },
+  {
     path: '/notes/',
     title: 'Engineering notes | Connor Ryan',
     description: 'The detective work behind the projects: three hard problems, the evidence and the fixes.',
