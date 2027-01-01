@@ -7,7 +7,7 @@ dependencies are React and a font.
 | --- | --- | --- |
 | [Home and Redistricting](https://connorryan.dev/redistricting/) | Simulated annealing over district maps, about three million moves per search | `src/live/annealer.ts` |
 | [ProjectNadir](https://connorryan.dev/nadir/) | Five optimizers racing over a 3D surface drawn on a 2D canvas | `src/live/optimizers.ts`, `src/components/Surface.tsx` |
-| [CoffeeShop](https://connorryan.dev/coffeeshop/) | Q-learning agents that share their most surprising experiences | `src/live/sharing.ts` |
+| [CoffeeShop](https://connorryan.dev/coffeeshop/) | A toy maze demo of experience sharing, using table-based Q-learning. The framework itself trains PPO agents | `src/live/sharing.ts` |
 | [DOOOM](https://connorryan.dev/dooom/) | A raycasting shooter that writes its own pixels | `src/dooom/` |
 | [BluePrints](https://connorryan.dev/blueprints/) | A viewer for geometry extracted from a PDF, with snapping and measuring | `src/components/Plan.tsx` |
 | [ZetaStar](https://connorryan.dev/zetastar/) | A StarCraft II game replayed from its replay file | `src/components/Battle.tsx` |

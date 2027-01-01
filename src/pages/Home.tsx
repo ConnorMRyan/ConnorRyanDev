@@ -12,11 +12,36 @@ import { LANDSCAPES } from '../live/optimizers';
 import { useMotion } from '../live/useLoop';
 import Sprite from '../nigirimon/Sprite';
 
-const more = [
+const more: { name: string; text: string; tech: string; status?: string; href?: string }[] = [
   {
     name: 'Collatz paper',
     text: '“Structural Bounds, Entropic Collapse, and Transcendence in the Collatz Process”, 2025.',
     tech: 'Mathematics',
+  },
+  {
+    name: 'AIsaac',
+    text: 'A reinforcement learning agent for The Binding of Isaac. It trains in a Python simulation inspired by the game. Early versions ran DQN across parallel environments, and the current one uses PPO, with an experimental DreamerV3 alongside. For the real game, a socket server takes in its state as JSON and answers with button presses.',
+    tech: 'Python, PyTorch, Stable-Baselines3',
+    status: 'In development, source not public',
+  },
+  {
+    name: 'RuneLite Plugin',
+    text: 'Low GP Mode, a plugin for the Old School RuneScape client RuneLite. When you complete a Combat Achievement, it records your inventory, worn gear and rune pouch, adds up their value and saves the snapshot as JSON.',
+    tech: 'Java, RuneLite API',
+    status: 'Source not public',
+  },
+  {
+    name: 'ADOM OCR Bot',
+    text: 'An early prototype that gives a program eyes on the roguelike ADOM. It finds the game’s window, captures the screen and uses optical character recognition to turn the picture into text.',
+    tech: 'Python, Tesseract, Pillow',
+    status: 'Prototype',
+    href: `${GITHUB}/AdomCord`,
+  },
+  {
+    name: 'Zork Discord Bot',
+    text: 'Play Zork together in a Discord channel. Each channel gets its own game, running as a separate process of the dfrotz interpreter. The bot passes commands in, reads until the next prompt and fits long replies into Discord’s message limit.',
+    tech: 'Python, asyncio, discord.py',
+    status: 'Source not public',
   },
 ];
 
@@ -86,7 +111,7 @@ export default function Home() {
             </div>
             <div>
               <h3><a href="/nigirimon/">NigiriMon</a></h3>
-              <p>Build a team of sushi creatures and battle a rival that weighs every move. It runs on the battle engine I started in Java in 2020, rebuilt for the browser and matched to the original hit for hit.</p>
+              <p>Build a team of sushi creatures and battle a rival that weighs every move. It’s a browser port of the battle simulator I started in Java in 2020, and an automated parity suite checks its damage against the original across 300 recorded attacks.</p>
               <p className="tech">Java, TypeScript, React</p>
             </div>
           </article>
@@ -96,11 +121,11 @@ export default function Home() {
             <div>
               <h3><a href="/coffeeshop/">CoffeeShop</a></h3>
               <p>
-                Alone, these agents almost never solve this maze. Sharing their biggest discoveries, they crack it together, and
-                the yellow trails show them learning the way out. This is the idea behind CoffeeShop, my multi-agent
-                reinforcement learning framework.
+                My experimental framework for multi-agent reinforcement learning. Independent PPO agents pool their experience, a
+                central Mediator scores which steps are worth learning from, and controlled tests probe when sharing helps and when
+                it hurts. This maze is a small demo of the idea, with yellow trails showing the way out as agents learn it.
               </p>
-              <p className="tech">PyTorch, NumPy, ONNX</p>
+              <p className="tech">Multi-agent PPO, PyTorch, NumPy</p>
               <button onClick={() => setRound(round + 1)}>Start them over</button>
             </div>
           </article>
@@ -153,9 +178,9 @@ export default function Home() {
         <ul>
           {more.map((p) => (
             <li key={p.name}>
-              <h3>{p.name}</h3>
+              <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
               <p>{p.text}</p>
-              <p className="tech">{p.tech}</p>
+              <p className="tech">{p.tech}{p.status && ` · ${p.status}`}</p>
             </li>
           ))}
         </ul>
