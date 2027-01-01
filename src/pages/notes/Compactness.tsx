@@ -87,8 +87,8 @@ exposed_sides = (
 )`}</code></pre>
       <p>
         The border is labeled -1 and districts are numbered from 0 to 17, so a district can never be mistaken for the border.
-        One of the map generators sometimes leaves cells unassigned, and it marks them -1 too. Those cells belong to no district,
-        so the scores of the real ones still come out right.
+        One of the map generators used to leave some cells unassigned, and it marked them -1 too. Those cells belonged to no
+        district, so the scores of the real ones still came out right, and the generator <a href={`${GITHUB}/Epsilon_Systems/pull/2`}>now assigns every cell</a>.
       </p>
       <p>
         With the border in place, the edge of the grid no longer needs special handling, and the code no longer needs a SciPy
