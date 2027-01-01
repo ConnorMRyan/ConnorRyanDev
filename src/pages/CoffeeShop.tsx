@@ -6,6 +6,8 @@ import { DEFAULT_SIZE, SIZES, TRAP_SIZES, type Maze, type Population } from '../
 
 const ROUNDS = 600;
 const SMOOTH = 15;
+/** The round when one agent starts lying, late enough that most groups have learned the way out. */
+const LIAR_FROM = 400;
 
 /** Share of agents at the exit, averaged over the last few rounds. */
 function curve(history: number[]): string {
@@ -32,6 +34,8 @@ interface Group {
   name: string;
   /** Openness, or 'slider' to follow the slider, or 'adaptive'. */
   open: number | 'slider' | 'adaptive';
+  /** Agents copy one teacher at a time, and only if it pays off. */
+  trust?: boolean;
 }
 
 interface Scene {
@@ -43,6 +47,10 @@ interface Scene {
   traps: boolean;
   controls: ('openness' | 'size')[];
   more?: ReactNode;
+  /** One agent turns into a liar partway through. */
+  liar?: boolean;
+  /** Maze size to start with, if not the usual one. */
+  size?: number;
   /** Show the maze builder. */
   builder?: boolean;
 }
@@ -101,8 +109,33 @@ const SCENES: Scene[] = [
     controls: ['openness', 'size'],
   },
   {
+    id: 'who-to-trust',
+    tab: '4. Who to trust',
+    title: 'One agent starts lying. Who falls for it?',
+    text: `At round ${LIAR_FROM}, one agent turns. It claims it gets out every time and passes off bad moves as the way to the exit. Agents that trust everyone follow it and forget what they knew. With earned trust, an agent copies one teacher at a time, only if that teacher claims to be doing better, and drops it if copying doesn’t pay off. By round ${LIAR_FROM} most of them know the way out, so they have no reason to listen.`,
+    groups: [{ name: 'Trusting everyone', open: 'slider' }, { name: 'Earned trust', open: 'slider', trust: true }],
+    traps: false,
+    controls: ['openness', 'size'],
+    liar: true,
+    size: 7,
+    more: (
+      <details>
+        <summary>See the numbers</summary>
+        <p>
+          These are averages from 20 runs of the 7 by 7 maze at openness 0.5. Before the lies, 89% of the agents that trust everyone got
+          out, and 82% of those with earned trust. In the last 150 rounds, it was 5% and 94%. The liar isn’t counted.
+        </p>
+        <p>
+          Earned trust has costs. Agents learn a little slower with one teacher at a time, and someone honest has to succeed
+          first. With a liar from round 1 in the 9 by 9 maze, neither group got out. Bigger mazes blunt the lies, probably because longer
+          rounds give agents time to unlearn them. Turn up the openness to make the lies stick.
+        </p>
+      </details>
+    ),
+  },
+  {
     id: 'build',
-    tab: '4. Build a maze',
+    tab: '5. Build a maze',
     title: 'Draw a maze and see who gets out',
     text: 'Now it’s your turn. Draw winding corridors, leave it wide open or start from a random maze, and see when sharing makes a difference.',
     groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
@@ -117,7 +150,7 @@ const EMPTY = { d: '', n: 0, open: 1 };
 function Demo({ scene }: { scene: Scene }) {
   const { groups, traps, controls } = scene;
   const [openness, setOpenness] = useState(0.5);
-  const [size, setSize] = useState(DEFAULT_SIZE);
+  const [size, setSize] = useState(scene.size ?? DEFAULT_SIZE);
   const [custom, setCustom] = useState<Maze>();
   const [running, setRunning] = useState(true);
   const [round, setRound] = useState(0);
@@ -133,7 +166,7 @@ function Demo({ scene }: { scene: Scene }) {
   const sizes = traps ? TRAP_SIZES : SIZES;
   const adapting = groups.some((g) => g.open === 'adaptive');
 
-  const maze = ({ name, open }: Group, track: (p: Population) => void, now: number, onAlone?: (p: Population) => void) => (
+  const maze = ({ name, open, trust }: Group, track: (p: Population) => void, now: number, onAlone?: (p: Population) => void) => (
     <div>
       <h3>{name}</h3>
       {/* The first scene doesn't explain openness yet, so it describes the groups in words. */}
@@ -147,6 +180,8 @@ function Demo({ scene }: { scene: Scene }) {
         adaptive={open === 'adaptive'}
         traps={traps}
         bars={adapting}
+        liarFrom={scene.liar ? LIAR_FROM : undefined}
+        trust={trust}
         size={size}
         custom={custom}
         running={running}
@@ -167,6 +202,7 @@ function Demo({ scene }: { scene: Scene }) {
         <li><i className="dot" aria-hidden="true" />An agent</li>
         <li><i className="exit" aria-hidden="true" />The exit</li>
         {traps && <li><i className="trap" aria-hidden="true" />A trap that ends the round</li>}
+        {scene.liar && <li><i className="liar" aria-hidden="true" />The liar</li>}
         <li><i className="known" aria-hidden="true" />The path it has learned, brighter near the exit</li>
       </ul>
       {scene.builder && (
@@ -187,7 +223,7 @@ function Demo({ scene }: { scene: Scene }) {
         <div className="cafe-controls">
           {controls.includes('openness') && (
             <>
-              <label htmlFor="openness">{groups.find((g) => g.open === 'slider')!.name === 'Sharing' ? 'Openness' : 'Fixed openness'} <output>{openness.toFixed(2)}</output></label>
+              <label htmlFor="openness">{adapting ? 'Fixed openness' : 'Openness'} <output>{openness.toFixed(2)}</output></label>
               <input id="openness" type="range" min="0.05" max="1" step="0.05" value={openness} onChange={(e) => setOpenness(+e.target.value)} />
             </>
           )}
@@ -226,7 +262,9 @@ function Demo({ scene }: { scene: Scene }) {
         <figure>
           <svg viewBox="-44 0 660 222" role="img" aria-label={`Share of agents reaching the exit, round by round: ${hidden ? 'On their own, ' : ''}${groups[0].name} and ${groups[1].name}.`}>
             <path d="M0 20H600M0 105H600M0 190H600" stroke="#fff" strokeOpacity="0.3" />
+            {scene.liar && <path d={`M${((LIAR_FROM / ROUNDS) * 600).toFixed(0)} 20V190`} stroke="#fff" strokeOpacity="0.7" strokeWidth="2" />}
             <g fill="#fff" fontSize="15">
+              {scene.liar && <text x={(LIAR_FROM / ROUNDS) * 600} y="214" textAnchor="middle">The lies start</text>}
               <text x="-8" y="25" textAnchor="end">All</text>
               <text x="-8" y="195" textAnchor="end">0</text>
               <text x="0" y="214">Round 1</text>

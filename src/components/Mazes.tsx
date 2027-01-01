@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AGENTS, DEFAULT_SIZE, Population, ROUTE, type Maze } from '../live/sharing';
+import { AGENTS, DEFAULT_SIZE, LIAR, Population, ROUTE, type Maze } from '../live/sharing';
 import { useTheme } from '../live/theme';
 import { useCanvasSize, useLoop } from '../live/useLoop';
 
@@ -24,6 +24,10 @@ interface Props {
   traps?: boolean;
   /** Let each agent set its own openness. */
   adaptive?: boolean;
+  /** The last agent starts lying at this round. */
+  liarFrom?: number;
+  /** Agents copy one teacher at a time, and only if it pays off. */
+  trust?: boolean;
   /** Draw each agent's openness as a bar under its maze. */
   bars?: boolean;
   restartKey?: unknown;
@@ -33,7 +37,7 @@ interface Props {
 }
 
 /** Eight agents, each in its own copy of the maze. Cells fill in as an agent learns they lead to the exit. */
-export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, custom, traps = false, adaptive = false, bars = false, restartKey, onEpisode, onAlone }: Props) {
+export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, custom, traps = false, adaptive = false, bars = false, liarFrom, trust = false, restartKey, onEpisode, onAlone }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const population = useRef<Population | null>(null);
   const alone = useRef<Population | null>(null);
@@ -87,26 +91,33 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
         g.stroke();
       }
       const at = p.at[n];
-      g.fillStyle = agent;
+      const lying = n === LIAR && p.lying;
+      g.fillStyle = lying ? '#8a1538' : agent;
       g.beginPath();
       g.arc(ox + ((at % width) + 0.5) * cell, oy + (Math.floor(at / width) + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
       g.fill();
+      if (lying) {
+        const edge = Math.max(3, side * 0.035);
+        g.strokeStyle = '#8a1538';
+        g.lineWidth = edge;
+        g.strokeRect(ox + edge / 2, oy + edge / 2, side - edge, side - edge);
+      }
     }
   }
 
   const report = () => {
     const p = population.current!;
-    setSolved(p.solved.filter(Boolean).length);
+    setSolved(p.solved.slice(0, p.honest).filter(Boolean).length);
     onEpisode?.(p);
   };
 
   useEffect(() => {
-    population.current = new Population(openness, Math.random, { size, traps, adaptive, custom });
+    population.current = new Population(openness, Math.random, { size, traps, adaptive, custom, liarFrom, trust });
     alone.current = onAlone ? new Population(0, Math.random, { size, traps, custom }) : null;
     if (alone.current) onAlone!(alone.current);
     report();
     draw();
-  }, [restartKey, size, traps, adaptive, custom]);
+  }, [restartKey, size, traps, adaptive, custom, liarFrom, trust]);
   useEffect(() => {
     population.current!.openness = openness;
   }, [openness]);
@@ -134,6 +145,6 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
   );
 
   return (
-    <canvas ref={canvas} className="mazes" role="img" aria-label={`${label}: ${solved} of ${AGENTS} agents reached the exit in the last round.`} />
+    <canvas ref={canvas} className="mazes" role="img" aria-label={`${label}: ${solved} of ${liarFrom === undefined ? AGENTS : LIAR} agents reached the exit in the last round.`} />
   );
 }

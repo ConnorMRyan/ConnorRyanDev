@@ -146,6 +146,20 @@ test('with traps, agents that adapt beat agents that trust everything', () => {
   assert.ok(late(0.5, false) < 0.6);
 });
 
+test('a liar ruins a group that trusts everyone, but not one where trust is earned', () => {
+  const after = (trust: boolean) => {
+    let sum = 0;
+    for (let seed = 201; seed <= 210; seed++) {
+      const p = new Population(0.5, mulberry32(seed), { size: 7, liarFrom: 400, trust });
+      while (p.history.length < 600) p.tick();
+      sum += p.history.slice(-150).reduce((a, b) => a + b) / 150;
+    }
+    return sum / 10;
+  };
+  assert.ok(after(false) < 0.2);
+  assert.ok(after(true) > 0.8);
+});
+
 test('rays stop at walls', () => {
   assert.ok(Math.abs(castRay(1.5, 1.5, Math.PI).depth - 0.5) < 1e-6);
   assert.ok(Math.abs(castRay(1.5, 1.5, 0).depth - 12.5) < 1e-6);
