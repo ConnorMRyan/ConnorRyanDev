@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import Battle, { armies, clock, END, losses } from '../components/Battle';
-import { GITHUB } from '../components/Layout';
 import data from '../data/zetastar.json';
 import { useMotion } from '../live/useLoop';
+import ProjectFrame from '../components/ProjectFrame';
 
 const CHAPTERS = [
   { at: 0, name: 'Build-up', text: 'Both sides expand and raise an army. ZetaStar calls its units home to defend four times and doesn’t lose a single one.' },
@@ -42,7 +42,7 @@ export default function ZetaStar() {
   };
 
   return (
-    <>
+    <ProjectFrame name="ZetaStar">
       <section className="war">
         <div className="war-head">
           <h1>Outgunned, then unstoppable</h1>
@@ -100,8 +100,7 @@ export default function ZetaStar() {
           dots show where ZetaStar’s orders were aimed. Army value is the minerals and gas spent on units alive at the time. The game comes from a
           three-game test run in which ZetaStar beat VeryHard twice.
         </p>
-        <p><a href={`${GITHUB}/ZetaStar`}>See ZetaStar on GitHub</a></p>
       </section>
-    </>
+    </ProjectFrame>
   );
 }

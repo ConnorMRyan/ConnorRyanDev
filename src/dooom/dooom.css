@@ -1,4 +1,4 @@
-.dooom-stage { background: #2a0c07; color: #fff; padding: clamp(16px, 2.4vw, 32px) var(--gutter) clamp(32px, 4vw, 56px); }
+.dooom-stage { background: #2a0c07; color: #fff; padding: var(--hero); }
 .dooom-stage > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; max-width: min(1180px, 118svh); margin: 0 auto 16px; }
 .dooom-stage header p { margin: 0; font-size: 1.15rem; }
 .dooom { max-width: min(1180px, 118svh); margin: 0 auto; outline: 0; }

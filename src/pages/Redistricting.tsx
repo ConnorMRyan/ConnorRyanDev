@@ -2,13 +2,14 @@ import LiveMap from '../components/LiveMap';
 import { GITHUB } from '../components/Layout';
 import { POPULATION_TOLERANCE } from '../live/annealer';
 import { DISTRICTS, plans } from '../redistricting';
+import ProjectFrame from '../components/ProjectFrame';
 
 const runs = plans[0].runs;
 const most = Math.max(...plans.map((p) => p.hits));
 
 export default function Redistricting() {
   return (
-    <>
+    <ProjectFrame name="Epsilon">
       <section className="opening">
         <LiveMap initial={2} detailed>
           <div className="intro">
@@ -94,6 +95,6 @@ export default function Redistricting() {
           {Math.max(...plans.map((p) => p.compactness)).toFixed(2)} on the Polsby–Popper scale, where a circle scores 1.
         </p>
       </section>
-    </>
+    </ProjectFrame>
   );
 }

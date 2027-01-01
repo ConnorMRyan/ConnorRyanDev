@@ -29,8 +29,8 @@ export const PAGES = [
   },
   {
     path: '/nigirimon/',
-    title: 'NigiriMon | Connor Ryan',
-    description: 'Pick a team of three sushi creatures and battle the computer, on an engine checked against my Java original across 300 recorded attacks.',
+    title: 'PokeMaven and NigiriMon | Connor Ryan',
+    description: 'A turn-based battle engine in Java, with a browser port you can play. The two match on all 300 recorded attacks.',
   },
   {
     path: '/blueprints/',

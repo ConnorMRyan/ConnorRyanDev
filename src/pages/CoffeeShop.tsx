@@ -3,6 +3,7 @@ import { GITHUB } from '../components/Layout';
 import MazeBuilder from '../components/MazeBuilder';
 import Mazes from '../components/Mazes';
 import { DEFAULT_SIZE, SIZES, TRAP_SIZES, type Maze, type Population } from '../live/sharing';
+import ProjectFrame from '../components/ProjectFrame';
 
 const ROUNDS = 600;
 const SMOOTH = 15;
@@ -347,7 +348,7 @@ export default function CoffeeShop() {
   };
 
   return (
-    <>
+    <ProjectFrame name="CoffeeShop">
       <section className="cafe">
         <div className="cafe-head">
           <h1>What if agents could choose who to listen to?</h1>
@@ -426,6 +427,6 @@ export default function CoffeeShop() {
           <a href={`${GITHUB}/CoffeeShop/blob/master/COFFEESHOP.MD`}>the paper draft</a>.
         </p>
       </section>
-    </>
+    </ProjectFrame>
   );
 }

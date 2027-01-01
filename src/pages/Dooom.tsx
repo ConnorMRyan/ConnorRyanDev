@@ -1,9 +1,9 @@
-import { GITHUB } from '../components/Layout';
 import Play from '../dooom/Play';
+import ProjectFrame from '../components/ProjectFrame';
 
 export default function Dooom() {
   return (
-    <>
+    <ProjectFrame name="DOOOM">
       <section className="dooom-stage">
         <header>
           <h1>DOOOM</h1>
@@ -48,8 +48,7 @@ export default function Dooom() {
           directly into a pixel buffer. It also improves on two details. Enemies now disappear gradually behind corners, where the
           original showed or hid them all at once, and they start each wave a little farther away from you.
         </p>
-        <p><a href={`${GITHUB}/DOOOM`}>See the Python original on GitHub</a></p>
       </section>
-    </>
+    </ProjectFrame>
   );
 }

@@ -11,7 +11,7 @@ const CARDS = [
   { id: 'nadir', path: '/nadir/', pick: '.surface', wait: 3500, title: 'Which way is down?', text: 'Five optimizers race to the bottom', bg: '#11182b', ink: '#fff', fit: 'cover' },
   { id: 'coffeeshop', path: '/coffeeshop/', pick: '.pair > :last-child canvas', wait: 11000, title: 'CoffeeShop', text: 'Agents that learn from each other', bg: '#1f5fd6', ink: '#fff', size: 78, fit: 'contain' },
   { id: 'dooom', path: '/dooom/', pick: '.screen canvas', wait: 4000, title: 'DOOOM', text: 'A shooter with no image files. Play it in your browser.', bg: '#2a0c07', ink: '#fff' },
-  { id: 'nigirimon', path: '/nigirimon/', pick: '.roster', wait: 800, title: 'NigiriMon', text: 'Sushi with opinions', bg: '#ffc93c', ink: '#11182b', size: 82 },
+  { id: 'nigirimon', path: '/nigirimon/', pick: '.roster', wait: 800, title: 'PokeMaven', text: 'A Java battle engine, now with sushi', bg: '#ffc93c', ink: '#11182b', size: 70 },
   { id: 'blueprints', path: '/blueprints/', pick: '.plan-view', wait: 3500, title: 'A PDF you can measure', text: 'BluePrints reads drawings as geometry', bg: '#123a8c', ink: '#fff', size: 72, fit: 'contain' },
   { id: 'zetastar', path: '/zetastar/', pick: '.battle', wait: 12000, title: 'Outgunned, then unstoppable', text: 'A StarCraft II bot’s comeback win', bg: '#11182b', ink: '#fff', size: 64, fit: 'contain' },
   { id: 'readme', path: '/readme/', pick: '.readme blockquote', wait: 300, title: 'README for Future Employers', text: 'What I value, and what I won’t compromise', bg: '#11182b', ink: '#fff', size: 62, fit: 'contain' },
