@@ -14,7 +14,7 @@ export default function Heatmap() {
         <div>
           <h2>Ten dimensions separate the best from the rest</h2>
           <p>
-            This chart compares {optimizers.length} of ProjectNadir’s optimizers on {functions.length} test functions. Each square shows how many of{' '}
+            This chart compares ProjectNadir’s {optimizers.length} optimizers on {functions.length} test functions. Each square shows how many of{' '}
             {results.starts} random starts finished within {results.tolerance} of the true minimum, so darker is better.
           </p>
         </div>
@@ -65,22 +65,21 @@ export default function Heatmap() {
           <h3>Why Powell wins</h3>
           <p>
             Powell’s method starts by searching along one axis at a time. Most of these functions are separable, which means each
-            axis can be solved on its own, so they play to its strengths. Real problems are rarely that simple.
+            axis can be solved on its own, so they play to its strengths. Real problems are rarely that simple. In 10 dimensions its closest rival is NGOpt, which picks an algorithm to suit each problem.
           </p>
         </div>
         <div>
-          <h3>Why Adam scores zero</h3>
+          <h3>Why Adam barely scores</h3>
           <p>
             The benchmark gives Adam a step size of 0.001 and at most 1,000 steps, so from most starting points it can’t travel far
-            enough to reach the minimum. The zero says more about those settings than about Adam.
+            enough to reach the minimum. The result says more about those settings than about Adam.
           </p>
         </div>
         <div>
-          <h3>What’s missing</h3>
+          <h3>Not an equal race</h3>
           <p>
-            Ellipsoid, Discus and Zakharov are left out because, at the time of this run, the benchmark treated any value above a million as infinite, which broke
-            many of their runs. <a href="/notes/benchmark/">I wrote about that here.</a> NGOpt is missing too, because the
-            benchmark counts its library’s warnings as crashes.
+            The benchmark limits most optimizers by iterations, and some use far more function evaluations per iteration than
+            others. An earlier version also broke three of these functions. <a href="/notes/benchmark/">I wrote about both here.</a>
           </p>
         </div>
       </div>

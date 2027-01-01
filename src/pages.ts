@@ -15,7 +15,7 @@ export const PAGES = [
   {
     path: '/nadir/',
     title: 'ProjectNadir | Connor Ryan',
-    description: 'Watch five optimizers race to the bottom of a 3D landscape, then see how 16 of them compare in a full benchmark.',
+    description: 'Watch five optimizers race to the bottom of a 3D landscape, then see how 17 of them compare in a full benchmark.',
   },
   {
     path: '/coffeeshop/',

@@ -84,8 +84,9 @@ export default function Benchmark() {
         50 on these five problems.
       </p>
       <p>
-        The <a href="/nadir/">chart on this site</a> comes from a run before the fix, so it leaves out Ellipsoid, Discus and
-        Zakharov, and it says so. They test badly scaled problems, which are common in practice, so they belong in the next run.
+        The <a href="/nadir/">chart on this site</a> now comes from a new run with the fix in place. All 5,890 trials finished,
+        and Ellipsoid, Discus and Zakharov are back in. They test badly scaled problems, which are common in practice. Powell’s
+        method solved all three in all 10 runs, in both 2 and 10 dimensions, and it still leads overall.
       </p>
 
       <h2>What a fair comparison still needs</h2>
