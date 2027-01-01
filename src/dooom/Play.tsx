@@ -138,7 +138,7 @@ export default function Play() {
     canvas,
     (dt) => {
       if (game.current!.phase !== 'playing') game.current = new Game();
-      game.current!.update(dt, game.current!.autopilot());
+      game.current!.update(dt, game.current!.autopilot(dt));
       renderer.current!.draw(game.current!);
     },
     motion && !started,

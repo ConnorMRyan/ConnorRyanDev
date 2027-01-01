@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { Annealer, compactness, efficiencyGap, mulberry32, POPULATION_TOLERANCE } from '../src/live/annealer.ts';
 import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
 import { maze, Population, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
-import { castRay, Game, isWall } from '../src/dooom/engine.ts';
+import { blocked, castRay, Game, isWall, SPRITES } from '../src/dooom/engine.ts';
 import { DISTRICTS, plans, SIZE, voters } from '../src/redistricting.ts';
 
 const even = plans.find((p) => p.wins === 9)!.map;
@@ -143,4 +143,37 @@ test('the autopilot clears the first wave without leaving the map', () => {
     return g.phase === 'clear';
   });
   assert.ok(cleared.length >= 4, `cleared ${cleared.length} of 6`);
+});
+
+test('enemies go around corners without touching a wall, and always arrive', () => {
+  for (let seed = 0; seed < 5; seed++) {
+    const g = new Game(mulberry32(seed));
+    g.health = 1e9;
+    const first = new Map(g.enemies.map((e) => [e, Math.hypot(e.x - g.x, e.y - g.y)]));
+    for (let t = 0; t < 40000; t += 16) {
+      g.update(16, { forward: 0, strafe: 0, turn: 0, fire: false });
+      for (const e of g.enemies) assert.ok(!blocked(e.x, e.y, (SPRITES[e.kind].scale * SPRITES[e.kind].ratio) / 2), `${e.x}, ${e.y}`);
+    }
+    for (const e of g.enemies) assert.ok(Math.hypot(e.x - g.x, e.y - g.y) < 2.5, `started ${first.get(e)} away`);
+  }
+});
+
+test('the autopilot does not dither when enemies slip in and out of view', () => {
+  let [reversals, last, since] = [0, 0, 0];
+  for (let seed = 0; seed < 5; seed++) {
+    let g = new Game(mulberry32(seed));
+    for (let t = 0; t < 60000; t += 16) {
+      if (g.phase === 'dead') g = new Game(mulberry32(seed + t));
+      else g.nextWave();
+      if (g.ammo === 0) g.startReload();
+      const input = g.autopilot(16);
+      g.update(16, input);
+      since += 16;
+      const way = Math.abs(input.turn) > 0.15 ? Math.sign(input.turn) : 0;
+      if (way && way !== last && since < 300) reversals++;
+      if (way) [last, since] = [way, 0];
+    }
+  }
+  // It was about 400 a minute before the autopilot learned to commit.
+  assert.ok(reversals / 5 < 40, `${reversals / 5} reversals a minute`);
 });

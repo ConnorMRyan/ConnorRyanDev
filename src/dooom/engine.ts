@@ -44,6 +44,15 @@ export const SPRITES: Record<Kind, { scale: number; shift: number; ratio: number
   ammo: { scale: 0.4, shift: 0.6, ratio: 1 },
 };
 
+/** Half the width of the player, which keeps the view out of the walls. */
+const BODY = 0.2;
+const width = (kind: Kind) => (SPRITES[kind].scale * SPRITES[kind].ratio) / 2;
+
+interface Spot {
+  x: number;
+  y: number;
+}
+
 export interface Thing {
   kind: Kind;
   x: number;
@@ -87,6 +96,47 @@ export function castRay(x: number, y: number, angle: number) {
   }
 }
 
+/** Whether a body this wide would touch a wall here. */
+export const blocked = (x: number, y: number, r: number) =>
+  isWall(x - r, y - r) || isWall(x + r, y - r) || isWall(x - r, y + r) || isWall(x + r, y + r);
+
+/** Whether a body this wide can walk straight from one spot to another. */
+function clear(from: Spot, to: Spot, r: number): boolean {
+  const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 0.1);
+  for (let i = 1; i <= steps; i++) {
+    if (blocked(from.x + ((to.x - from.x) * i) / steps, from.y + ((to.y - from.y) * i) / steps, r)) return false;
+  }
+  return true;
+}
+
+const SIDE = MAP.length;
+const cell = (s: Spot) => Math.floor(s.y) * SIDE + Math.floor(s.x);
+const middle = (c: number): Spot => ({ x: (c % SIDE) + 0.5, y: Math.floor(c / SIDE) + 0.5 });
+
+/** Steps from every cell to the target's cell, by breadth-first search. */
+function distances(target: Spot): Map<number, number> {
+  const steps = new Map([[cell(target), 0]]);
+  for (const c of steps.keys()) {
+    for (const next of [c + 1, c - 1, c + SIDE, c - SIDE]) {
+      if (!steps.has(next) && !isWall(next % SIDE, Math.floor(next / SIDE))) steps.set(next, steps.get(c)! + 1);
+    }
+  }
+  return steps;
+}
+
+/** Where to head next: straight for the target if the way is clear, or else as far along the route as a straight line goes. */
+function waypoint(from: Spot, target: Spot, r: number, steps: Map<number, number>): Spot {
+  if (clear(from, target, r)) return target;
+  let at = cell(from);
+  let best = middle(at);
+  for (;;) {
+    const next = [at + 1, at - 1, at + SIDE, at - SIDE].find((c) => steps.get(c) === steps.get(at)! - 1);
+    if (next === undefined || !clear(from, middle(next), r)) return best;
+    at = next;
+    best = middle(at);
+  }
+}
+
 const wrap = (a: number) => a - TAU * Math.round(a / TAU);
 
 export class Game {
@@ -105,6 +155,11 @@ export class Game {
   enemies: Thing[] = [];
   pickups: Thing[] = [];
   private shotClock = 0;
+  // What the autopilot is up to.
+  private foe: Thing | null = null;
+  private hold = 0;
+  private retreating = false;
+  private readonly drive = { forward: 0, turn: 0 };
   private readonly random: () => number;
 
   constructor(random: () => number = Math.random) {
@@ -143,9 +198,13 @@ export class Game {
     if (this.reload === 0 && this.ammo < MAX_AMMO) this.reload = RELOAD_MS;
   }
 
-  private walk(dx: number, dy: number, who: { x: number; y: number }) {
-    if (!isWall(who.x + dx, who.y)) who.x += dx;
-    if (!isWall(who.x, who.y + dy)) who.y += dy;
+  private walk(dx: number, dy: number, who: Spot, r: number) {
+    if (!blocked(who.x + dx, who.y, r)) who.x += dx;
+    if (!blocked(who.x, who.y + dy, r)) who.y += dy;
+  }
+
+  private sees(t: Spot): boolean {
+    return Math.hypot(t.x - this.x, t.y - this.y) < castRay(this.x, this.y, this.angle + this.bearing(t)).depth;
   }
 
   update(dt: number, input: Input) {
@@ -155,7 +214,7 @@ export class Game {
     this.angle = (this.angle + input.turn * TURN * dt + TAU) % TAU;
     const [cos, sin] = [Math.cos(this.angle), Math.sin(this.angle)];
     const step = (SPEED * dt) / Math.max(1, Math.hypot(input.forward, input.strafe));
-    this.walk((input.forward * cos - input.strafe * sin) * step, (input.forward * sin + input.strafe * cos) * step, this);
+    this.walk((input.forward * cos - input.strafe * sin) * step, (input.forward * sin + input.strafe * cos) * step, this, BODY);
 
     if (this.reload > 0 && (this.reload -= dt) <= 0) {
       this.reload = 0;
@@ -167,18 +226,35 @@ export class Game {
     }
     if (input.fire && this.shot < 0 && this.reload === 0) this.fire();
 
+    const steps = distances(this);
     for (const e of this.enemies) {
+      const r = width(e.kind);
       const { speed, damage } = ENEMY[e.kind as keyof typeof ENEMY];
       e.flash = Math.max(0, e.flash - dt);
-      const [dx, dy] = [this.x - e.x, this.y - e.y];
-      const distance = Math.hypot(dx, dy);
-      if (distance > 0.8) {
-        this.walk((dx / distance) * speed * dt, (dy / distance) * speed * dt, e);
+      // The Python version walks enemies straight at the player. Here they go around corners.
+      if (Math.hypot(this.x - e.x, this.y - e.y) > 0.8 || !this.sees(e)) {
+        const to = waypoint(e, this, r, steps);
+        const [dx, dy] = [to.x - e.x, to.y - e.y];
+        const distance = Math.hypot(dx, dy);
+        const pace = Math.min(speed * dt, distance) / (distance || 1);
+        this.walk(dx * pace, dy * pace, e, r);
       } else {
         this.health = Math.max(0, this.health - (damage * dt) / 1000);
         this.hurt = 200;
       }
     }
+
+    // Nudge enemies apart, so they don't walk inside each other.
+    this.enemies.forEach((a, i) => {
+      for (const b of this.enemies.slice(i + 1)) {
+        const [dx, dy] = [b.x - a.x || 0.01, b.y - a.y];
+        const gap = Math.hypot(dx, dy);
+        if (gap >= 0.55) continue;
+        const push = ((0.55 - gap) * 0.003 * dt) / gap;
+        this.walk(-dx * push, -dy * push, a, width(a.kind));
+        this.walk(dx * push, dy * push, b, width(b.kind));
+      }
+    });
 
     this.pickups = this.pickups.filter((p) => {
       if (Math.hypot(this.x - p.x, this.y - p.y) >= 0.5) return true;
@@ -225,44 +301,33 @@ export class Game {
     );
   }
 
-  /** Plays the game by itself: take the shotgun, walk to the nearest enemy, face it, shoot. */
-  autopilot(): Input {
+  /** Plays the game by itself: take the shotgun, hunt down the nearest enemy, face it, shoot. */
+  autopilot(dt = 16): Input {
     if (this.shot < 0) this.weapon = 1;
-    const near = (list: Thing[]) =>
-      [...list].sort((a, b) => Math.hypot(a.x - this.x, a.y - this.y) - Math.hypot(b.x - this.x, b.y - this.y))[0];
-    const enemy = near(this.enemies);
-    if (!enemy) return IDLE;
-    const distance = Math.hypot(enemy.x - this.x, enemy.y - this.y);
-    const seen = distance < castRay(this.x, this.y, this.angle + this.bearing(enemy)).depth;
-    // Nearby enemies get faced even through a corner, or the view flickers between them and the path.
-    const engage = seen || distance < 1.3;
-    const goal = engage ? enemy : this.stepToward(enemy);
-    const off = this.bearing(goal);
-    return {
-      forward: engage ? (distance < 2.4 ? -0.8 : distance > 4 ? 0.5 : 0) : Math.abs(off) < 0.6 ? 0.55 : 0,
-      strafe: 0,
-      turn: Math.max(-0.9, Math.min(0.9, off * 2.2)),
-      fire: seen && Math.abs(off) < 0.07,
-    };
-  }
+    const away = (e: Spot) => Math.hypot(e.x - this.x, e.y - this.y);
+    const nearest = [...this.enemies].sort((a, b) => away(a) - away(b))[0];
+    if (!nearest) return IDLE;
+    // Stay with one enemy until it dies or another is clearly closer.
+    if (!this.foe || !this.enemies.includes(this.foe) || away(nearest) < away(this.foe) - 1) this.foe = nearest;
+    const foe = this.foe;
+    const distance = away(foe);
+    const seen = this.sees(foe);
 
-  /** Breadth-first search for the next cell on the way to a target. */
-  private stepToward(t: { x: number; y: number }): { x: number; y: number } {
-    const key = (x: number, y: number) => y * MAP.length + x;
-    const from = [Math.floor(t.x), Math.floor(t.y)];
-    const [px, py] = [Math.floor(this.x), Math.floor(this.y)];
-    const seen = new Set([key(from[0], from[1])]);
-    const queue = [from];
-    while (queue.length) {
-      const [x, y] = queue.shift()!;
-      for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
-        const [nx, ny] = [x + dx, y + dy];
-        if (nx === px && ny === py) return { x: x + 0.5, y: y + 0.5 };
-        if (isWall(nx, ny) || seen.has(key(nx, ny))) continue;
-        seen.add(key(nx, ny));
-        queue.push([nx, ny]);
-      }
+    // An enemy at a corner slips in and out of view, so keep facing it for a moment before moving on.
+    this.hold = seen ? 700 : Math.max(0, this.hold - dt);
+    let forward = 0;
+    let goal: Spot = foe;
+    if (seen) {
+      this.retreating = distance < (this.retreating ? 2.6 : 1.8);
+      forward = this.retreating ? -0.8 : distance > 4 ? 0.5 : 0;
+    } else if (this.hold === 0) {
+      goal = waypoint(this, foe, BODY, distances(foe));
+      forward = Math.abs(this.bearing(goal)) < 0.6 ? 0.55 : 0;
     }
-    return t;
+    const off = this.bearing(goal);
+    const ease = Math.min(1, dt / 80);
+    this.drive.forward += (forward - this.drive.forward) * ease;
+    this.drive.turn += (Math.max(-0.9, Math.min(0.9, off * 2.2)) - this.drive.turn) * ease;
+    return { ...this.drive, strafe: 0, fire: seen && Math.abs(off) < 0.07 };
   }
 }

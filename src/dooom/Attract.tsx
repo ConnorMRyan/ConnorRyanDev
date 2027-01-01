@@ -26,7 +26,7 @@ export default function Attract({ playing }: { playing: boolean }) {
         else g.nextWave();
       }
       if (g.ammo === 0) g.startReload();
-      g.update(dt, g.autopilot());
+      g.update(dt, g.autopilot(dt));
       renderer.current!.draw(g);
     },
     playing,
