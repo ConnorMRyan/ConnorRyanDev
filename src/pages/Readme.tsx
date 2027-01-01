@@ -57,6 +57,10 @@ export default function Readme() {
             </li>
           ))}
         </ol>
+        <figure className="double-stuf">
+          <img src="/double-stuf.webp" width="960" height="960" loading="lazy" alt="Double Stuf, a fluffy black and white cat, lying across a keyboard lit in green with one white paw on the arrow keys." />
+          <figcaption><b>Double Stuf</b>, my keyboard manager.</figcaption>
+        </figure>
       </section>
       <div className="readme-lists">
         {LISTS.map(([name, items]) => (
