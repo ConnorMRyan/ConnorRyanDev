@@ -78,8 +78,8 @@ export default function Heatmap() {
         <div>
           <h3>What’s missing</h3>
           <p>
-            Ellipsoid, Discus, Zakharov and the NGOpt optimizer are left out. The benchmark’s overflow guards and strict
-            warnings stopped most of those runs before they could finish.
+            Ellipsoid, Discus and Zakharov are left out, because the benchmark treats any value above a million as infinite
+            and that broke many of their runs. NGOpt is out too: its library’s warnings count as crashes.
           </p>
         </div>
       </div>

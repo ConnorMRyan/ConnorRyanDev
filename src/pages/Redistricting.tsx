@@ -31,8 +31,8 @@ export default function Redistricting() {
         </p>
         <p>
           A change is scored on the length of the borders, on population, and on how many voters short each district is
-          of a safe win. That last part matters most. Counting wins alone gives no credit for getting closer, so most
-          moves look equally useless.
+          of a safe win. That last part is what reaches the extremes. Counting wins alone gives no credit for getting
+          closer, so lopsided targets stay out of reach.
         </p>
         <p>
           The tests behind this page ran 20 searches for each target. All 20 succeeded for every target from 2 wins to 13, and 17 reached 14. Only 8
