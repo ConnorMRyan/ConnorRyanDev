@@ -162,8 +162,6 @@ export class Population {
   history: number[] = [];
   /** One per agent. They only differ when adaptive. */
   readonly open: number[];
-  /** The lowest average openness so far. */
-  lowest = 1;
   private readonly adaptive: boolean;
   private readonly success = Array<number>(AGENTS).fill(0);
   private letDown = Array<boolean>(AGENTS).fill(false);
@@ -250,7 +248,6 @@ export class Population {
       if (!this.open[n]) continue;
       for (const e of this.pool.slice(0, LESSONS)) if (e.from !== n) this.learn(n, e, LEARNING_RATE * this.open[n]);
     }
-    this.lowest = Math.min(this.lowest, this.openness);
     // Old news matters less each time around.
     for (const e of this.pool) e.surprise *= 0.8;
     this.solved = this.reached;
