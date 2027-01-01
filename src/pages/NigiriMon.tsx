@@ -34,9 +34,11 @@ export default function NigiriMon() {
       <section className="prose">
         <h2>Faithful to the original, hit for hit</h2>
         <p>
-          The browser version matches the Java original on all 300 attacks recorded from it, down to every miss and critical hit,
-          with random stats, types and seeds. For balance, the computer also plays itself 1,500 times to confirm that every
-          battle ends and that no creature is hopeless or unbeatable.
+          The Java game is the reference for how attacks should behave. An automated parity suite replays 300 attacks recorded from
+          it, with random stats, types and seeds, and compares each result in the browser version, misses and critical hits
+          included. All 300 match, and the suite runs again before every update to this site. It compares single attacks, not
+          whole battles. For balance, the computer also plays itself 1,500 times to confirm that every battle ends and that no
+          creature is hopeless or unbeatable.
         </p>
       </section>
     </>
