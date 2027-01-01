@@ -28,12 +28,15 @@ interface Props {
   bars?: boolean;
   restartKey?: unknown;
   onEpisode?: (p: Population) => void;
+  /** Also run agents that don't share through the same maze, undrawn, and report their rounds here. Keep it stable. */
+  onAlone?: (p: Population) => void;
 }
 
 /** Eight agents, each in its own copy of the maze. Cells fill in as an agent learns they lead to the exit. */
-export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, custom, traps = false, adaptive = false, bars = false, restartKey, onEpisode }: Props) {
+export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, custom, traps = false, adaptive = false, bars = false, restartKey, onEpisode, onAlone }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const population = useRef<Population | null>(null);
+  const alone = useRef<Population | null>(null);
   const [solved, setSolved] = useState(0);
   const [theme] = useTheme();
   const [floor, wall, agent] = theme === 'dark' ? ['#43527c', '#0a0f1c', '#8fb6ff'] : ['#fff', '#11182b', '#1f5fd6'];
@@ -99,6 +102,8 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
 
   useEffect(() => {
     population.current = new Population(openness, Math.random, { size, traps, adaptive, custom });
+    alone.current = onAlone ? new Population(0, Math.random, { size, traps, custom }) : null;
+    if (alone.current) onAlone!(alone.current);
     report();
     draw();
   }, [restartKey, size, traps, adaptive, custom]);
@@ -110,15 +115,19 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
   useLoop(
     canvas,
     (dt) => {
-      const p = population.current!;
-      let ended = false;
-      const until = performance.now() + BUDGET;
-      const ticks = (TICKS_PER_SECOND * (p.maxSteps / STEPS) * dt) / 1000;
-      for (let i = 0; i < ticks && p.history.length < limit; i++) {
-        ended = p.tick() || ended;
-        if (i % 64 === 63 && performance.now() > until) break;
-      }
-      if (ended) report();
+      const learn = (p: Population, budget: number) => {
+        let ended = false;
+        const until = performance.now() + budget;
+        const ticks = (TICKS_PER_SECOND * (p.maxSteps / STEPS) * dt) / 1000;
+        for (let i = 0; i < ticks && p.history.length < limit; i++) {
+          ended = p.tick() || ended;
+          if (i % 64 === 63 && performance.now() > until) break;
+        }
+        return ended;
+      };
+      const extra = alone.current;
+      if (learn(population.current!, extra ? BUDGET / 2 : BUDGET)) report();
+      if (extra && learn(extra, BUDGET / 2)) onAlone!(extra);
       draw();
     },
     running,
