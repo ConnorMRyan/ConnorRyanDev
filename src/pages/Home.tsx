@@ -12,13 +12,13 @@ import Sprite from '../nigirimon/Sprite';
 const more = [
   {
     name: 'ZetaStar',
-    text: 'A StarCraft II bot that scouts its opponent, chooses a build in response, and manages its economy and army separately.',
+    text: 'A StarCraft II bot that scouts its opponent, adapts its strategy and runs an entire economy and army on its own. It already has wins against the game’s built-in VeryHard AI.',
     tech: 'Python, python-sc2',
     href: `${GITHUB}/ZetaStar`,
   },
   {
     name: 'CAD/PDF blueprint engine',
-    text: 'A document-understanding pipeline for technical drawings.',
+    text: 'Reads technical drawings, pulls the vector geometry out of PDF blueprints and exports it to CAD-ready DXF files.',
     tech: 'PyMuPDF, OpenCV',
   },
   {
@@ -40,13 +40,12 @@ export default function Home() {
             <h1>Connor Ryan</h1>
             <p className="role">Backend &amp; AI/ML Engineer</p>
             <p>
-              I’m a mathematician turned software engineer, currently at JPMorgan Chase. I focus on backend systems,
-              reinforcement learning and applied optimization, and my toolkit is Java with Spring and Python with FastAPI
-              and Django.
+              I’m a mathematician turned software engineer at JPMorgan Chase. I focus on backend systems, reinforcement
+              learning and applied optimization, with a toolkit of Java, Spring, Python, FastAPI and Django.
             </p>
             <p>
-              Outside of work, I build reinforcement learning agents and document-understanding pipelines, and I occasionally
-              demake things that shouldn’t be demade.
+              Outside of work, I teach agents to play games, build pipelines that read blueprints, and occasionally demake
+              things that shouldn’t be demade.
             </p>
             <p className="actions">
               <a className="primary" href={`mailto:${EMAIL}`}>Email me</a>
@@ -56,7 +55,7 @@ export default function Home() {
           </div>
         </LiveMap>
         <p className="aside">
-          That map is being drawn live by an optimizer in your browser. <a href="/redistricting/">See how it works</a>
+          Your browser is drawing that map live, trying three million moves per search. <a href="/redistricting/">See how it works</a>
         </p>
       </section>
 
@@ -72,8 +71,8 @@ export default function Home() {
             <div>
               <h3><a href="/nadir/">ProjectNadir</a></h3>
               <p>
-                Five optimizers race to the lowest point of a landscape. Press anywhere on the surface to start them from a new
-                spot. The full Python benchmark runs 17 optimizers on 19 functions.
+                Five optimizers race down a live 3D landscape, drawn without a 3D library. Press anywhere to start a new race.
+                Behind it is a Python benchmark that pits 17 optimizers against 19 functions.
               </p>
               <p className="tech">Python, SciPy, Nevergrad</p>
             </div>
@@ -83,7 +82,7 @@ export default function Home() {
             <Attract playing={motion} />
             <div>
               <h3><a href="/dooom/">DOOOM</a></h3>
-              <p>A first-person shooter that draws its world with raycasting and uses no image files. It plays itself until you take over.</p>
+              <p>A playable first-person shooter with no game engine and not a single image file. Every brick and demon is drawn in code. It’s playing itself right now, so jump in and take over.</p>
               <p className="tech">Python and pygame, ported to TypeScript</p>
             </div>
           </article>
@@ -94,7 +93,7 @@ export default function Home() {
             </div>
             <div>
               <h3><a href="/nigirimon/">NigiriMon</a></h3>
-              <p>Turn-based battles between sushi creatures. The battle engine began in 2020 as a Java command-line game, and this version is tested against the original.</p>
+              <p>Build a team of sushi creatures and battle a rival that weighs every move. It runs on the battle engine I started in Java in 2020, rebuilt for the browser and matched to the original hit for hit.</p>
               <p className="tech">Java, TypeScript, React</p>
             </div>
           </article>
@@ -104,9 +103,9 @@ export default function Home() {
             <div>
               <h3><a href="/coffeeshop/">CoffeeShop</a></h3>
               <p>
-                Eight agents learn the same maze by sharing their most surprising discoveries. Yellow marks the path each one
-                has learned to the red exit. It’s a small demo of the idea behind CoffeeShop, my multi-agent reinforcement
-                learning framework.
+                Alone, these agents almost never solve this maze. Sharing their biggest discoveries, they crack it together, and
+                the yellow trails show them learning the way out. This is the idea behind CoffeeShop, my multi-agent
+                reinforcement learning framework.
               </p>
               <p className="tech">PyTorch, NumPy, ONNX</p>
               <button onClick={() => setRound(round + 1)}>Start them over</button>

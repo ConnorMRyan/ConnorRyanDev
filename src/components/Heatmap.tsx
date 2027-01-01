@@ -12,7 +12,7 @@ export default function Heatmap() {
     <section className="benchmark">
       <div className="benchmark-head">
         <div>
-          <h2>What works in 2 dimensions often fails in 10</h2>
+          <h2>Ten dimensions separate the best from the rest</h2>
           <p>
             This chart compares {optimizers.length} of ProjectNadir’s optimizers on {functions.length} test functions. Each square shows how many of{' '}
             {results.starts} random starts finished within {results.tolerance} of the true minimum, so darker is better.

@@ -7,7 +7,7 @@ export default function Dooom() {
       <section className="dooom-stage">
         <header>
           <h1>DOOOM</h1>
-          <p>Clear each wave of demons to face a bigger one.</p>
+          <p>No game engine, no image files, and a bigger wave of demons every time you win.</p>
         </header>
         <Play />
       </section>
@@ -36,7 +36,7 @@ export default function Dooom() {
           fisheye lens.
         </p>
         <p>
-          There are no image files either. A few lines of arithmetic generate the bricks, and the demon is stored as twenty rows of
+          There isn’t a single image file, either. A few lines of arithmetic generate every brick, and the demon is twenty rows of
           letters, with one letter for each pixel.
         </p>
       </section>

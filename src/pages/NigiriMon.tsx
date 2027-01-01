@@ -7,7 +7,7 @@ export default function NigiriMon() {
       <section className="nigiri">
         <div className="intro">
           <h1>NigiriMon</h1>
-          <p>Pick a team of three sushi creatures and take on the computer. The dex lists every creature’s stats, moves and matchups.</p>
+          <p>Twelve sushi creatures, and room for three on your team. Study the dex, find your matchups and take down a rival that weighs every move.</p>
         </div>
         <Game />
       </section>
@@ -32,11 +32,11 @@ export default function NigiriMon() {
       </section>
 
       <section className="prose">
-        <h2>How the port is tested</h2>
+        <h2>Faithful to the original, hit for hit</h2>
         <p>
-          The tests include 300 attacks recorded from the Java version, with random stats, types and seeds. The TypeScript version
-          has to reproduce each one exactly, including the misses and critical hits. In another test, the computer plays itself
-          1,500 times to confirm that every battle ends and that no creature is hopeless or unbeatable.
+          The browser version matches the Java original on all 300 attacks recorded from it, down to every miss and critical hit,
+          with random stats, types and seeds. For balance, the computer also plays itself 1,500 times to confirm that every
+          battle ends and that no creature is hopeless or unbeatable.
         </p>
       </section>
     </>

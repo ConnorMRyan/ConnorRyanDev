@@ -5,12 +5,12 @@ export const PAGES = [
   {
     path: '/',
     title: 'Connor Ryan, Backend & AI/ML Engineer',
-    description: 'Mathematician turned software engineer. Redraw an election, race optimizers down a mountain and play a raycasting shooter, all in your browser.',
+    description: 'Mathematician turned software engineer. Flip an election, race optimizers down a mountain and fight off demons, all live in your browser.',
   },
   {
     path: '/redistricting/',
     title: 'Redistricting | Connor Ryan',
-    description: 'The same voters can give blue 2 seats or 14. Pick a result and watch the districts redraw themselves to match.',
+    description: 'Same voters, and you pick the winner. Watch your browser try three million moves to redraw the map your way.',
   },
   {
     path: '/nadir/',
@@ -20,12 +20,12 @@ export const PAGES = [
   {
     path: '/coffeeshop/',
     title: 'CoffeeShop | Connor Ryan',
-    description: 'A multi-agent reinforcement learning framework, explained with AI agents that learn mazes by sharing what they find.',
+    description: 'Alone they’re lost. Together they solve it. Watch AI agents learn from each other, live.',
   },
   {
     path: '/dooom/',
     title: 'DOOOM | Connor Ryan',
-    description: 'A first-person shooter drawn entirely with raycasting and no image files. Play it in your browser.',
+    description: 'A first-person shooter with no game engine and not a single image file. Play it in your browser.',
   },
   {
     path: '/nigirimon/',
@@ -35,7 +35,7 @@ export const PAGES = [
   {
     path: '/notes/',
     title: 'Engineering notes | Connor Ryan',
-    description: 'Write-ups of three problems from my projects, covering what went wrong, why it happened and what it took to solve.',
+    description: 'The detective work behind the projects: three hard problems, the evidence and the fixes.',
   },
   {
     path: '/notes/compactness/',

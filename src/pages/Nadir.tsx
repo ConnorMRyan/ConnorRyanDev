@@ -30,8 +30,8 @@ export default function Nadir() {
         <div className="race-head">
           <h1>Which way is down?</h1>
           <p>
-            An optimizer has to find the lowest point of a landscape without being able to see it. Press anywhere on the surface to
-            start five of them from that spot, or drag to rotate the view.
+            Five optimizers, one landscape, and none of them can see where they’re going. Press anywhere on the surface to drop them
+            in and watch them race to the bottom, or drag to rotate the view.
           </p>
         </div>
         <div className="race-view">
@@ -78,7 +78,7 @@ export default function Nadir() {
         </p>
         <dl>
           <dt>SmarterAdaptive</dt>
-          <dd>My own variation on random direction search, a known family of methods. At each step it tests 5 to 20 directions, always including straight downhill and the direction it was already moving. Where the ground is flat, it tests more.</dd>
+          <dd>My own twist on random direction search, a known family of methods. At each step it tests 5 to 20 directions, always including straight downhill and the direction it was already moving. Where the ground is flat, it tests more.</dd>
           <dt>CMA-ES</dt>
           <dd>A well-known method that the project implements itself instead of using a library. It samples a cloud of points, keeps the better half, and shifts and stretches the next cloud toward them. It never needs a gradient.</dd>
         </dl>

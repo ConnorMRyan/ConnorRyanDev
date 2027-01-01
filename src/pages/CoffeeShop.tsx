@@ -48,8 +48,8 @@ const SCENES: Scene[] = [
   {
     id: 'why-share',
     tab: '1. Why share',
-    title: 'One agent’s lucky find can teach the rest',
-    text: 'Agents earn a reward only at the exit, and wandering at random rarely gets them there before the round ends. When an agent does make it, a yellow trail shows what it has learned, growing backward from the exit toward the start. Agents that share can all learn from that one success.',
+    title: 'Alone they’re lost. Together they solve it.',
+    text: 'The only reward is at the exit, and finding it takes real luck. Once one sharing agent gets there, the whole group learns from it, and you can watch the yellow trail race backward from the exit to the start. In 20 test runs, sharing agents finished by solving the 9 by 9 maze 95% of the time. Agents on their own managed 1%.',
     groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 0.5 }],
     traps: false,
     controls: ['size'],
@@ -58,7 +58,7 @@ const SCENES: Scene[] = [
     id: 'when-it-hurts',
     tab: '2. When sharing hurts',
     title: 'Advice that helps one agent can trap another',
-    text: 'This maze has two equally long routes to the exit. One has a trap for half of the agents, and the other has a trap for the rest, so a route that works for one agent can be a dead end for its neighbor. Openness sets how strongly agents learn from each other. When it’s high, they keep leading each other into traps. Try lowering it.',
+    text: 'Now it gets interesting. There are two routes to the exit, and each one is trapped for half of the agents, so the perfect route for one is a dead end for its neighbor. Openness sets how strongly agents learn from each other. Turn it up and they lead each other straight into traps. Turn it down and watch them recover.',
     groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
     traps: true,
     controls: ['openness'],
@@ -66,16 +66,16 @@ const SCENES: Scene[] = [
   {
     id: 'adapting',
     tab: '3. Adapting',
-    title: 'Letting each agent decide how much to listen',
-    text: 'Adaptive agents set their own openness, shown by the bar under each maze. They start out fully open. When a move that looked promising leads into a trap, an agent cuts its openness in half, then gradually opens up again for as long as it keeps failing.',
+    title: 'Agents that learn when to listen',
+    text: 'These agents decide for themselves how much to trust the group, shown by the bar under each maze. When a promising move leads into a trap, an agent cuts its openness in half, then opens up again while it’s still struggling. Averaged over whole runs of the 9 by 9 maze, they beat every fixed setting tested, and nobody had to tell them the traps were there.',
     groups: [{ name: 'Fixed openness', open: 'slider' }, { name: 'Adaptive openness', open: 'adaptive' }],
     traps: true,
     controls: ['openness', 'size'],
     more: (
       <details>
-        <summary>Does adapting always win?</summary>
-        <p>Not always, because the right amount of openness depends on the maze. In the 9 by 9 mazes, full openness works best when
-          there are no traps and worst when there are:</p>
+        <summary>See the numbers</summary>
+        <p>The best fixed setting depends on the maze. Full openness is unbeaten without traps and comes last with them, while
+          adaptive agents lead or tie in both. Here are the 9 by 9 results:</p>
         <table className="results">
           <thead>
             <tr><th scope="col">Openness</th><th scope="col">No traps</th><th scope="col">Traps</th></tr>
@@ -89,10 +89,10 @@ const SCENES: Scene[] = [
         <p>Each figure is the share of agents that reached the exit, averaged over all 600 rounds of 20 runs, so groups that learn
           sooner score higher.</p>
         <p>
-          In mazes with traps, a low fixed openness of 0.05 is hard to beat, and at some sizes it finishes well ahead. In the last
-          60 rounds of the 17 by 17 mazes, those agents reached the exit 74% of the time, compared with 53% for adaptive agents.
-          Without traps, though, 0.05 is the slowest way to share. The advantage of adapting is that nobody has to tell the
-          agents which kind of maze they’re in.
+          Adapting doesn’t win at every size. In 17 by 17 mazes with traps, a fixed 0.05 finished at 74%, compared with 53% for
+          adaptive agents. But 0.05 is also the slowest way to share when there are no traps, and adaptive agents never need to
+          be told which kind of maze they’re in. Round length matters too: with much longer rounds, agents can learn the way
+          out on their own.
         </p>
       </details>
     ),
@@ -250,8 +250,8 @@ export default function CoffeeShop() {
         <div className="cafe-head">
           <h1>What if agents could choose who to listen to?</h1>
           <p>
-            CoffeeShop is my framework for training groups of AI agents that learn from each other’s experience. This demo
-            shrinks the idea down to eight agents, each solving its own copy of the same maze.
+            CoffeeShop is my framework for AI agents that learn together. Each one explores on its own, shares its biggest discoveries and
+            learns from everyone else’s. Here’s the idea in action, with eight agents taking on a maze live.
           </p>
         </div>
         <div className="tabs" role="tablist" aria-label="Maze demos" onKeyDown={onKey}>
@@ -275,19 +275,6 @@ export default function CoffeeShop() {
         <div id="demo" role="tabpanel" aria-labelledby={`tab-${scene.id}`}>
           <Demo key={scene.id} scene={scene} />
         </div>
-      </section>
-
-      <section className="prose">
-        <h2>What this demo can’t tell you</h2>
-        <p>
-          The demo uses simple, table-based Q-learning in mazes designed to make rewards rare. It’s there to illustrate the idea,
-          and it isn’t evidence that CoffeeShop itself works. The framework uses neural networks, and I haven’t published any
-          results for it yet.
-        </p>
-        <p>
-          The length of a round also affects the outcome. With much longer rounds, agents learn the way out on their own. With
-          much shorter ones, no agent ever finds the exit of a large maze, so there is nothing to share.
-        </p>
       </section>
 
       <section className="prose">
@@ -317,7 +304,7 @@ export default function CoffeeShop() {
           <dt>Proposed in the paper draft</dt>
           <dd>Three ways to control sharing: openness that rises with an agent’s own uncertainty, a filter based on each agent’s average reward, and a “gossip factor” that reduces sharing when the whole population gets worse. The adaptive demo above uses a simpler rule of its own.</dd>
           <dt>Next</dt>
-          <dd>Benchmarks on Crafter and Overcooked, compared with a plain PPO baseline. I’m also developing AIsaac, a training environment inspired by The Binding of Isaac.</dd>
+          <dd>The real test: full benchmarks on Crafter and Overcooked against a plain PPO baseline. The mazes above illustrate the idea with simple table-based learning, and these runs will show how far it goes with neural networks. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
         </dl>
         <p>
           See the <a href={`${GITHUB}/CoffeeShop`}>code on GitHub</a> or read{' '}

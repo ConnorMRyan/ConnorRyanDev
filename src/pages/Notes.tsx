@@ -20,7 +20,7 @@ export default function Notes() {
   return (
     <section className="notes">
       <h1>Engineering notes</h1>
-      <p>Write-ups of three problems from my projects, covering what went wrong, why it happened and what it took to solve.</p>
+      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, and a benchmark that failed its best contender.</p>
       <ul>
         {NOTES.map((n) => (
           <li key={n.path}>

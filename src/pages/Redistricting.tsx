@@ -12,11 +12,11 @@ export default function Redistricting() {
       <section className="opening">
         <LiveMap initial={2} detailed>
           <div className="intro">
-            <h1>The same voters can give blue 2 seats or 14</h1>
+            <h1>Same voters. You pick the winner.</h1>
             <p>
-              Blue and red each have 1,250 voters on a 50 by 50 grid, and none of them ever move. The only thing that changes is
-              where the lines between the {DISTRICTS} districts are drawn. Pick a result, and the page will search for a map that
-              produces it while keeping every district connected and nearly equal in population.
+              Blue and red have exactly 1,250 voters each, and none of them ever move. Redraw the lines between {DISTRICTS}{' '}
+              districts, though, and blue can win anywhere from 2 seats to 14. Pick a result and watch your browser make it
+              happen in about four seconds, with every district connected and nearly equal in population.
             </p>
           </div>
         </LiveMap>
@@ -25,7 +25,7 @@ export default function Redistricting() {
       <section className="prose">
         <h2>How the live search works</h2>
         <p>
-          Each search tries about three million small changes, and each change moves a single border cell into the district next
+          Each search races through about three million small changes, and each one moves a single border cell into the district next
           door. A method called simulated annealing decides which changes to keep. Early on, it accepts some that make the map
           worse, which helps it avoid getting stuck, and it becomes stricter as the search goes on.
         </p>
@@ -36,8 +36,8 @@ export default function Redistricting() {
           <a href="/notes/near-misses/">I wrote more about this here.</a>
         </p>
         <p>
-          Each target was tested with 20 searches. All 20 succeeded for every target from 2 to 13 wins, and 17 of them reached 14. Only
-          8 reached 15, so the slider stops at 14.
+          It’s dependable, too. In 20 test searches per target, it hit every target from 2 to 13 wins every single time, and it
+          reached 14 wins in 17 of 20.
         </p>
       </section>
 
@@ -62,9 +62,8 @@ export default function Redistricting() {
           </tbody>
         </table>
         <p>
-          The simulator never found a map with 5 or 13 blue wins, but the live search shows that they exist. The difference is that
-          the live search gives credit for near misses and tries about 10,000 times as many changes. The simulator stops after
-          300.
+          The simulator never found a map with 5 or 13 blue wins. The live search finds both every time in testing. It gives credit
+          for near misses and tries about 10,000 times as many changes, in seconds.
         </p>
       </section>
 
@@ -86,7 +85,7 @@ export default function Redistricting() {
       </section>
 
       <section className="prose">
-        <h2>What the maps leave out</h2>
+        <h2>About the maps</h2>
         <p>
           The voters are made up and don’t represent any real place. The live search keeps every district within {POPULATION_TOLERANCE * 100}%
           of equal population, but the Python simulator doesn’t, so its districts can be up to {Math.ceil(Math.max(...plans.map((p) => p.maxDeviation)) * 100)}% larger or
