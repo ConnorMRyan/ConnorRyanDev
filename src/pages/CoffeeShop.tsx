@@ -44,6 +44,27 @@ export default function CoffeeShop() {
             idea at its smallest: the same maze, learned alone and learned together.
           </p>
         </div>
+        <ul className="maze-key" aria-label="How to read the mazes">
+          <li>
+            <i className="dot" aria-hidden="true" />
+            <p><b>Blue dot</b> An agent. There are eight, each in its own copy of the same maze.</p>
+          </li>
+          <li>
+            <i className="exit" aria-hidden="true" />
+            <p><b>Red square</b> The exit, and the only place that pays a reward.</p>
+          </li>
+          <li>
+            <i className="known" aria-hidden="true" />
+            <p>
+              <b>Yellow squares</b> Cells this agent has learned lead to the exit. Brighter means it expects to get
+              there sooner. White means it hasn’t learned that yet.
+            </p>
+          </li>
+        </ul>
+        <p className="maze-watch">
+          Watch the yellow grow backward from the exit. An agent first learns that the cell beside the exit is good, then
+          the cell before that, until the trail reaches the start and it can walk straight out.
+        </p>
         <div className="pair">
           <div>
             <h2>On their own</h2>
@@ -62,10 +83,7 @@ export default function CoffeeShop() {
               <button className="go" onClick={restart}>Start over</button>{' '}
               {!finished && <button onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Keep going'}</button>}
             </p>
-            <p className="note">
-              Blue dots are agents, and red is the exit. Nothing pays until they reach it. Yellow shows which cells an
-              agent has learned lead there.
-            </p>
+            <p className="note">Openness sets how strongly the agents on the right learn from each other’s finds.</p>
           </div>
           <figure>
             <svg viewBox="-44 0 660 222" role="img" aria-label="Share of agents reaching the exit, round by round, alone and sharing.">

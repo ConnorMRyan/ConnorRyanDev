@@ -103,8 +103,8 @@ export default function Home() {
             <div>
               <h3><a href="/coffeeshop/">CoffeeShop</a></h3>
               <p>
-                Eight agents, one hard maze. Each learns from the others’ biggest surprises, and the yellow is what they
-                know so far. CoffeeShop is the multi-agent RL framework behind the idea.
+                Eight agents, one hard maze. Each learns from the others’ biggest surprises. Yellow marks the cells an
+                agent has learned lead to the red exit, brightest where it’s close. CoffeeShop is the multi-agent RL framework behind the idea.
               </p>
               <p className="tech">PyTorch, NumPy, ONNX</p>
               <button onClick={() => setRound(round + 1)}>Start them over</button>

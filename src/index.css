@@ -151,6 +151,15 @@ dd { margin: 0.2em 0 1.3em; }
 .cafe-head p { margin: 0; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); margin-top: clamp(24px, 3vw, 44px); }
 .pair h2 { font-size: 1.35rem; margin-bottom: 12px; }
+.maze-key { list-style: none; margin: clamp(20px, 3vw, 36px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 16px clamp(20px, 3vw, 44px); }
+.maze-key li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.maze-key p { margin: 0; line-height: 1.4; }
+.maze-key b { display: block; }
+.maze-key i { width: 34px; height: 34px; margin-top: 3px; background: #fff; }
+.maze-key .dot { background: radial-gradient(circle, #1f5fd6 38%, #fff 42%); }
+.maze-key .exit { background: #f2583e; }
+.maze-key .known { width: 102px; background: linear-gradient(90deg, #fff 0 33.3%, #ffe49d 33.3% 66.6%, #ffc93c 66.6%); }
+.maze-watch { margin: 20px 0 clamp(20px, 3vw, 32px); max-width: 75ch; }
 .pair .mazes { display: block; width: 100%; aspect-ratio: 2.1; }
 .cafe-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: 28px; }
 .cafe input { accent-color: var(--yellow); }
@@ -189,6 +198,8 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
   .race .surface { height: 88vw; max-height: 60svh; }
 }
 @media (max-width: 600px) {
+  .maze-key { grid-template-columns: minmax(0, 1fr); }
+  .maze-key li { grid-template-columns: 102px minmax(0, 1fr); }
   .pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .cafe svg text { font-size: 26px; }
   .facts { gap: 12px; }
