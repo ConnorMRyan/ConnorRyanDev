@@ -55,19 +55,10 @@ const SCENES: Scene[] = [
     controls: ['size'],
   },
   {
-    id: 'when-it-hurts',
-    tab: '2. When sharing hurts',
-    title: 'Advice that helps one agent can trap another',
-    text: 'Now it gets interesting. There are two routes to the exit, and each one is trapped for half of the agents, so the perfect route for one is a dead end for its neighbor. Openness sets how strongly agents learn from each other. Turn it up and they lead each other straight into traps. Turn it down and watch them recover.',
-    groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
-    traps: true,
-    controls: ['openness'],
-  },
-  {
     id: 'adapting',
-    tab: '3. Adapting',
+    tab: '2. Adapting',
     title: 'Agents that learn when to listen',
-    text: 'These agents decide for themselves how much to trust the group, shown by the bar under each maze. When a promising move leads into a trap, an agent cuts its openness in half, then opens up again while it’s still struggling. Averaged over whole runs of the 9 by 9 maze, they beat every fixed setting tested, and nobody had to tell them the traps were there.',
+    text: 'Now there are two routes to the exit, and each one is trapped for half of the agents, so good advice for one can hurt another. Openness sets how strongly agents learn from each other, and the adaptive ones set their own, shown by the bar under each maze. When a promising move leads into a trap, an adaptive agent cuts its openness in half, then opens up again while it’s still struggling. Averaged over whole runs of the 9 by 9 maze, they beat every fixed setting tested, and nobody had to tell them the traps were there.',
     groups: [{ name: 'Fixed openness', open: 'slider' }, { name: 'Adaptive openness', open: 'adaptive' }],
     traps: true,
     controls: ['openness', 'size'],
@@ -96,6 +87,15 @@ const SCENES: Scene[] = [
         </p>
       </details>
     ),
+  },
+  {
+    id: 'when-it-hurts',
+    tab: '3. When sharing hurts',
+    title: 'Advice that helps one agent can trap another',
+    text: 'Here the sharing agents can’t adapt, and the perfect route for one is a dead end for its neighbor. You set their openness. Turn it up and they lead each other straight into traps. Turn it down and some of them recover. Then try a bigger maze, where agents on their own rarely get out and even flawed advice beats none.',
+    groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
+    traps: true,
+    controls: ['openness', 'size'],
   },
 ];
 
