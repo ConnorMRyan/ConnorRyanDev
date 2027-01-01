@@ -17,4 +17,5 @@ export const OHIO: Place = {
   red: raw.rep,
   districts: 15,
   start: letters(raw.map),
+  tidy: [2, 9],
 };

@@ -52,7 +52,13 @@ export default function Redistricting() {
         </p>
         <p>
           Blue won 46% of those votes, counting only the two main parties, so a proportional map would give it about 7
-          districts. Depending on where the lines go, the search can give blue as few as 2 or as many as 9.
+          districts. Depending on where the lines go, the search can give blue none of them, or as many as 12.
+        </p>
+        <p>
+          The extremes show their work. Maps where blue wins 2 to 9 districts can keep fairly tidy shapes, but beyond that the
+          borders start to twist, and the search may need a few attempts. Twelve is about as far as blue can go, because there
+          are only so many red voters to pack away. Winning 14 is impossible with these votes, and 13 would take two districts holding
+          nearly all of the reddest squares in the state.
         </p>
         <p>
           These aren’t Ohio’s real districts, and this isn’t a forecast. Real maps follow counties, cities and the Voting

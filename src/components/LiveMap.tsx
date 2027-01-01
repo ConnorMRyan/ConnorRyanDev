@@ -3,7 +3,8 @@ import { Annealer, CITY, compactness, efficiencyGap, type Place } from '../live/
 import { useCanvasSize, useLoop } from '../live/useLoop';
 
 const SEARCH_MS = 4200;
-const TRIES = 3;
+const FRAME_MS = 12;
+const SLICE = 10_000;
 const BLUE = [31, 95, 214];
 const RED = [242, 88, 62];
 
@@ -11,6 +12,7 @@ const PLACES = {
   city: {
     name: 'Made-up city',
     steps: 3_000_000,
+    tries: 3,
     fewest: 2,
     most: 14,
     note: 'Each side has exactly 1,250 voters. Only the district lines move.',
@@ -18,8 +20,9 @@ const PLACES = {
   ohio: {
     name: 'Ohio',
     steps: 10_000_000,
-    fewest: 2,
-    most: 9,
+    tries: 6,
+    fewest: 0,
+    most: 12,
     note: 'Votes for president in 2016: 46% for Clinton (blue) and 54% for Trump (red), leaving out other candidates.',
   },
 };
@@ -47,11 +50,12 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
   const [target, setTarget] = useState(initial);
   const [wins, setWins] = useState(ready.wins);
   const [running, setRunning] = useState(false);
+  const [attempt, setAttempt] = useState(1);
   const [settling, setSettling] = useState(false);
   const [onlyVoters, setOnlyVoters] = useState(false);
   const [facts, setFacts] = useState({ compact: compactness(CITY.start), spread: ready.maxDeviation, gap: 0 });
 
-  const { steps: SEARCH_STEPS, fewest, most, note } = PLACES[where];
+  const { steps: SEARCH_STEPS, tries: TRIES, fewest, most, note } = PLACES[where];
   const annealer = () => (search.current ??= new Annealer(CITY));
 
   function draw(snap = false) {
@@ -118,16 +122,8 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
     setTarget(next);
     annealer().aim(next, SEARCH_STEPS);
     progress.current = { steps: 0, tries: 0 };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (let i = 0; i < TRIES && (i === 0 || annealer().wins !== next); i++) {
-        annealer().aim(next, SEARCH_STEPS);
-        annealer().run(SEARCH_STEPS);
-      }
-      report();
-      draw(true);
-    } else {
-      setRunning(true);
-    }
+    setAttempt(1);
+    setRunning(true);
   }
 
   useCanvasSize(canvas, () => draw(true));
@@ -145,13 +141,19 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
       const p = progress.current;
       if (running) {
         const steps = Math.round((SEARCH_STEPS * dt) / SEARCH_MS);
-        a.run(steps);
-        p.steps += steps;
+        // Hard searches take longer per step. Stop in time for the next frame, so that the page stays smooth.
+        const stop = performance.now() + FRAME_MS;
+        for (let done = 0; done < steps && performance.now() < stop; done += SLICE) {
+          const n = Math.min(SLICE, steps - done);
+          a.run(n);
+          p.steps += n;
+        }
         report();
         if (p.steps >= SEARCH_STEPS) {
           if (a.wins !== target && ++p.tries < TRIES) {
             a.aim(target, SEARCH_STEPS);
             p.steps = 0;
+            setAttempt(p.tries + 1);
           } else {
             setRunning(false);
             setSettling(true);
@@ -159,7 +161,10 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
           }
         }
       }
-      draw();
+      // With reduced motion, show only the finished map.
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!still) draw();
+      else if (p.steps >= SEARCH_STEPS) draw(true);
     },
     running || settling,
   );
@@ -203,7 +208,7 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
         />
         <p className="note" role="status">
           {running
-            ? 'Redrawing the districts…'
+            ? attempt === 1 ? 'Redrawing the districts…' : `This one is hard to reach. Trying again, attempt ${attempt} of ${TRIES}…`
             : missed
               ? `The search got as close as ${wins}. Move the slider to try again.`
               : note}

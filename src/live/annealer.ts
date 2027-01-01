@@ -5,9 +5,11 @@ const CELLS = SIZE * SIZE;
 const IDEAL = CELLS / DISTRICTS;
 /** How far a district may drift from equal population, as a share of the average. */
 export const POPULATION_TOLERANCE = 0.05;
-/** Lead, in voters, that counts as a safe win. */
-const SAFE_LEAD = 5;
-const START_TEMP = 2.5;
+/** What a search cares about. `safeLead` is the lead, in voters, that counts as a safe win. */
+interface Scoring { safeLead: number; startTemp: number; border: number; seats: number }
+const TIDY: Scoring = { safeLead: 5, startTemp: 2.5, border: 0.9, seats: 0.9 };
+/** For results at the edge of what the votes allow: accept narrow wins and messier borders. */
+const PUSH: Scoring = { safeLead: 1, startTemp: 6, border: 0.4, seats: 4 };
 const END_TEMP = 0.12;
 
 /** Somewhere to divide: cells with people in them, and which cells touch. */
@@ -22,6 +24,8 @@ export interface Place {
   red: ArrayLike<number>;
   districts: number;
   start: Uint8Array;
+  /** The fewest and most blue wins that tidy maps reach. Beyond them, the search pushes harder. */
+  tidy?: readonly [number, number];
 }
 
 const NEIGHBOURS: readonly number[][] = Array.from({ length: CELLS }, (_, i) => {
@@ -83,6 +87,7 @@ export class Annealer {
   private stamp = 0;
   private temp = END_TEMP;
   private cooling = 1;
+  private scoring = TIDY;
   private seats: number;
 
   constructor(place: Place, random: () => number = Math.random) {
@@ -119,20 +124,23 @@ export class Annealer {
   /** Start a new search for a target, hot enough to leave the current map behind. */
   aim(target: number, steps: number) {
     this.target = target;
-    this.temp = START_TEMP;
-    this.cooling = (END_TEMP / START_TEMP) ** (1 / steps);
+    const { tidy } = this.place;
+    this.scoring = tidy && (target < tidy[0] || target > tidy[1]) ? PUSH : TIDY;
+    this.temp = this.scoring.startTemp;
+    this.cooling = (END_TEMP / this.temp) ** (1 / steps);
     this.seats = this.seatCost();
   }
 
   /** How many voters short the map is of `target` safe blue wins and safe red wins everywhere else. */
   private seatCost(): number {
     const s = this.sorted;
+    const { safeLead } = this.scoring;
     s.set(this.lead);
     s.sort();
     let cost = 0;
     for (let k = 0; k < s.length; k++) {
       const wantBlue = k >= s.length - this.target;
-      cost += Math.max(0, SAFE_LEAD - (wantBlue ? s[k] : -s[k]));
+      cost += Math.max(0, safeLead - (wantBlue ? s[k] : -s[k]));
     }
     return cost;
   }
@@ -141,6 +149,7 @@ export class Annealer {
   run(steps: number): number {
     const { map, people, swing, size, lead, random } = this;
     const { around: touching } = this.place;
+    const { border: perBorder, seats: perSeat } = this.scoring;
     let accepted = 0;
     for (let n = 0; n < steps; n++) {
       this.temp = Math.max(END_TEMP, this.temp * this.cooling);
@@ -158,7 +167,7 @@ export class Annealer {
       lead[from] -= swing[i];
       lead[to] += swing[i];
       const seats = this.seatCost();
-      const delta = border * 0.9 + uneven + (seats - this.seats) * 0.9;
+      const delta = border * perBorder + uneven + (seats - this.seats) * perSeat;
 
       if ((delta <= 0 || random() < Math.exp(-delta / this.temp)) && this.staysConnected(i, from)) {
         map[i] = to;

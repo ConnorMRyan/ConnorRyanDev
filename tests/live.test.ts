@@ -46,9 +46,9 @@ for (const target of [2, 9, 14]) {
   });
 }
 
-for (const target of [2, 7, 9]) {
+for (const target of [0, 2, 7, 9, 12]) {
   test(`the live search draws a legal Ohio map where blue wins ${target}`, () => {
-    const found = [1, 2, 3, 4].some((seed) => {
+    const found = [1, 2, 3, 4, 5, 6].some((seed) => {
       const a = new Annealer(OHIO, mulberry32(seed));
       a.aim(target, 10_000_000);
       a.run(10_000_000);
