@@ -20,7 +20,7 @@ export const PAGES = [
   {
     path: '/coffeeshop/',
     title: 'CoffeeShop | Connor Ryan',
-    description: 'Alone they’re lost. Together they solve it. Watch AI agents learn from each other, live.',
+    description: 'An experimental multi-agent PPO framework for choosing, sharing and evaluating experience, with live maze demos.',
   },
   {
     path: '/dooom/',
@@ -30,7 +30,7 @@ export const PAGES = [
   {
     path: '/nigirimon/',
     title: 'NigiriMon | Connor Ryan',
-    description: 'Pick a team of three sushi creatures and battle the computer, on an engine ported from my Java game.',
+    description: 'Pick a team of three sushi creatures and battle the computer, on an engine checked against my Java original across 300 recorded attacks.',
   },
   {
     path: '/blueprints/',
