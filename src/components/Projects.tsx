@@ -5,8 +5,10 @@ import { useMotion } from '../live/useLoop';
 import Sprite from '../nigirimon/Sprite';
 import { project, source, type ProjectName } from '../projects';
 import Battle, { END } from './Battle';
+import { KilnrunAttract } from './KilnrunReplay';
 import Mazes from './Mazes';
 import Plan from './Plan';
+import Plans from './Plans';
 import Surface from './Surface';
 
 interface Project {
@@ -22,6 +24,18 @@ function Comeback({ playing }: { playing: boolean }) {
   return <Battle t={t} playing={playing} onTime={(next) => setT(next >= END ? 375 : next)} />;
 }
 
+const epsilon: Project = {
+  name: 'Epsilon',
+  color: 'paper',
+  text: 'A Python simulator that draws voting districts seven different ways. A web API hands each job to background workers, and a job whose worker dies goes back in the queue. These five maps all divide the same voters.',
+  demo: (motion) => <Plans playing={motion} />,
+};
+const kilnrun: Project = {
+  name: 'Kilnrun',
+  color: 'kiln',
+  text: 'A game built to test learning agents, where thousands of rooms run at once and every fight can be replayed exactly. This is a scripted bot clearing one in nine seconds. Try the same room yourself.',
+  demo: (motion) => <KilnrunAttract playing={motion} />,
+};
 const nadir: Project = {
   name: 'ProjectNadir',
   color: 'ink',
@@ -72,15 +86,15 @@ function Tile({ project: p, motion }: { project: Project; motion: boolean }) {
         <h4><a href={path}>{p.name}</a></h4>
         <p>{p.text}</p>
         <p className="tech">{tech}</p>
-        <p className="tile-links"><a href={source(p.name)}>Source on GitHub</a></p>
+        <p className="tile-links">{source(p.name) ? <a href={source(p.name)}>Source on GitHub</a> : <span>Source not public</span>}</p>
       </div>
     </article>
   );
 }
 
 const GROUPS = [
-  { title: 'Engines and tools', projects: [pokeMaven, bluePrints, dooom] },
-  { title: 'AI and optimization', projects: [coffeeShop, nadir, zetaStar] },
+  { title: 'Engines and tools', projects: [epsilon, pokeMaven, bluePrints, dooom] },
+  { title: 'AI and optimization', projects: [coffeeShop, kilnrun, nadir, zetaStar] },
 ];
 
 export default function Projects() {
@@ -89,13 +103,13 @@ export default function Projects() {
     <section className="band projects" id="projects" aria-labelledby="projects-title">
       <div className="band-head">
         <h2 id="projects-title">Projects</h2>
-        <p>Try each one in your browser, then read the code on GitHub.</p>
+        <p>Try each one in your browser. All but one have their code on GitHub.</p>
         <button aria-pressed={!motion} onClick={toggleMotion}>{motion ? 'Pause the demos' : 'Play the demos'}</button>
       </div>
       {GROUPS.map((g) => (
         <div key={g.title} className="project-group">
           <h3>{g.title}</h3>
-          <div className="threes">{g.projects.map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
+          <div className="fours">{g.projects.map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
         </div>
       ))}
     </section>

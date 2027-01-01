@@ -5,7 +5,6 @@ import Research from '../components/Research';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
 import { NEWEST_NOTES } from './Notes';
 import { QUOTE } from './Readme';
-import { project } from '../projects';
 
 /** For a reader with ten seconds. Everything here is also on the resume. */
 const GLANCE = [
@@ -75,13 +74,11 @@ export default function Home() {
           </div>
         </LiveMap>
         <div className="feature">
-          <h2><a href="/redistricting/">Epsilon</a></h2>
           <p>
             Pick how many districts blue should win, and the map above redraws itself to get there without moving a single
-            voter. Each search tries three million moves, live in your browser. It grew out of Epsilon, my Python
-            redistricting simulator.
+            voter. Each search tries three million moves, live in your browser. It grew out of{' '}
+            <a href="/redistricting/">Epsilon</a>, my Python redistricting simulator.
           </p>
-          <p className="tech">{project('Epsilon').tech}</p>
         </div>
       </section>
 

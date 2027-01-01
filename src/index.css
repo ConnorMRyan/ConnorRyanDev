@@ -103,15 +103,10 @@ input[type='range'] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 output {  }
 
 .feature { display: grid; grid-template-columns: auto minmax(0, 62ch) auto; gap: 8px clamp(28px, 5vw, 80px); align-items: baseline; padding: 24px var(--gutter) 0; }
-.feature h2, .feature p { margin: 0; }
-.feature h2 a { color: inherit; text-decoration: none; }
-.feature h2 a::after { content: ' →'; }
-.feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.threes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tile { display: flex; flex-direction: column; }
 .tile > div:last-child { padding: 24px clamp(20px, 2.6vw, 40px) clamp(28px, 3vw, 44px); }
 .tile > canvas, .tile .sushi { width: 100%; height: clamp(220px, 24vw, 360px); }
-.threes .sushi .sprite { height: clamp(90px, 10vw, 150px); }
 .tile h3, .tile h4 { font-size: var(--h2); font-weight: 800; }
 .tile h3 a::after, .tile h4 a::after { content: ' →'; }
 .tile h3 a, .tile h4 a { text-decoration: none; }
@@ -391,10 +386,10 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
   .live-map > div { padding-inline: var(--gutter); }
   .live-map canvas { display: block; width: 100vw; height: 100vw; margin-top: 28px; }
   .aside { margin-left: var(--gutter); text-align: left; }
-  .threes, .feature { grid-template-columns: minmax(0, 1fr); }
-  .tile > canvas, .tile .sushi, .threes .tile > canvas, .threes .sushi { height: clamp(240px, 70vw, 460px); }
+  .fours { grid-template-columns: minmax(0, 1fr); }
+  .tile > canvas, .tile .sushi { height: clamp(240px, 70vw, 460px); }
   .tile > .battle { height: 56vw !important; }
-  .sushi .sprite, .threes .sushi .sprite { height: clamp(100px, 30vw, 200px); }
+  .sushi .sprite { height: clamp(100px, 30vw, 200px); }
   .tile .mazes { height: 54vw; }
   .race, .race-head, .cafe-head, .drafting-head, .war-head, .kiln-head, .cafe-foot { grid-template-columns: minmax(0, 1fr); }
   .race .surface { height: 88vw; max-height: 60svh; }
@@ -450,8 +445,6 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 .opening .steer label { margin-top: 10px; }
 .opening .steer .note { margin: 6px 0 0; }
 .opening .feature { border-top: 1px solid var(--line); margin: 22px var(--gutter) 0; padding: 18px 0 0; }
-.opening .feature h2 { font-size: var(--h3); }
-.opening .feature .tech { color: var(--muted); opacity: 1; }
 @media (max-width: 860px) {
   .opening .live-map { padding: 0; }
   .opening .live-map canvas { width: min(84vw, 360px); height: min(84vw, 360px); margin: 20px auto 0; }
@@ -488,7 +481,7 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 .rows p { margin: 0; }
 .project-group + .project-group { margin-top: clamp(28px, 3.4vw, 48px); }
 .project-group h3 { margin-bottom: 14px; }
-.projects .threes { margin-inline: calc(-1 * var(--gutter)); }
+.projects .fours { margin-inline: calc(-1 * var(--gutter)); }
 
 /* The same facts and ending on every project page. */
 .project-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding: 6px var(--gutter); border-top: 1px solid var(--line); font-size: 0.95rem; }
@@ -544,11 +537,8 @@ section.kiln { padding: var(--hero); }
 .kiln-pad .pad-down { grid-area: 2 / 2; }
 .kiln-pad .pad-right { grid-area: 2 / 3; }
 /* A single project across the full width: demo beside text. */
-.tile.wide { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
-.kiln-attract { padding: clamp(14px, 2vw, 28px); padding-right: 0; }
 @media (max-width: 860px) {
-  .kiln-controls, .kiln-play, .tile.wide { grid-template-columns: minmax(0, 1fr); }
-  .kiln-attract { padding: 14px 14px 0; }
+  .kiln-controls, .kiln-play { grid-template-columns: minmax(0, 1fr); }
 }
 
 .unfold { display: none; }
@@ -561,7 +551,27 @@ section.kiln { padding: var(--hero); }
   #notes .cards { gap: 0; }
   #notes .card { padding: 16px 0; border-width: 1px 0 0; }
   .rows.folded, .card .blurb { display: none; }
-  .threes .tile > canvas, .threes .sushi { height: 190px; }
-  .threes .sushi .sprite { height: 84px; }
-  .threes .tile .mazes { height: 46vw; }
 }
+
+/* Home tiles: four to a row, then two, then one. Every demo in a row shares one height. */
+.fours { --demo: clamp(210px, 17vw, 300px); }
+.fours .tile > canvas, .fours .tile > svg, .fours .sushi, .fours .plans, .fours .kiln-attract { box-sizing: border-box; width: 100%; height: var(--demo); }
+.fours .tile > .battle { height: var(--demo) !important; aspect-ratio: auto; }
+.fours .tile .mazes { height: var(--demo); }
+.paper { background: var(--pale); color: inherit; }
+
+.fours .sushi { grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; padding-block: 16px 0; }
+.fours .sushi .sprite { height: 100%; min-height: 0; }
+.fours .tile h4 { font-size: clamp(1.5rem, 1.95vw, 2.2rem); }
+.plans { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px clamp(20px, 2.6vw, 40px) 0; }
+.plans svg { height: 100%; min-height: 0; aspect-ratio: 1; }
+.plans g { transition: opacity 0.5s; }
+.plans p { margin: 0; line-height: 1.3; }
+.plans b { display: block; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.kiln-attract { display: grid; align-items: center; padding: 20px 20px 0; }
+.kiln-attract svg { height: 100%; min-height: 0; }
+@media (min-width: 601px) and (max-width: 1180px) {
+  .fours { --demo: clamp(220px, 30vw, 340px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) { .fours { --demo: 200px; } }
+@media (prefers-reduced-motion: reduce) { .plans g { transition: none; } }
