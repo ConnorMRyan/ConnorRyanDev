@@ -290,21 +290,34 @@ export default function CoffeeShop() {
       <section className="prose">
         <h2>How sharing works in CoffeeShop</h2>
         <ol>
-          <li><b>Score each experience.</b> A central critic measures how surprising it was, based on how far the outcome was from the critic’s prediction (the TD error).</li>
-          <li><b>Keep the most useful ones.</b> A fixed-size buffer holds the highest-scoring experiences, and their priority fades as they age.</li>
-          <li><b>Learn from them in moderation.</b> Agents imitate the experiences at the top of the buffer, a technique called behavior cloning. Each agent’s openness, ω, controls how strongly.</li>
+          <li><b>Score each experience.</b> A central critic measures how much better things went from there on than it expected, so the whole way to a success gets credit.</li>
+          <li><b>Keep the most useful ones.</b> A fixed-size buffer holds the highest-scoring experiences, and their scores fade as they age.</li>
+          <li><b>Learn from them in moderation.</b> Agents imitate experiences drawn from the buffer, favoring high scores. The technique is called behavior cloning. Each agent’s openness, ω, controls how strongly.</li>
         </ol>
+      </section>
+
+      <section className="prose">
+        <h2>What the first tests show</h2>
+        <p>The mazes above use simple table-based learning. These tests use neural networks trained with PPO, and the results are mixed.</p>
+        <dl>
+          <dt>Sharing can pass on a skill</dt>
+          <dd>In a small maze with one safe path, three agents learned the way from one that already knew it. Sharing took them from 0% to 98%, but only when they copied strongly. With openness at 0.2 instead of 0.8, they reached 6% in the same time.</dd>
+          <dt>No benefit in Overcooked so far</dt>
+          <dd>Over ten runs each, agents averaged 52 points with sharing and 57 without, a gap small enough to be chance. That version mostly copied the moment of reward and not the steps leading up to it, so the question is still open. A test that shares whole routes hasn’t finished yet.</dd>
+          <dt>One bad agent can spoil it</dt>
+          <dd>When one agent lied about its rewards, the two safeguards in the paper draft didn’t reliably stop it. Trusting others only when copying them pays off worked better, but it gives up too early on skills that are slow to learn.</dd>
+        </dl>
       </section>
 
       <section className="prose">
         <h2>Where the project stands</h2>
         <dl>
           <dt>Built so far</dt>
-          <dd>The critic, the priority buffer, a PPO agent, openness-weighted imitation, a population diversity metric, and wrappers for Overcooked, Crafter, NetHack and Melting Pot.</dd>
-          <dt>Proposed in the paper draft</dt>
-          <dd>Three ways to control sharing: openness that rises with an agent’s own uncertainty, a filter based on each agent’s average reward, and a “gossip factor” that reduces sharing when the whole population gets worse. The adaptive demo above uses a simpler rule of its own.</dd>
+          <dd>The critic, the priority buffer, a PPO agent, openness-weighted imitation, three defenses against bad agents, a population diversity metric, and wrappers for Overcooked, Crafter, NetHack and Melting Pot.</dd>
+          <dt>Still to prove</dt>
+          <dd>The main claim in the paper draft: that agents do better when openness rises with their own uncertainty than when it’s fixed. The adaptive demo above uses a simpler rule of its own.</dd>
           <dt>Next</dt>
-          <dd>The real test: full benchmarks on Crafter and Overcooked against a plain PPO baseline. The mazes above illustrate the idea with simple table-based learning, and these runs will show how far it goes with neural networks. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
+          <dd>Finish the whole-route test in Overcooked, then run Crafter against a plain PPO baseline. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
         </dl>
         <p>
           See the <a href={`${GITHUB}/CoffeeShop`}>code on GitHub</a> or read{' '}
