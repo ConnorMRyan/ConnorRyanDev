@@ -49,27 +49,27 @@ export default function Benchmark() {
       <h2>A limit that made sense</h2>
       <p>
         Optimizers sometimes wander far from the solution and produce numbers large enough to ruin a run. To guard against that,
-        the benchmark wraps each function so that any value above a million is returned as infinity.
+        the benchmark wrapped each function so that any value above a million was returned as infinity.
       </p>
       <p>
         The trouble is that Ellipsoid deliberately multiplies one of its coordinates by a million, which is what makes it
-        difficult. As a result, 80% of random starting points are already over the limit in 2 dimensions, and 97% are in 10.
-        When Powell’s method searches along a line from one of those points, it often sees nothing but infinity and crashes
+        difficult. As a result, 80% of random starting points were already over the limit in 2 dimensions, and 97% were in 10.
+        When Powell’s method searched along a line from one of those points, it often saw nothing but infinity and crashed
         inside SciPy.
       </p>
 
       <h2>Finding the real cause</h2>
       <p>
-        There was another possible cause. The benchmark also treats every numerical warning as an error, which could have
-        explained the crashes. Running Powell’s method three ways settled the question. Allowing warnings made almost no
+        There was another possible cause. The benchmark also treated every numerical warning as an error, which could have
+        explained the crashes. Running Powell’s method three ways, each with the same iteration limit, settled the question. Allowing warnings made almost no
         difference, with 0 of 10 runs still succeeding on Ellipsoid and Discus. Removing the limit brought it to 10 of 10 on
         all five problems.
       </p>
 
       <h2>Why the comparison was unfair</h2>
       <p>
-        The limit applies only to the optimizers from SciPy and Nevergrad and to the project’s own CMA-ES. The project’s gradient
-        methods call the functions directly. Gradient descent and Adam never crashed on Ellipsoid or Discus because they were
+        The limit applied only to the optimizers from SciPy and Nevergrad and to the project’s own CMA-ES. The project’s gradient
+        methods called the functions directly. Gradient descent and Adam never crashed on Ellipsoid or Discus because they were
         never subject to the limit.
       </p>
       <p>
@@ -77,21 +77,31 @@ export default function Benchmark() {
         looks the same as an optimizer that isn’t good enough.
       </p>
 
-      <h2>What the site does now</h2>
+      <h2>The fix</h2>
       <p>
-        The <a href="/nadir/">results on this site</a> leave out Ellipsoid, Discus and Zakharov, and they say so. That keeps the
-        comparison honest for now, but it also removes the functions that test badly scaled problems, which are common in
-        practice.
+        The limit is now off by default. Large values reach the optimizer unchanged, and only results that aren’t real numbers
+        are turned into infinity. With that change, the benchmark’s own Powell setup goes from 1 success in 50 runs to 50 out of
+        50 on these five problems.
+      </p>
+      <p>
+        The <a href="/nadir/">chart on this site</a> comes from a run before the fix, so it leaves out Ellipsoid, Discus and
+        Zakharov, and it says so. They test badly scaled problems, which are common in practice, so they belong in the next run.
       </p>
 
-      <h2>A better fix</h2>
+      <h2>What a fair comparison still needs</h2>
       <ul>
-        <li>Set a separate limit for each function, well above the largest value it can reach within its range.</li>
-        <li>Give every optimizer the same wrapped function.</li>
-        <li>Report crashes separately from misses.</li>
+        <li>
+          Give every optimizer the same number of function evaluations. The benchmark counts iterations instead, and those
+          aren’t equal. On one 10-dimensional problem, 1,000 iterations took gradient descent about 1,000 evaluations and the
+          project’s Adaptive method 21,000.
+        </li>
         <li>Before comparing anything, check that each function returns a finite value at every starting point.</li>
+        <li>Report crashes separately from misses.</li>
       </ul>
-      <p><a href={`${GITHUB}/ProjectNadir/blob/main/safe_wrappers.py`}>See the wrapper on GitHub</a></p>
+      <p>
+        See <a href={`${GITHUB}/ProjectNadir/blob/5b175622ad1012424268ba8f27257b5a51373941/safe_wrappers.py`}>the wrapper with the limit</a> and{' '}
+        <a href={`${GITHUB}/ProjectNadir/commit/33cf66dc79dae8c1984137ad28a09b69434f49ec`}>the change that removed it</a> on GitHub.
+      </p>
     </Note>
   );
 }

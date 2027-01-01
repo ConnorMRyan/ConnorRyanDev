@@ -24,8 +24,8 @@ function Table() {
           <tr>
             <th scope="col">Districts blue should win</th>
             <th scope="col">Near misses, 300 moves</th>
-            <th scope="col">Wins only, 3 million</th>
-            <th scope="col">Near misses, 3 million</th>
+            <th scope="col">Wins only, 3 million moves</th>
+            <th scope="col">Near misses, 3 million moves</th>
           </tr>
         </thead>
         <tbody>
@@ -34,7 +34,7 @@ function Table() {
           ))}
         </tbody>
       </table>
-      <figcaption>Searches out of 20 that hit their target. All of them start from a map that splits 9 to 9.</figcaption>
+      <figcaption>How many of 20 searches hit each target. The column headings give the moves in each search, and every search starts from a map that splits 9 to 9.</figcaption>
     </figure>
   );
 }
@@ -52,7 +52,7 @@ export default function NearMisses() {
         wins 2”.
         Simulated annealing moves one border cell at a time into the district next door. It keeps any change that improves the
         score and, occasionally, one that doesn’t. My original Python simulator scored each map on how many wins it was from
-        the target, plus a little for compactness. In 300 runs per target, it never reached 5 or 13 wins.
+        the target, plus a little for compactness. In 300 separate runs for each target, with 300 moves in each run, it never reached 5 or 13 wins.
       </p>
 
       <h2>Why counting wins isn’t enough</h2>
@@ -85,8 +85,8 @@ for (let k = 0; k < DISTRICTS; k++) {
         searches and 14 wins in only one.
       </p>
       <p>
-        Better scoring isn’t enough by itself, either. With only 300 moves, the number the Python version uses, it could manage
-        nothing but the easy 9–9 split. Reaching the extremes takes both.
+        Better scoring isn’t enough by itself, either. When each search gets only 300 moves, as it does in the Python version, near-miss scoring
+        manages nothing but the easy 9–9 split. Reaching the extremes takes both.
       </p>
 
       <h2>Making 3 million moves cheap</h2>
@@ -104,7 +104,7 @@ for (let k = 0; k < DISTRICTS; k++) {
         <li>The voters are made up and sit on a square grid, while real districts are built from census blocks that vary widely in size.</li>
       </ul>
       <p>
-        <a href="/redistricting/">Try the search</a>, or <a href={`${GITHUB}/ConnorRyanDev/blob/claude/project-thread-w5n2ae/src/live/annealer.ts`}>read the code</a>.
+        <a href="/redistricting/">Try the search</a>, or <a href={`${GITHUB}/ConnorRyanDev/blob/ae3d54ab1df8a07fb06b6d70e86114b82b8d58c7/src/live/annealer.ts`}>read the code</a>.
       </p>
     </Note>
   );

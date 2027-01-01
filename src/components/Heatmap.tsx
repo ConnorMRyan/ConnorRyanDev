@@ -78,7 +78,7 @@ export default function Heatmap() {
         <div>
           <h3>What’s missing</h3>
           <p>
-            Ellipsoid, Discus and Zakharov are left out because the benchmark treats any value above a million as infinite, which broke
+            Ellipsoid, Discus and Zakharov are left out because, at the time of this run, the benchmark treated any value above a million as infinite, which broke
             many of their runs. <a href="/notes/benchmark/">I wrote about that here.</a> NGOpt is missing too, because the
             benchmark counts its library’s warnings as crashes.
           </p>

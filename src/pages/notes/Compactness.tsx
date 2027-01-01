@@ -51,7 +51,7 @@ export default function Compactness() {
         The code found borders by sliding a small filter over the map, comparing each cell with the neighbor to its right and
         the one below. It never looked left or up, so those sides were only ever counted for the district next door. That made
         the perimeter about half its real length. Because the formula squares the perimeter, the score came out about four
-        times too high.
+        times too high. That is how the square in the middle got 3.14.
       </p>
       <p>
         A second step then added the edges of the grid. For a square in the top-left corner, this happened to restore exactly
@@ -68,8 +68,9 @@ export default function Compactness() {
       <h2>Did it matter?</h2>
       <p>
         If every score had been wrong by the same factor, the maps would still have been ranked correctly, but the size of the
-        error varied. When 48 generated maps were scored again, the old scores turned out to be 2.2 to 3.3 times too high,
-        depending on how many districts touched the edge of the grid. About 1 in 15 pairs of maps (74 of 1,128) swapped
+        error varied. When 48 generated maps were scored again, the old scores turned out to be 2.2 to 3.3 times too high.
+        That is less than the square’s factor of four because a map’s score is the average of its 18 districts, and the
+        ones that touch the edge of the grid get some of their missing sides back. About 1 in 15 pairs of maps (74 of 1,128) swapped
         order. The simulated annealing algorithm also used this score to choose its moves, so it had been giving compactness
         too much weight.
       </p>
@@ -84,6 +85,11 @@ exposed_sides = (
     + (centre != padded[1:-1, :-2])
     + (centre != padded[1:-1, 2:])
 )`}</code></pre>
+      <p>
+        The border is labeled -1 and districts are numbered from 0 to 17, so a district can never be mistaken for the border.
+        One of the map generators sometimes leaves cells unassigned, and it marks them -1 too. Those cells belong to no district,
+        so the scores of the real ones still come out right.
+      </p>
       <p>
         With the border in place, the edge of the grid no longer needs special handling, and the code no longer needs a SciPy
         filter. Three new tests check the score against shapes with known answers: a square inside the grid, a square in the
