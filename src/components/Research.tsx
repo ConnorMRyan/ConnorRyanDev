@@ -45,8 +45,8 @@ export default function Research() {
           <h3>Isaac-RL</h3>
           <p>A reference-informed, JAX-native simulation inspired by the original Flash game, designed for large batches of roguelike combat and eventually full-floor runs.</p>
           <div className="research-result">
-            <strong>Trainable</strong>
-            <p>Initial PPO agents learn room combat. Full-game mechanics and generalization remain to be evaluated, rather than assumed.</p>
+            <strong>48% to 83%</strong>
+            <p>Two-room runs cleared, from random play to a trained PPO agent, over 64 test episodes. Full-game mechanics and generalization are still to be tested.</p>
           </div>
           <p className="tech">Python · JAX · PPO</p>
           <p className="research-status">Early prototype · Source not public</p>

@@ -451,7 +451,7 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 .opening .steer .note { margin: 6px 0 0; }
 .opening .feature { border-top: 1px solid var(--line); margin: 22px var(--gutter) 0; padding: 18px 0 0; }
 .opening .feature h2 { font-size: clamp(1.3rem, 2vw, 1.75rem); }
-.opening .feature .tech { color: var(--muted); }
+.opening .feature .tech { color: var(--muted); opacity: 1; }
 .eyebrow {
   margin: 0 0 12px;
   font-size: .79rem;
@@ -495,7 +495,7 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 .research-card h3 { font-size: clamp(1.55rem, 2.75vw, 2.4rem); font-weight: 800; }
 .research-card:first-child h3 a, .research-card:first-child a { color: #fff; }
 .research-card .eyebrow { color: var(--muted); }
-.research-card:first-child .eyebrow { color: #fff; }
+.research-card:first-child .eyebrow, .research-card:first-child .tech { color: #fff; opacity: 1; }
 .research-card > p:not(.eyebrow) { margin: 12px 0; }
 .research-result {
   margin-top: auto;
@@ -537,7 +537,7 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 @media (max-width: 860px) {
   .opening .live-map { padding: 0; }
   .opening .live-map canvas { width: min(84vw, 360px); height: min(84vw, 360px); margin: 20px auto 0; }
-  .opening .steer { max-width: 540px; margin: 0 auto; }
+  .opening .steer { box-sizing: border-box; width: 100%; max-width: 540px; margin: 0 auto; padding-inline: var(--gutter); }
   .opening .feature { margin-inline: var(--gutter); }
   .research-grid { grid-template-columns: 1fr; }
   .research-head, .featured-notes-head, .research-question { grid-template-columns: 1fr; align-items: start; }

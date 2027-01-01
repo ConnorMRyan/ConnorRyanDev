@@ -49,12 +49,13 @@ export default function Home() {
             <h1>Connor Ryan</h1>
             <p className="role">Backend &amp; AI/ML Engineer</p>
             <p>
-              I’m a mathematician turned software engineer at JPMorgan Chase. I build backend systems,
-              simulations and learning agents, turning hard problems into experiments I can measure.
+              I’m a mathematician turned software engineer at JPMorgan Chase. I focus on backend systems, reinforcement
+              learning and applied optimization, with a toolkit of Java, Spring, Python, FastAPI and Django.
             </p>
             <p>
-              Outside work, I’m exploring how AI agents can teach each other. I also build pipelines that read
-              blueprints and occasionally demake things that shouldn’t be demade.
+              Outside work, I build simulations and learning agents to explore how AI agents can teach each other,
+              turning hard problems into experiments I can measure. I also build pipelines that read blueprints and
+              occasionally demake things that shouldn’t be demade.
             </p>
             <p className="actions">
               <a className="primary" href="/#research">Explore my research</a>
