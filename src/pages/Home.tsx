@@ -12,7 +12,7 @@ import Sprite from '../nigirimon/Sprite';
 const more = [
   {
     name: 'ZetaStar',
-    text: 'A StarCraft II bot that scouts its opponent, picks a build to match, and runs its economy and army through separate managers.',
+    text: 'A StarCraft II bot that scouts its opponent, chooses a build in response, and manages its economy and army separately.',
     tech: 'Python, python-sc2',
     href: `${GITHUB}/ZetaStar`,
   },
@@ -40,13 +40,13 @@ export default function Home() {
             <h1>Connor Ryan</h1>
             <p className="role">Backend &amp; AI/ML Engineer</p>
             <p>
-              Mathematician turned software engineer focused on backend systems, reinforcement learning, and applied
-              optimization, with a toolkit of Java/Spring and Python (FastAPI/Django). Software engineer at JPMorgan
-              Chase.
+              I’m a mathematician turned software engineer, currently at JPMorgan Chase. I focus on backend systems,
+              reinforcement learning and applied optimization, and my toolkit is Java with Spring and Python with FastAPI
+              and Django.
             </p>
             <p>
-              Outside of work, I build RL agents, document-understanding pipelines, and occasionally demake things that
-              shouldn’t be demade.
+              Outside of work, I build reinforcement learning agents and document-understanding pipelines, and I occasionally
+              demake things that shouldn’t be demade.
             </p>
             <p className="actions">
               <a className="primary" href={`mailto:${EMAIL}`}>Email me</a>
@@ -56,7 +56,7 @@ export default function Home() {
           </div>
         </LiveMap>
         <p className="aside">
-          An optimizer running in this page draws that map. <a href="/redistricting/">How it works</a>
+          That map is being drawn live by an optimizer in your browser. <a href="/redistricting/">See how it works</a>
         </p>
       </section>
 
@@ -72,8 +72,8 @@ export default function Home() {
             <div>
               <h3><a href="/nadir/">ProjectNadir</a></h3>
               <p>
-                Five ways to find the bottom of a landscape, racing. Press the surface to drop them somewhere else. The
-                full benchmark runs 17 optimizers on 19 functions.
+                Five optimizers race to the lowest point of a landscape. Press anywhere on the surface to start them from a new
+                spot. The full Python benchmark runs 17 optimizers on 19 functions.
               </p>
               <p className="tech">Python, SciPy, Nevergrad</p>
             </div>
@@ -83,7 +83,7 @@ export default function Home() {
             <Attract playing={motion} />
             <div>
               <h3><a href="/dooom/">DOOOM</a></h3>
-              <p>A raycasting shooter with no image files. It’s playing itself until you take over.</p>
+              <p>A first-person shooter that draws its world with raycasting and uses no image files. It plays itself until you take over.</p>
               <p className="tech">Python and pygame, ported to TypeScript</p>
             </div>
           </article>
@@ -94,7 +94,7 @@ export default function Home() {
             </div>
             <div>
               <h3><a href="/nigirimon/">NigiriMon</a></h3>
-              <p>Sushi battles on an engine that began in 2020 as a Java command-line game. The port is tested against the original.</p>
+              <p>Turn-based battles between sushi creatures. The battle engine began in 2020 as a Java command-line game, and this version is tested against the original.</p>
               <p className="tech">Java, TypeScript, React</p>
             </div>
           </article>
@@ -104,8 +104,9 @@ export default function Home() {
             <div>
               <h3><a href="/coffeeshop/">CoffeeShop</a></h3>
               <p>
-                Eight agents, one hard maze. Each learns from the others’ biggest surprises. Yellow marks the cells an
-                agent has learned lead to the red exit, brightest where it’s close. CoffeeShop is the multi-agent RL framework behind the idea.
+                Eight agents learn the same maze by sharing their most surprising discoveries. Yellow marks the path each one
+                has learned to the red exit. It’s a small demo of the idea behind CoffeeShop, my multi-agent reinforcement
+                learning framework.
               </p>
               <p className="tech">PyTorch, NumPy, ONNX</p>
               <button onClick={() => setRound(round + 1)}>Start them over</button>

@@ -153,7 +153,7 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
           <i style={{ width: `${(wins / DISTRICTS) * 100}%` }} />
         </div>
         <label htmlFor="target">
-          Choose how many districts blue wins <output>{target}</output>
+          How many districts should blue win? <output>{target}</output>
         </label>
         <input
           id="target"
@@ -165,20 +165,20 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
         />
         <p className="note" role="status">
           {running
-            ? 'Moving the lines…'
+            ? 'Redrawing the districts…'
             : missed
-              ? `The closest it got was ${wins}. Move the slider to try again.`
-              : 'Each side has exactly 1,250 voters. No voter moves, only the lines.'}
+              ? `The search got as close as ${wins}. Move the slider to try again.`
+              : 'Each side has exactly 1,250 voters. Only the district lines move.'}
         </p>
         {detailed && (
           <>
             <dl className="facts">
               <div>
-                <dt>Largest gap from equal population</dt>
+                <dt>Largest difference from equal population</dt>
                 <dd>{(facts.spread * 100).toFixed(1)}%</dd>
               </div>
               <div>
-                <dt>Compactness, where a circle is 1</dt>
+                <dt>Compactness (a circle scores 1)</dt>
                 <dd>{facts.compact.toFixed(2)}</dd>
               </div>
               <div>

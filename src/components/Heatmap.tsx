@@ -12,10 +12,10 @@ export default function Heatmap() {
     <section className="benchmark">
       <div className="benchmark-head">
         <div>
-          <h2>What works in 2 dimensions rarely survives 10</h2>
+          <h2>What works in 2 dimensions often fails in 10</h2>
           <p>
-            ProjectNadir ran {optimizers.length} optimizers on {functions.length} functions. Each square shows how many of {results.starts} random starts ended within {results.tolerance} of the true minimum.
-            Darker is better.
+            This chart compares {optimizers.length} of ProjectNadir’s optimizers on {functions.length} test functions. Each square shows how many of{' '}
+            {results.starts} random starts finished within {results.tolerance} of the true minimum, so darker is better.
           </p>
         </div>
         <div role="group" aria-label="Dimensions">
@@ -58,28 +58,29 @@ export default function Heatmap() {
         </table>
       </div>
       <p className="note">
-        A dash means the benchmark skips that pair, because the function has no gradient.
+        A dash means the benchmark skipped that pair because the function has no gradient.
       </p>
       <div className="reading">
         <div>
           <h3>Why Powell wins</h3>
           <p>
-            Powell’s method starts by searching one axis at a time. Most of these functions are separable, meaning each
-            axis can be solved alone, so the test suits it. Real problems are rarely that kind.
+            Powell’s method starts by searching along one axis at a time. Most of these functions are separable, which means each
+            axis can be solved on its own, so they play to its strengths. Real problems are rarely that simple.
           </p>
         </div>
         <div>
           <h3>Why Adam scores zero</h3>
           <p>
-            It runs here with a step size of 0.001 and at most 1,000 steps, so it can’t travel far enough from most
-            starts. That’s a verdict on the settings more than on Adam.
+            The benchmark gives Adam a step size of 0.001 and at most 1,000 steps, so from most starting points it can’t travel far
+            enough to reach the minimum. The zero says more about those settings than about Adam.
           </p>
         </div>
         <div>
           <h3>What’s missing</h3>
           <p>
-            Ellipsoid, Discus and Zakharov are left out, because the benchmark treats any value above a million as infinite
-            and that broke many of their runs. NGOpt is out too: its library’s warnings count as crashes.
+            Ellipsoid, Discus and Zakharov are left out because the benchmark treats any value above a million as infinite, which broke
+            many of their runs. <a href="/notes/benchmark/">I wrote about that here.</a> NGOpt is missing too, because the
+            benchmark counts its library’s warnings as crashes.
           </p>
         </div>
       </div>

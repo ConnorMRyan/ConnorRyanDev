@@ -172,6 +172,7 @@ dd { margin: 0.2em 0 1.3em; }
 .cafe details { margin-top: 32px; border-top: 1px solid rgb(255 255 255 / 0.4); padding-top: 14px; max-width: 75ch; }
 .cafe summary { font-weight: 600; cursor: pointer; min-height: 32px; }
 .cafe details p { margin: 12px 0; }
+.prose ol + p, .prose table + p { margin-top: 1.2em; }
 .results { border-collapse: collapse; margin: 0 0 1em; }
 .results th, .results td { text-align: left; padding: 6px 36px 6px 0; border-bottom: 1px solid rgb(255 255 255 / 0.4); }
 .results thead th { font-weight: 500; }

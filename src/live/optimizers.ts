@@ -18,27 +18,27 @@ export const LANDSCAPES: readonly Landscape[] = [
   {
     id: 'ackley', name: 'Ackley', range: [-4, 4], minimum: 0,
     f: (x, y) => -20 * Math.exp(-0.2 * Math.sqrt((x * x + y * y) / 2)) - Math.exp((Math.cos(TAU * x) + Math.cos(TAU * y)) / 2) + 20 + Math.E,
-    blurb: 'One deep hole in a field of dimples. Anything that only looks downhill gets caught early.',
+    blurb: 'One deep hole surrounded by a field of dimples. An optimizer that only moves downhill gets stuck early.',
   },
   {
     id: 'rastrigin', name: 'Rastrigin', range: [-3, 3], minimum: 0,
     f: (x, y) => 20 + x * x - 10 * Math.cos(TAU * x) + y * y - 10 * Math.cos(TAU * y),
-    blurb: 'An egg box laid over a shallow bowl, with dozens of places to get stuck.',
+    blurb: 'A shallow bowl covered in bumps like an egg carton, with dozens of places to get stuck.',
   },
   {
     id: 'styblinski', name: 'Styblinski–Tang', range: [-5, 5], minimum: -78.33233,
     f: (x, y) => 0.5 * (x ** 4 - 16 * x * x + 5 * x + y ** 4 - 16 * y * y + 5 * y),
-    blurb: 'Four valleys, and only one of them is the deepest. The start point decides a lot.',
+    blurb: 'Four valleys, but only one is the deepest. Where an optimizer starts makes a big difference.',
   },
   {
     id: 'rosenbrock', name: 'Rosenbrock', range: [-2, 2], minimum: 0,
     f: (x, y) => 100 * (y - x * x) ** 2 + (1 - x) ** 2,
-    blurb: 'A long curved valley. Finding it is easy, and following it to the end is slow.',
+    blurb: 'A long, curved valley that’s easy to find but slow to follow to its lowest point.',
   },
   {
     id: 'dropwave', name: 'Drop-Wave', range: [-2.5, 2.5], minimum: -1,
     f: (x, y) => -(1 + Math.cos(12 * Math.sqrt(x * x + y * y))) / (0.5 * (x * x + y * y) + 2),
-    blurb: 'Ripples around a stone in a pond. Every ring is a trap.',
+    blurb: 'Ripples spreading out like those from a stone dropped in a pond. An optimizer can get trapped in any ring.',
   },
 ];
 

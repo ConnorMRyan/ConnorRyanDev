@@ -71,10 +71,10 @@ function Picker({ picked, setPicked, onStart }: { picked: Species[]; setPicked: 
       </ul>
       <div className="tray">
         <div className="plan" aria-live="polite">
-          <p>{left === TEAM_SIZE ? 'Pick three. The first one goes in first.' : (
+          <p>{left === TEAM_SIZE ? 'Pick three creatures. Your first pick starts the battle.' : (
             <><b>{picked.map((s) => s.name).join(', ')}</b>{left > 0 && `. Pick ${left} more.`}</>
           )}</p>
-          {exposed.length > 0 && <p>Nobody here resists <Types list={exposed} /></p>}
+          {exposed.length > 0 && <p>Nobody on your team resists <Types list={exposed} /></p>}
         </div>
         <div>
           <button onClick={() => setDex(picked.at(-1)?.id ?? ROSTER[0].id)}>Open the dex</button>
@@ -156,7 +156,7 @@ function Arena({ player, foe, onRematch, onNewTeam }: ArenaProps) {
         <Fighter side="player" team={battle.player} hit={step.hit === 'player'} onInspect={setDex} />
       </div>
       <button className="log" onClick={advance} disabled={!busy} aria-label={busy ? 'Skip ahead' : undefined}>
-        <span role="status">{winner ? (winner === 'player' ? 'You won! Compliments to the chef.' : 'Your team was finished off. The rival wins.') : step.text}</span>
+        <span role="status">{winner ? (winner === 'player' ? 'You won! Compliments to the chef.' : 'Your whole team has fainted. The rival wins.') : step.text}</span>
       </button>
 
       {winner ? (
@@ -169,7 +169,7 @@ function Arena({ player, foe, onRematch, onNewTeam }: ArenaProps) {
           {battle.player.monsters.map((m, i) => (
             <button key={m.species.id} disabled={!isLegal(battle.player, { kind: 'switch', index: i })} onClick={() => sendIn(i)}>
               <b>{m.species.name}</b>
-              <span>{fainted(m) ? 'Fainted' : i === battle.player.active ? 'Already in' : `${m.hp} of ${m.maxHp} HP`}</span>
+              <span>{fainted(m) ? 'Fainted' : i === battle.player.active ? 'In battle' : `${m.hp} of ${m.maxHp} HP`}</span>
               <Types list={m.species.types} />
             </button>
           ))}
@@ -195,7 +195,7 @@ function Arena({ player, foe, onRematch, onNewTeam }: ArenaProps) {
           <div className="extras">
             <button disabled={busy || battle.player.monsters.filter((m) => !fainted(m)).length < 2} onClick={() => setSwitching(true)}>Switch</button>
             <button disabled={busy || !isLegal(battle.player, { kind: 'potion' })} onClick={() => act({ kind: 'potion' })}>
-              {battle.player.potions ? `Green tea (+${POTION_HEAL} HP)` : 'Tea’s all gone'}
+              {battle.player.potions ? `Green tea (+${POTION_HEAL} HP)` : 'Out of green tea'}
             </button>
             <button onClick={() => setDex(rival.species.id)}>Check the dex</button>
             <button onClick={onNewTeam}>Give up</button>

@@ -2,17 +2,17 @@ export const NOTES = [
   {
     path: '/notes/compactness/',
     title: 'The square that scored 3.14',
-    text: 'A perfect score was 1. A bug in the perimeter count gave a plain square more than three, except in the corner, where it was exactly right.',
+    text: 'A bug in my redistricting simulator could give a plain square more than three times the highest possible score, depending on where it sat on the map.',
   },
   {
     path: '/notes/near-misses/',
     title: 'Give a search credit for getting close',
-    text: 'Same algorithm, same 3 million moves. One way of scoring hit a hard target 0 times in 20, and the other hit it 19 times.',
+    text: 'Changing how a search scores its progress took it from 0 successes in 20 tries to 19, with the same algorithm and the same number of moves.',
   },
   {
     path: '/notes/benchmark/',
     title: 'The benchmark that failed its best optimizer',
-    text: 'Powell’s method solved these problems every time. The results file said it crashed.',
+    text: 'Powell’s method could solve these problems every time, but a safety limit in my benchmark made it look like a failure.',
   },
 ] as const;
 
@@ -20,7 +20,7 @@ export default function Notes() {
   return (
     <section className="notes">
       <h1>Engineering notes</h1>
-      <p>Three problems from my projects: what went wrong, how it showed up, and what the fix cost.</p>
+      <p>Write-ups of three problems from my projects, covering what went wrong, why it happened and what it took to solve.</p>
       <ul>
         {NOTES.map((n) => (
           <li key={n.path}>

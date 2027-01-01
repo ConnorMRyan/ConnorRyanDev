@@ -25,8 +25,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           <a href={LINKEDIN}>LinkedIn</a>
         </p>
         <p className="source">
-          The demos on this site are written from scratch, with no game, chart or 3D libraries.{' '}
-          <a className="inline" href={`${GITHUB}/ConnorRyanDev`}>Read the source</a>
+          Every demo on this site was written from scratch, without game, chart or 3D libraries.{' '}
+          <a className="inline" href={`${GITHUB}/ConnorRyanDev`}>See the source code</a>
         </p>
       </footer>
     </>

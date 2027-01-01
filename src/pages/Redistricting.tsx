@@ -12,40 +12,41 @@ export default function Redistricting() {
       <section className="opening">
         <LiveMap initial={2} detailed>
           <div className="intro">
-            <h1>Same voters. Blue wins 2 seats, or 14.</h1>
+            <h1>The same voters can give blue 2 seats or 14</h1>
             <p>
-              Blue and red each have 1,250 voters on a 50 by 50 grid, and nobody ever moves. All that changes is where
-              the lines between {DISTRICTS} districts go. Pick a result and watch a search draw a map that delivers it,
-              with every district in one piece and close to equal in population.
+              Blue and red each have 1,250 voters on a 50 by 50 grid, and none of them ever move. The only thing that changes is
+              where the lines between the {DISTRICTS} districts are drawn. Pick a result, and the page will search for a map that
+              produces it while keeping every district connected and nearly equal in population.
             </p>
           </div>
         </LiveMap>
       </section>
 
       <section className="prose">
-        <h2>What’s running above</h2>
+        <h2>How the live search works</h2>
         <p>
-          The page makes about three million small changes per search. Each one hands a single border cell to the
-          district next door, and it’s kept or undone by simulated annealing: early on, the search accepts changes that
-          make things worse, and it gets pickier as it cools.
+          Each search tries about three million small changes, and each change moves a single border cell into the district next
+          door. A method called simulated annealing decides which changes to keep. Early on, it accepts some that make the map
+          worse, which helps it avoid getting stuck, and it becomes stricter as the search goes on.
         </p>
         <p>
-          A change is scored on the length of the borders, on population, and on how many voters short each district is
-          of a safe win. That last part is what reaches the extremes. Counting wins alone gives no credit for getting
-          closer, so lopsided targets stay out of reach.
+          Every change is scored on border length, population balance, and how many voters each district still needs for a safe
+          win. The last of these is what makes the extreme results possible. If the search only counted wins, it would get no
+          credit for coming close, and the most lopsided targets would stay out of reach.{' '}
+          <a href="/notes/near-misses/">I wrote more about this here.</a>
         </p>
         <p>
-          The tests behind this page ran 20 searches for each target. All 20 succeeded for every target from 2 wins to 13, and 17 reached 14. Only 8
-          got to 15, so the slider stops before that.
+          Each target was tested with 20 searches. All 20 succeeded for every target from 2 to 13 wins, and 17 of them reached 14. Only
+          8 reached 15, so the slider stops at 14.
         </p>
       </section>
 
       <section className="prose">
-        <h2>Where it began: the Python simulator</h2>
+        <h2>It started as a Python simulator</h2>
         <p>
-          This page grew out of a Python project. Its simulator was given a target number of blue wins and drew {runs} maps
-          for each one, scoring them on wins and compactness alone. A 9–9 map was easy to find. The most lopsided maps
-          turned up only a few times.
+          The idea for this page came from an earlier project of mine, a simulator written in Python. For each target number of
+          blue wins, it drew {runs} maps and scored them only on wins and compactness. Balanced 9–9 splits were easy to find, but
+          lopsided maps turned up only a few times.
         </p>
         <table className="bars">
           <thead>
@@ -61,36 +62,37 @@ export default function Redistricting() {
           </tbody>
         </table>
         <p>
-          It never hit targets of 5 or 13. The live search above shows that such maps exist. It scores near misses, and it tries about
-          10,000 times as many changes, where the simulator stops at 300.
+          The simulator never found a map with 5 or 13 blue wins, but the live search shows that they exist. The difference is that
+          the live search gives credit for near misses and tries about 10,000 times as many changes. The simulator stops after
+          300.
         </p>
       </section>
 
       <section className="prose">
         <h2>How the simulator draws a map</h2>
         <ol>
-          <li><b>Place the voters.</b> Blue is dense around three city centres and spread thinly elsewhere. Votes are then adjusted to an exact tie.</li>
-          <li><b>Cut the grid.</b> Recursive bisection splits it into {DISTRICTS} regions, trying a few cuts each time and keeping the most compact.</li>
-          <li><b>Nudge the borders.</b> Simulated annealing moves one cell at a time between neighbouring districts. It scores each move on distance from the target and on compactness.</li>
-          <li><b>Check the pieces.</b> Every district has to stay in one connected piece.</li>
+          <li><b>Place the voters.</b> Blue voters cluster around three city centers and thin out elsewhere. The totals are then adjusted to an exact tie.</li>
+          <li><b>Divide the grid.</b> Recursive bisection splits it into {DISTRICTS} regions, trying a few cuts at each step and keeping the most compact one.</li>
+          <li><b>Adjust the borders.</b> Simulated annealing moves one cell at a time between neighboring districts, scoring each move on compactness and how close the map is to the target.</li>
+          <li><b>Keep districts connected.</b> Every district has to remain a single connected piece.</li>
         </ol>
         <p>
-          The simulator also includes flood fill, weighted k-means, recombination, node-flip and genetic approaches. The
-          results here all start from bisection.
+          The simulator also supports flood fill, weighted k-means, recombination, node-flip and genetic algorithms. All the results
+          on this page start from bisection.
         </p>
         <p>
-          <a href={`${GITHUB}/Epsilon_Systems`}>The simulator on GitHub</a>
+          <a href={`${GITHUB}/Epsilon_Systems`}>See the simulator on GitHub</a>
         </p>
       </section>
 
       <section className="prose">
-        <h2>What it leaves out</h2>
+        <h2>What the maps leave out</h2>
         <p>
-          The voters are synthetic, and no real place is modelled. The live search keeps every district within {POPULATION_TOLERANCE * 100}%
-          of equal population. The Python one doesn’t, so its districts are up to {Math.ceil(Math.max(...plans.map((p) => p.maxDeviation)) * 100)}% larger or
-          smaller than average. Its mean compactness (Polsby–Popper, where a circle scores 1) runs from{' '}
+          The voters are made up and don’t represent any real place. The live search keeps every district within {POPULATION_TOLERANCE * 100}%
+          of equal population, but the Python simulator doesn’t, so its districts can be up to {Math.ceil(Math.max(...plans.map((p) => p.maxDeviation)) * 100)}% larger or
+          smaller than average. The average compactness of its maps ranges from{' '}
           {Math.min(...plans.map((p) => p.compactness)).toFixed(2)} to{' '}
-          {Math.max(...plans.map((p) => p.compactness)).toFixed(2)}.
+          {Math.max(...plans.map((p) => p.compactness)).toFixed(2)} on the Polsby–Popper scale, where a circle scores 1.
         </p>
       </section>
     </>

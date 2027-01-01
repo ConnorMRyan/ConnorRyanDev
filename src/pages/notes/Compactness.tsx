@@ -36,44 +36,46 @@ export default function Compactness() {
   return (
     <Note
       path="/notes/compactness/"
-      lead="My redistricting simulator scores how compact each district is. The scale stops at 1, and some maps were scoring 1.66."
+      lead="My redistricting simulator rates how compact each district is on a scale that stops at 1. Some maps were scoring 1.66."
       figure={<Squares />}
     >
       <h2>What the score should do</h2>
       <p>
-        Polsby–Popper compares a district’s area with its perimeter: 4π × area ÷ perimeter². A circle scores 1, the
-        most any shape can. A square scores π ÷ 4, about 0.79, whatever its size and wherever it sits.
+        The simulator uses the Polsby–Popper score, which compares a district’s area with its perimeter: 4π × area ÷
+        perimeter². A circle scores 1, the highest possible value. A square scores π ÷ 4, or about 0.79, no matter how big it
+        is or where it sits.
       </p>
 
       <h2>What went wrong</h2>
       <p>
-        The code found borders by sliding a small filter over the map. Each cell was compared with the neighbor to its
-        right and the one below. Nothing looked left or up, so those sides were credited to the district next door.
-        The perimeter came out at about half its real length, and because the formula squares it, the score came out
-        about four times too high.
+        The code found borders by sliding a small filter over the map, comparing each cell with the neighbor to its right and
+        the one below. It never looked left or up, so those sides were only ever counted for the district next door. That made
+        the perimeter about half its real length. Because the formula squares the perimeter, the score came out about four
+        times too high.
       </p>
       <p>
-        A second step then added the edges of the grid. For a square in the top-left corner, that happened to put back
-        exactly the two sides that were missing. A test that put its square at row 0, column 0, the natural place to
-        put one, would have passed.
+        A second step then added the edges of the grid. For a square in the top-left corner, this happened to restore exactly
+        the two missing sides. The most natural test to write, with a square at row 0 and column 0, would therefore have
+        passed.
       </p>
 
-      <h2>The clue was already in print</h2>
+      <h2>The evidence was already there</h2>
       <p>
-        The project’s own comparison report listed scores of 1.66, 1.51, 1.33 and 1.24. Its footnote said “max 1.0”.
-        The numbers and the rule that ruled them out were on the same page.
+        The project’s own comparison report listed scores of 1.66, 1.51, 1.33 and 1.24, on the same page as a note saying that the
+        maximum was 1.0.
       </p>
 
       <h2>Did it matter?</h2>
       <p>
-        If every score had been wrong by the same factor, the rankings would have survived. They didn’t. Scored again,
-        48 generated maps were off by anywhere from 2.2 to 3.3 times, depending on how many districts touched the edge
-        of the grid. Of the 1,128 possible pairs, 74 swapped order, about 1 in 15. The annealer also used this score to
-        choose its moves, so it had been giving compactness too much weight.
+        If every score had been wrong by the same factor, the maps would still have been ranked correctly, but the size of the
+        error varied. When 48 generated maps were scored again, the old scores turned out to be 2.2 to 3.3 times too high,
+        depending on how many districts touched the edge of the grid. About 1 in 15 pairs of maps (74 of 1,128) swapped
+        order. The simulated annealing algorithm also used this score to choose its moves, so it had been giving compactness
+        too much weight.
       </p>
 
       <h2>The fix</h2>
-      <p>Pad the map with a border that belongs to nobody, then compare every cell with all four neighbors.</p>
+      <p>The new version surrounds the map with a border that belongs to no district, then compares every cell with all four of its neighbors.</p>
       <pre tabIndex={0} role="region" aria-label="Code"><code>{`padded = np.pad(district_map, 1, constant_values=-1)
 centre = padded[1:-1, 1:-1]
 exposed_sides = (
@@ -83,16 +85,17 @@ exposed_sides = (
     + (centre != padded[1:-1, 2:])
 )`}</code></pre>
       <p>
-        The edge of the grid stops being a special case, and the SciPy filter goes away. Three tests now pin the score
-        to shapes with known answers: a square inside the grid, a square in the corner, and a rectangle.
+        With the border in place, the edge of the grid no longer needs special handling, and the code no longer needs a SciPy
+        filter. Three new tests check the score against shapes with known answers: a square inside the grid, a square in the
+        corner and a rectangle.
       </p>
 
-      <h2>What it leaves</h2>
+      <h2>What’s left to do</h2>
       <p>
-        Scores saved before the fix can’t be compared with new ones, and the old comparison report needs to be run
-        again. A cheap check would have caught this on day one: refuse any score above 1.
+        Scores saved before the fix can’t be compared with new ones, so the comparison report needs to be run again. A simple
+        check that rejects any score above 1 would have caught the bug on the first run, and it’s worth adding.
       </p>
-      <p><a href={`${GITHUB}/Epsilon_Systems/pull/1`}>The fix on GitHub</a></p>
+      <p><a href={`${GITHUB}/Epsilon_Systems/pull/1`}>See the fix on GitHub</a></p>
     </Note>
   );
 }

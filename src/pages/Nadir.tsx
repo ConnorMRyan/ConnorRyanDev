@@ -30,8 +30,8 @@ export default function Nadir() {
         <div className="race-head">
           <h1>Which way is down?</h1>
           <p>
-            An optimizer feels its way to the lowest point of a landscape it can’t see. Press the surface to drop five of
-            them there, or drag to turn it.
+            An optimizer has to find the lowest point of a landscape without being able to see it. Press anywhere on the surface to
+            start five of them from that spot, or drag to rotate the view.
           </p>
         </div>
         <div className="race-view">
@@ -46,7 +46,7 @@ export default function Nadir() {
           <p>{land.blurb}</p>
           <table>
             <thead>
-              <tr><th scope="col">Optimizer</th><th scope="col">Height above the lowest point</th></tr>
+              <tr><th scope="col">Optimizer</th><th scope="col">Distance above the minimum</th></tr>
             </thead>
             <tbody>
               {RACERS.map((r) => (
@@ -62,27 +62,27 @@ export default function Nadir() {
               ))}
             </tbody>
           </table>
-          <p className="note">{used} of {BUDGET} evaluations each</p>
-          <button onClick={toggleMotion}>{motion ? 'Stop turning' : 'Keep it turning'}</button>
+          <p className="note">Each has used {used} of its {BUDGET} evaluations</p>
+          <button onClick={toggleMotion}>{motion ? 'Stop rotating' : 'Rotate the view'}</button>
         </div>
       </section>
 
       <Heatmap />
 
       <section className="prose">
-        <h2>What’s racing above</h2>
+        <h2>About the race</h2>
         <p>
-          The five racers are TypeScript versions, in two dimensions, of optimizers ProjectNadir runs in Python. Each gets {BUDGET}{' '}
-          evaluations, and a gradient counts as one. Step sizes are scaled to each landscape so the paths are easy to
-          follow, so a race here won’t match the benchmark table.
+          The five optimizers here are two-dimensional TypeScript versions of ones that ProjectNadir runs in Python. Each gets {BUDGET}{' '}
+          evaluations, with a gradient counting as one. Step sizes are scaled to each landscape to make the paths easy to follow, which means a race won’t match the
+          benchmark table.
         </p>
         <dl>
           <dt>SmarterAdaptive</dt>
-          <dd>My own variation on random direction search, a known family of methods. It tests 5 to 20 directions at each step, always including straight downhill and the way it was already going, and tests more of them where the ground is flat.</dd>
+          <dd>My own variation on random direction search, a known family of methods. At each step it tests 5 to 20 directions, always including straight downhill and the direction it was already moving. Where the ground is flat, it tests more.</dd>
           <dt>CMA-ES</dt>
-          <dd>A well-known method, implemented in the project instead of taken from a library. It samples a cloud of points, keeps the better half, and stretches the next cloud toward them. It never asks for a gradient.</dd>
+          <dd>A well-known method that the project implements itself instead of using a library. It samples a cloud of points, keeps the better half, and shifts and stretches the next cloud toward them. It never needs a gradient.</dd>
         </dl>
-        <p><a href={`${GITHUB}/ProjectNadir`}>ProjectNadir on GitHub</a></p>
+        <p><a href={`${GITHUB}/ProjectNadir`}>See ProjectNadir on GitHub</a></p>
       </section>
     </>
   );

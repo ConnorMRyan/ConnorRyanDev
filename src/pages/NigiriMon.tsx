@@ -7,36 +7,36 @@ export default function NigiriMon() {
       <section className="nigiri">
         <div className="intro">
           <h1>NigiriMon</h1>
-          <p>Twelve sushi with opinions. Pick three, then take on the computer. The dex has everyone’s stats, moves and matchups.</p>
+          <p>Pick a team of three sushi creatures and take on the computer. The dex lists every creature’s stats, moves and matchups.</p>
         </div>
         <Game />
       </section>
 
       <section className="prose">
-        <h2>Where it came from</h2>
+        <h2>Where the game came from</h2>
         <p>
-          I started this in August 2020 as a command-line Java game called PokeMaven, which recreates first-generation
-          Pokémon battles. This page runs its battle engine, ported to TypeScript, with original sushi creatures.
+          In August 2020, I started a command-line Java game called PokeMaven that recreates first-generation Pokémon battles.
+          NigiriMon runs on the same battle engine, ported to TypeScript, with a cast of original sushi creatures.
         </p>
-        <p><a href={`${GITHUB}/PokeMaven`}>The Java original on GitHub</a></p>
+        <p><a href={`${GITHUB}/PokeMaven`}>See the Java original on GitHub</a></p>
       </section>
 
       <section className="prose">
         <h2>How a turn works</h2>
         <ol>
-          <li><b>Order.</b> Switches go first, then priority moves. After that, the faster creature acts first.</li>
-          <li><b>Damage.</b> Attack against defense, scaled by the move’s power, a small random roll and the type matchup. A move that matches its user’s type hits 50% harder.</li>
-          <li><b>Critical hits.</b> The chance depends on speed, a quirk of the first-generation games.</li>
-          <li><b>The rival.</b> It estimates the damage of each move, allowing for misses, and usually takes the best one. It drinks its tea when it’s in trouble.</li>
+          <li><b>Turn order.</b> Switching happens first, followed by priority moves. Otherwise, the faster creature goes first.</li>
+          <li><b>Damage.</b> The attacker’s attack is weighed against the defender’s defense, then scaled by the move’s power, the type matchup and a small random factor. Moves that match their user’s type do 50% more damage.</li>
+          <li><b>Critical hits.</b> Faster creatures land more of them, a quirk carried over from the first-generation games.</li>
+          <li><b>The rival.</b> The computer estimates how much damage each move will do, allowing for misses, and usually picks the best one. When its creature is in trouble, it drinks its green tea.</li>
         </ol>
       </section>
 
       <section className="prose">
-        <h2>Checking the port</h2>
+        <h2>How the port is tested</h2>
         <p>
-          The tests hold 300 attacks recorded from the Java version, with random stats, types and seeds. The TypeScript
-          version has to reproduce every one exactly, down to the misses and critical hits. Another test has the computer play itself
-          1,500 times, to check that every battle ends and that no creature is hopeless or unbeatable.
+          The tests include 300 attacks recorded from the Java version, with random stats, types and seeds. The TypeScript version
+          has to reproduce each one exactly, including the misses and critical hits. In another test, the computer plays itself
+          1,500 times to confirm that every battle ends and that no creature is hopeless or unbeatable.
         </p>
       </section>
     </>

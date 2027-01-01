@@ -7,7 +7,7 @@ export default function Dooom() {
       <section className="dooom-stage">
         <header>
           <h1>DOOOM</h1>
-          <p>Clear a wave and a bigger one comes.</p>
+          <p>Clear each wave of demons to face a bigger one.</p>
         </header>
         <Play />
       </section>
@@ -24,30 +24,31 @@ export default function Dooom() {
             <tr><th scope="row">Esc</th><td>Pause</td></tr>
           </tbody>
         </table>
-        <p>On a touch screen, use the buttons under the picture and drag the picture to look around.</p>
+        <p>On a touch screen, use the buttons below the game and drag across it to look around.</p>
       </section>
 
       <section className="prose">
-        <h2>There is no 3D in it</h2>
+        <h2>The 3D is an illusion</h2>
         <p>
-          The world is a 15 by 15 grid of text. For every column of pixels, the game sends one ray across the grid until
-          it meets a wall, then draws a strip of brick whose height depends on how far the ray went. Distance is measured
-          straight ahead instead of along the ray, or the walls would bulge like a fisheye lens.
+          The world is really a flat, 15 by 15 grid of text. For every column of pixels on the screen, the game sends a ray across
+          the grid until it hits a wall, then draws a strip of brick that gets shorter the farther away the wall is. Distances
+          are measured straight ahead instead of along the ray, because otherwise the walls would bulge as if seen through a
+          fisheye lens.
         </p>
         <p>
-          There are no image files either. The bricks come from a few lines of arithmetic, and the demon is twenty rows
-          of letters, one letter per pixel.
+          There are no image files either. A few lines of arithmetic generate the bricks, and the demon is stored as twenty rows of
+          letters, with one letter for each pixel.
         </p>
       </section>
 
       <section className="prose">
         <h2>From pygame to the browser</h2>
         <p>
-          The original is a Python game built on pygame. This version keeps its map, enemies, weapons and timings, and
-          draws straight into a pixel buffer. Enemies now slide behind corners one column at a time, where the original
-          showed or hid them whole. They also give you a little more room when a wave starts.
+          I wrote the original in Python with pygame. The browser version keeps the same map, enemies, weapons and timing, but draws
+          directly into a pixel buffer. It also improves on two details. Enemies now disappear gradually behind corners, where the
+          original showed or hid them all at once, and they start each wave a little farther away from you.
         </p>
-        <p><a href={`${GITHUB}/DOOOM`}>The Python original on GitHub</a></p>
+        <p><a href={`${GITHUB}/DOOOM`}>See the Python original on GitHub</a></p>
       </section>
     </>
   );
