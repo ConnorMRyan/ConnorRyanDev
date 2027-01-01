@@ -15,9 +15,10 @@ export default function Redistricting() {
           <div className="intro">
             <h1>Same voters. You pick the winner.</h1>
             <p>
-              Blue and red have exactly 1,250 voters each, and none of them ever move. Redraw the lines between {DISTRICTS}{' '}
+              In this made-up city, blue and red have exactly 1,250 voters each, and none of them ever move. Redraw the lines between {DISTRICTS}{' '}
               districts, though, and blue can win anywhere from 2 seats to 14. Pick a result and watch your browser make it
-              happen in about four seconds, with every district connected and nearly equal in population.
+              happen in about four seconds, with every district connected and nearly equal in population. Then switch to
+              Ohio and try it with real votes.
             </p>
           </div>
         </LiveMap>
@@ -39,6 +40,26 @@ export default function Redistricting() {
         <p>
           It’s dependable, too. In 20 test searches per target, it hit every target from 2 to 13 wins every single time, and it
           reached 14 wins in 17 of 20.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>The same search, on real votes</h2>
+        <p>
+          The Ohio map divides the state into 4,321 squares, each five kilometers wide. Every square adds up the people
+          counted there in the 2010 census and their votes for president in 2016, gathered from 8,882 precincts. The search
+          then splits the state into 15 districts, the number Ohio has in Congress today.
+        </p>
+        <p>
+          Blue won 46% of those votes, counting only the two main parties, so a proportional map would give it about 7
+          districts. Depending on where the lines go, the search can give blue as few as 2 or as many as 9.
+        </p>
+        <p>
+          These aren’t Ohio’s real districts, and this isn’t a forecast. Real maps follow counties, cities and the Voting
+          Rights Act, and they balance population far more closely than the {POPULATION_TOLERANCE * 100}% allowed here. The precinct data comes from
+          the <a href="https://github.com/mggg-states/OH-shapefiles">Metric Geometry and Gerrymandering Group</a>, and both it
+          and the squares made from it are shared under the{' '}
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.
         </p>
       </section>
 
@@ -88,7 +109,7 @@ export default function Redistricting() {
       <section className="prose">
         <h2>About the maps</h2>
         <p>
-          The voters are made up and don’t represent any real place. The live search keeps every district within {POPULATION_TOLERANCE * 100}%
+          The voters in the city are made up and don’t represent any real place. The live search keeps every district within {POPULATION_TOLERANCE * 100}%
           of equal population, but the Python simulator doesn’t, so its districts can be up to {Math.ceil(Math.max(...plans.map((p) => p.maxDeviation)) * 100)}% larger or
           smaller than average. The average compactness of its maps ranges from{' '}
           {Math.min(...plans.map((p) => p.compactness)).toFixed(2)} to{' '}

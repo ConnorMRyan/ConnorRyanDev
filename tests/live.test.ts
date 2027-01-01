@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Annealer, compactness, efficiencyGap, mulberry32, POPULATION_TOLERANCE } from '../src/live/annealer.ts';
+import { Annealer, compactness, efficiencyGap, madeUp, mulberry32, POPULATION_TOLERANCE, type Place } from '../src/live/annealer.ts';
+import { OHIO } from '../src/live/ohio.ts';
 import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
 import { drawn, maze, Population, randomMaze, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
 import { blocked, castRay, Game, isWall, SPRITES } from '../src/dooom/engine.ts';
-import { DISTRICTS, plans, SIZE, voters } from '../src/redistricting.ts';
+import { DISTRICTS, plans, voters } from '../src/redistricting.ts';
 
 const even = plans.find((p) => p.wins === 9)!.map;
 const STEPS = 3_000_000;
 
-function pieces(map: Uint8Array): number {
+function pieces(map: Uint8Array, { around }: Place = madeUp(even)): number {
   const seen = new Set<number>();
   let count = 0;
   map.forEach((d, start) => {
@@ -18,9 +19,7 @@ function pieces(map: Uint8Array): number {
     const stack = [start];
     seen.add(start);
     while (stack.length) {
-      const i = stack.pop()!;
-      const next = [i - SIZE, i + SIZE, i % SIZE ? i - 1 : -1, (i + 1) % SIZE ? i + 1 : -1];
-      for (const j of next) {
+      for (const j of around[stack.pop()!]) {
         if (map[j] !== d || seen.has(j)) continue;
         seen.add(j);
         stack.push(j);
@@ -33,7 +32,7 @@ function pieces(map: Uint8Array): number {
 for (const target of [2, 9, 14]) {
   test(`the live search draws a legal map where blue wins ${target}`, () => {
     const found = [1, 2, 3, 4].some((seed) => {
-      const a = new Annealer(voters, even, mulberry32(seed));
+      const a = new Annealer(madeUp(even), mulberry32(seed));
       a.aim(target, STEPS);
       a.run(STEPS);
       assert.equal(pieces(a.map), DISTRICTS, 'every district is one piece');
@@ -47,6 +46,31 @@ for (const target of [2, 9, 14]) {
   });
 }
 
+for (const target of [2, 7, 9]) {
+  test(`the live search draws a legal Ohio map where blue wins ${target}`, () => {
+    const found = [1, 2, 3, 4].some((seed) => {
+      const a = new Annealer(OHIO, mulberry32(seed));
+      a.aim(target, 10_000_000);
+      a.run(10_000_000);
+      assert.equal(pieces(a.map, OHIO), OHIO.districts, 'every district is one piece');
+      assert.ok(a.maxDeviation <= POPULATION_TOLERANCE + 1e-9, `population is off by ${a.maxDeviation}`);
+      const lead = Array<number>(OHIO.districts).fill(0);
+      a.map.forEach((d, i) => (lead[d] += OHIO.blue[i] - OHIO.red[i]));
+      assert.equal(lead.filter((l) => l > 0).length, a.wins, 'wins match a recount of real votes');
+      return a.wins === target;
+    });
+    assert.ok(found);
+  });
+}
+
+test('Ohio keeps every person and vote in the source', () => {
+  const sum = (v: ArrayLike<number>) => Array.from(v).reduce((a, b) => a + b, 0);
+  // The source holds 11,536,487 people, 2,393,911 votes for blue and 2,840,380 for red. Squares hold whole numbers.
+  for (const [got, want] of [[sum(OHIO.people), 11_536_487], [sum(OHIO.blue), 2_393_911], [sum(OHIO.red), 2_840_380]]) {
+    assert.ok(Math.abs(got - want) < 100, `${got} against ${want}`);
+  }
+});
+
 test('compactness matches the Python simulator', () => {
   for (const p of plans) {
     const map = Uint8Array.from(p.map, (ch) => ch.charCodeAt(0) - 97);
@@ -55,7 +79,7 @@ test('compactness matches the Python simulator', () => {
 });
 
 test('the efficiency gap favours whoever wins more seats from an even split', () => {
-  const gaps = plans.map((p) => efficiencyGap(new Annealer(voters, p.map)));
+  const gaps = plans.map((p) => efficiencyGap(madeUp(p.map).start));
   assert.ok(gaps[0] < 0 && gaps.at(-1)! > 0);
 });
 

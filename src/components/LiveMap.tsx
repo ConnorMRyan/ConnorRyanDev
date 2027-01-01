@@ -1,17 +1,32 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Annealer, compactness, efficiencyGap } from '../live/annealer';
+import { Annealer, CITY, compactness, efficiencyGap, type Place } from '../live/annealer';
 import { useCanvasSize, useLoop } from '../live/useLoop';
-import { DISTRICTS, plans, SIZE, voters } from '../redistricting';
 
-export const FEWEST = 2;
-export const MOST = 14;
 const SEARCH_MS = 4200;
-const SEARCH_STEPS = 3_000_000;
 const TRIES = 3;
 const BLUE = [31, 95, 214];
 const RED = [242, 88, 62];
 
-const even = plans.find((p) => p.wins === DISTRICTS / 2)!;
+const PLACES = {
+  city: {
+    name: 'Made-up city',
+    steps: 3_000_000,
+    fewest: 2,
+    most: 14,
+    note: 'Each side has exactly 1,250 voters. Only the district lines move.',
+  },
+  ohio: {
+    name: 'Ohio',
+    steps: 10_000_000,
+    fewest: 2,
+    most: 9,
+    note: 'Votes for president in 2016: 46% for Clinton (blue) and 54% for Trump (red), leaving out other candidates.',
+  },
+};
+type PlaceName = keyof typeof PLACES;
+/** About the share of Ohio's districts that matches blue's share of its votes. */
+const OHIO_FIRST = 7;
+const ready = new Annealer(CITY);
 
 interface Props {
   /** Where the slider starts. The search runs by itself on load, unless the visitor prefers less motion. */
@@ -24,50 +39,54 @@ interface Props {
 export default function LiveMap({ initial, detailed = false, children }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const search = useRef<Annealer | null>(null);
-  const shade = useRef(new Float32Array(SIZE * SIZE));
+  const shade = useRef(new Float32Array(CITY.at.length));
   const progress = useRef({ steps: 0, tries: 0 });
   const opening = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [where, setWhere] = useState<PlaceName>('city');
+  const [districts, setDistricts] = useState(CITY.districts);
   const [target, setTarget] = useState(initial);
-  const [wins, setWins] = useState(even.wins);
+  const [wins, setWins] = useState(ready.wins);
   const [running, setRunning] = useState(false);
   const [settling, setSettling] = useState(false);
   const [onlyVoters, setOnlyVoters] = useState(false);
-  const [facts, setFacts] = useState({ compact: even.compactness, spread: even.maxDeviation, gap: 0 });
+  const [facts, setFacts] = useState({ compact: compactness(CITY.start), spread: ready.maxDeviation, gap: 0 });
 
-  const annealer = () => (search.current ??= new Annealer(voters, even.map));
+  const { steps: SEARCH_STEPS, fewest, most, note } = PLACES[where];
+  const annealer = () => (search.current ??= new Annealer(CITY));
 
   function draw(snap = false) {
     const el = canvas.current!;
     const g = el.getContext('2d')!;
-    const { map, lead } = annealer();
-    const unit = el.width / SIZE;
+    const { map, lead, place } = annealer();
+    const { at, around, side, blue, red } = place;
+    const unit = el.width / side;
     const edge = (n: number) => Math.round(n * unit);
+    g.clearRect(0, 0, el.width, el.height);
     for (let i = 0; i < map.length; i++) {
-      const blueVoter = voters[i] === '0';
-      const goal = (onlyVoters ? blueVoter : lead[map[i]] > 0) ? 1 : 0;
+      const blueVoter = blue[i] > red[i];
+      // Showing voters, a square with both kinds gets a color in between, at its strongest from a 3 to 1 lead.
+      const lean = blue[i] + red[i] ? (blue[i] - red[i]) / (blue[i] + red[i]) : 0;
+      const goal = onlyVoters ? Math.min(1, Math.max(0, 0.5 + lean)) : lead[map[i]] > 0 ? 1 : 0;
       const s = shade.current;
       s[i] = snap ? goal : s[i] + (goal - s[i]) * 0.22;
       // Voters on the losing side of their district show through as a lighter cell.
-      const light = !onlyVoters && blueVoter !== goal > 0 ? 0.16 : 0;
+      const light = !onlyVoters && lean !== 0 && blueVoter !== goal > 0 ? 0.16 : 0;
       const mix = (k: number) => {
         const c = RED[k] + (BLUE[k] - RED[k]) * s[i];
         return Math.round(c + (255 - c) * light);
       };
-      const x = i % SIZE;
-      const y = Math.floor(i / SIZE);
+      const x = at[i] % side;
+      const y = Math.floor(at[i] / side);
       g.fillStyle = `rgb(${mix(0)} ${mix(1)} ${mix(2)})`;
       g.fillRect(edge(x), edge(y), edge(x + 1) - edge(x), edge(y + 1) - edge(y));
     }
     g.beginPath();
     for (let i = 0; i < map.length; i++) {
-      const x = i % SIZE;
-      const y = Math.floor(i / SIZE);
-      if (x + 1 < SIZE && map[i] !== map[i + 1]) {
-        g.moveTo(edge(x + 1), edge(y));
-        g.lineTo(edge(x + 1), edge(y + 1));
-      }
-      if (y + 1 < SIZE && map[i] !== map[i + SIZE]) {
-        g.moveTo(edge(x), edge(y + 1));
+      const x = at[i] % side;
+      const y = Math.floor(at[i] / side);
+      for (const j of around[i]) {
+        if (at[j] < at[i] || map[i] === map[j]) continue;
+        g.moveTo(edge(at[j] === at[i] + 1 ? x + 1 : x), edge(at[j] === at[i] + 1 ? y : y + 1));
         g.lineTo(edge(x + 1), edge(y + 1));
       }
     }
@@ -80,10 +99,21 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
   function report() {
     const a = annealer();
     setWins(a.wins);
-    setFacts({ compact: compactness(a.map), spread: a.maxDeviation, gap: efficiencyGap(a) });
+    setFacts({ compact: compactness(a.map, a.place), spread: a.maxDeviation, gap: efficiencyGap(a.map, a.place) });
   }
 
-  function aim(next: number) {
+  async function go(next: PlaceName) {
+    if (next === where) return;
+    const place: Place = next === 'ohio' ? (await import('../live/ohio')).OHIO : CITY;
+    search.current = new Annealer(place);
+    shade.current = new Float32Array(place.at.length);
+    setWhere(next);
+    setDistricts(place.districts);
+    draw(true);
+    aim(next === 'ohio' ? OHIO_FIRST : initial, PLACES[next].steps);
+  }
+
+  function aim(next: number, SEARCH_STEPS = PLACES[where].steps) {
     clearTimeout(opening.current);
     setTarget(next);
     annealer().aim(next, SEARCH_STEPS);
@@ -141,16 +171,24 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
       {children}
       <canvas
         ref={canvas}
+        className={where}
         role="img"
-        aria-label={`Map of ${DISTRICTS} districts. Blue wins ${wins} and red wins ${DISTRICTS - wins}.`}
+        aria-label={`Map of ${where === 'ohio' ? 'Ohio in ' : ''}${districts} districts. Blue wins ${wins} and red wins ${districts - wins}.`}
       />
       <div className="steer">
+        {detailed && (
+          <div className="places" role="group" aria-label="Place to divide">
+            {(Object.keys(PLACES) as PlaceName[]).map((p) => (
+              <button key={p} aria-pressed={p === where} onClick={() => go(p)}>{PLACES[p].name}</button>
+            ))}
+          </div>
+        )}
         <p className="score">
           <b className="blue">Blue {wins}</b>
-          <b className="red">Red {DISTRICTS - wins}</b>
+          <b className="red">Red {districts - wins}</b>
         </p>
         <div className="seats" aria-hidden="true">
-          <i style={{ width: `${(wins / DISTRICTS) * 100}%` }} />
+          <i style={{ width: `${(wins / districts) * 100}%` }} />
         </div>
         <label htmlFor="target">
           How many districts should blue win? <output>{target}</output>
@@ -158,8 +196,8 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
         <input
           id="target"
           type="range"
-          min={FEWEST}
-          max={MOST}
+          min={fewest}
+          max={most}
           value={target}
           onChange={(e) => aim(+e.target.value)}
         />
@@ -168,7 +206,7 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
             ? 'Redrawing the districts…'
             : missed
               ? `The search got as close as ${wins}. Move the slider to try again.`
-              : 'Each side has exactly 1,250 voters. Only the district lines move.'}
+              : note}
         </p>
         {detailed && (
           <>

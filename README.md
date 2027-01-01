@@ -5,7 +5,7 @@ dependencies are React and a font.
 
 | Page | What runs there | Where to look |
 | --- | --- | --- |
-| [Home and Redistricting](https://connorryan.dev/redistricting/) | Simulated annealing over district maps, about three million moves per search | `src/live/annealer.ts` |
+| [Home and Redistricting](https://connorryan.dev/redistricting/) | Simulated annealing over district maps, about three million moves per search (ten million for Ohio) | `src/live/annealer.ts`, `src/live/ohio.ts` |
 | [ProjectNadir](https://connorryan.dev/nadir/) | Five optimizers racing over a 3D surface drawn on a 2D canvas | `src/live/optimizers.ts`, `src/components/Surface.tsx` |
 | [CoffeeShop](https://connorryan.dev/coffeeshop/) | A toy maze demo of experience sharing, using table-based Q-learning. The framework itself trains PPO agents | `src/live/sharing.ts` |
 | [Kilnrun](https://connorryan.dev/kilnrun/) | Two real Basic-Clear-v1 replays, then a playable browser adaptation from a recorded state or fresh start | `src/components/KilnrunReplay.tsx`, `src/live/kilnrunGame.ts` |
@@ -36,6 +36,9 @@ publishes to GitHub Pages.
 - `src/data/blueprint.json` and `public/blueprints/` come from running the BluePrints engine on its sample sheets, with
   `scripts/blueprint.py`.
 - `src/data/zetastar.json` is one saved ZetaStar game against the VeryHard AI, decoded by `scripts/zetastar.py`.
+- `src/data/ohio.json` holds Ohio's people (2010) and presidential votes (2016) in five-kilometer squares. `scripts/ohio.py`
+  makes it from the precinct data of the [Metric Geometry and Gerrymandering Group](https://github.com/mggg-states/OH-shapefiles).
+  Both are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not this repo's license.
 - `src/data/redistricting.json` holds output from the [Epsilon_Systems](https://github.com/ConnorMRyan/Epsilon_Systems)
   simulator: voter seed 42, bisection start, 300 runs per target (seeds 42 to 341), keeping the most compact map that hit
   each target. Compactness is recomputed with the full district perimeter.

@@ -575,3 +575,9 @@ section.kiln { padding: var(--hero); }
 }
 @media (max-width: 600px) { .fours { --demo: 200px; } }
 @media (prefers-reduced-motion: reduce) { .plans g { transition: none; } }
+
+/* The switch between the made-up city and Ohio. */
+.places { display: flex; margin-bottom: 18px; }
+canvas.ohio { background: none !important; }
+.places button { flex: 1; min-height: 44px; margin: 0; }
+.places button + button { margin-left: -1.5px; }
