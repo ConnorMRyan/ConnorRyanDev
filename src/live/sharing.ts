@@ -17,21 +17,24 @@ export interface Maze {
   walls: boolean[];
   /** Steps on the quickest route from the top-left corner to the exit, bottom right. */
   route: number;
+  /** One cell on each of the two routes. Even-numbered agents find the first one deadly, odd-numbered the second. */
+  traps: number[];
 }
 
 const ORIGINAL = '...#......#.#.###..#...#....#####.#....#...#.##.#.###....#.#....###.#.##.....#...';
 
 /** Carves corridors by walking at random and backtracking, so there is one route between any two cells. */
-function carve(size: number, random: () => number): boolean[] {
+function carve(size: number, random: () => number, branching = 0): boolean[] {
   const walls = Array<boolean>(size * size).fill(true);
   walls[0] = false;
   const trail = [0];
   while (trail.length) {
-    const at = trail[trail.length - 1];
+    const pick = branching && random() < branching ? (random() * trail.length) | 0 : trail.length - 1;
+    const at = trail[pick];
     const open = MOVES.map(([dr, dc]) => [Math.floor(at / size) + 2 * dr, (at % size) + 2 * dc, at + dr * size + dc])
       .filter(([r, c]) => r >= 0 && c >= 0 && r < size && c < size && walls[r * size + c]);
     if (!open.length) {
-      trail.pop();
+      trail.splice(pick, 1);
       continue;
     }
     const [r, c, between] = open[(random() * open.length) | 0];
@@ -56,7 +59,7 @@ function routeLength(size: number, walls: boolean[]): number {
   return steps[size * size - 1];
 }
 
-const measured = (size: number, walls: boolean[]): Maze => ({ size, walls, route: routeLength(size, walls) });
+const measured = (size: number, walls: boolean[]): Maze => ({ size, walls, route: routeLength(size, walls), traps: [] });
 
 /** Random mazes vary a lot, so take the one whose route best fits its size. That keeps bigger ones harder. */
 function chosen(size: number): Maze {
@@ -77,13 +80,43 @@ export function maze(size: number): Maze {
   return m;
 }
 
+/** Mazes with two equally long routes, found by search: a seed, one extra opening, and a trap on each route. */
+const FORKED: Record<number, { seed: number; opening: number; traps: number[] }> = {
+  7: { seed: 34, opening: 45, traps: [20, 28] },
+  9: { seed: 8, opening: 45, traps: [6, 58] },
+  11: { seed: 42, opening: 47, traps: [29, 113] },
+  13: { seed: 52, opening: 143, traps: [34, 130] },
+  15: { seed: 52, opening: 45, traps: [68, 152] },
+  17: { seed: 22, opening: 145, traps: [84, 212] },
+  19: { seed: 21, opening: 299, traps: [181, 349] },
+  21: { seed: 52, opening: 335, traps: [132, 260] },
+};
+export const TRAP_SIZES = SIZES.filter((size) => size in FORKED);
+
+const forked = new Map<number, Maze>();
+
+/** A maze where the route that works for half the agents fails for the other half. */
+export function trapMaze(size: number): Maze {
+  let m = forked.get(size);
+  if (!m) {
+    const { seed, opening, traps } = FORKED[size];
+    const walls = carve(size, mulberry32(seed), 0.1);
+    walls[opening] = false;
+    m = { ...measured(size, walls), traps };
+    forked.set(size, m);
+  }
+  return m;
+}
+
 export const AGENTS = 8;
 /**
  * Rounds get longer with the square of the route, from 120 steps at 9 by 9. Chosen by trying several rules: with
  * shorter rounds nobody ever finds the exit of a big maze, and with longer ones every agent can manage alone.
  */
 const STEPS = 120;
-const stepLimit = (m: Maze) => Math.round(STEPS * (m.route / ROUTE) ** 2);
+/** Traps cut rounds short, so those mazes allow longer ones. */
+const TRAP_PATIENCE = 1.7;
+const stepLimit = (m: Maze) => Math.round(STEPS * (m.route / ROUTE) ** 2 * (m.traps.length ? TRAP_PATIENCE : 1));
 const LEARNING_RATE = 0.5;
 const DISCOUNT = 0.97;
 const EXPLORE = 0.15;
@@ -94,6 +127,7 @@ interface Experience {
   a: number;
   r: number;
   next: number;
+  last: boolean;
   from: number;
   surprise: number;
 }
@@ -104,6 +138,20 @@ function move(size: number, walls: boolean[], s: number, a: number): number {
   return r < 0 || c < 0 || r >= size || c >= size || walls[r * size + c] ? s : r * size + c;
 }
 
+/** An adaptive agent halves its openness when it walks into a trap it expected to be a good move... */
+const LET_DOWN = 0.1;
+const CUT = 0.5;
+const LEAST_OPEN = 0.02;
+/** ...and opens up a little each round while it fails more often than it succeeds. */
+const REOPEN = 0.01;
+
+interface Options {
+  size?: number;
+  traps?: boolean;
+  /** Each agent sets its own openness, starting fully open. */
+  adaptive?: boolean;
+}
+
 export class Population {
   readonly maze: Maze;
   readonly q: Float64Array[];
@@ -112,7 +160,14 @@ export class Population {
   solved = Array<boolean>(AGENTS).fill(false);
   /** Share of agents that reached the exit, one entry per episode. */
   history: number[] = [];
-  openness: number;
+  /** One per agent. They only differ when adaptive. */
+  readonly open: number[];
+  /** The lowest average openness so far. */
+  lowest = 1;
+  private readonly adaptive: boolean;
+  private readonly success = Array<number>(AGENTS).fill(0);
+  private letDown = Array<boolean>(AGENTS).fill(false);
+  private out = Array<boolean>(AGENTS).fill(false);
   private readonly random: () => number;
   private reached = Array<boolean>(AGENTS).fill(false);
   private pool: Experience[] = [];
@@ -120,14 +175,24 @@ export class Population {
   private readonly goal: number;
   readonly maxSteps: number;
 
-  constructor(openness: number, random: () => number = Math.random, size = DEFAULT_SIZE) {
+  constructor(openness: number, random: () => number = Math.random, options: Options = {}) {
+    const { size = DEFAULT_SIZE, traps = false, adaptive = false } = options;
     const cells = size * size;
-    this.maze = maze(size);
+    this.maze = traps ? trapMaze(size) : maze(size);
     this.q = Array.from({ length: AGENTS }, () => new Float64Array(cells * 4));
     this.goal = cells - 1;
     this.maxSteps = stepLimit(this.maze);
-    this.openness = openness;
+    this.adaptive = adaptive;
+    this.open = Array<number>(AGENTS).fill(adaptive ? 1 : openness);
     this.random = random;
+  }
+
+  /** Average openness across the agents. Setting it applies to all of them. */
+  get openness(): number {
+    return this.open.reduce((a, b) => a + b) / AGENTS;
+  }
+  set openness(value: number) {
+    if (!this.adaptive) this.open.fill(value);
   }
 
   private best(agent: number, s: number): number {
@@ -146,27 +211,33 @@ export class Population {
     return pick;
   }
 
+  /** Returns how wrong the agent was: negative when things went worse than it expected. */
   private learn(agent: number, e: Experience, rate: number): number {
-    const future = e.next === this.goal ? 0 : DISCOUNT * this.best(agent, e.next);
+    const future = e.last ? 0 : DISCOUNT * this.best(agent, e.next);
     const error = e.r + future - this.q[agent][e.s * 4 + e.a];
     this.q[agent][e.s * 4 + e.a] += rate * error;
-    return Math.abs(error);
+    return error;
   }
 
   /** Every agent takes one step. Returns true when the episode ends. */
   tick(): boolean {
     for (let n = 0; n < AGENTS; n++) {
-      if (this.reached[n]) continue;
+      if (this.out[n]) continue;
       const s = this.at[n];
       const a = this.choose(n, s);
       const next = move(this.maze.size, this.maze.walls, s, a);
-      const e = { s, a, next, r: next === this.goal ? 1 : 0, from: n, surprise: 0 };
-      e.surprise = this.learn(n, e, LEARNING_RATE);
+      const won = next === this.goal;
+      const trapped = next === this.trap(n);
+      const e = { s, a, next, last: won || trapped, r: won ? 1 : 0, from: n, surprise: 0 };
+      const error = this.learn(n, e, LEARNING_RATE);
+      e.surprise = Math.abs(error);
+      if (trapped && error < -LET_DOWN) this.letDown[n] = true;
       if (e.surprise > 0.01) this.pool.push(e);
       this.at[n] = next;
-      this.reached[n] = next === this.goal;
+      this.reached[n] = won;
+      this.out[n] = e.last;
     }
-    if (++this.step < this.maxSteps && this.reached.includes(false)) return false;
+    if (++this.step < this.maxSteps && this.out.includes(false)) return false;
     this.finishEpisode();
     return true;
   }
@@ -174,18 +245,32 @@ export class Population {
   private finishEpisode() {
     this.pool.sort((x, y) => y.surprise - x.surprise);
     this.pool.length = Math.min(this.pool.length, POOL);
-    if (this.openness > 0) {
-      for (let n = 0; n < AGENTS; n++) {
-        for (const e of this.pool.slice(0, LESSONS)) if (e.from !== n) this.learn(n, e, LEARNING_RATE * this.openness);
-      }
+    for (let n = 0; n < AGENTS; n++) {
+      if (this.adaptive) this.adapt(n);
+      if (!this.open[n]) continue;
+      for (const e of this.pool.slice(0, LESSONS)) if (e.from !== n) this.learn(n, e, LEARNING_RATE * this.open[n]);
     }
+    this.lowest = Math.min(this.lowest, this.openness);
     // Old news matters less each time around.
     for (const e of this.pool) e.surprise *= 0.8;
     this.solved = this.reached;
     this.history.push(this.reached.filter(Boolean).length / AGENTS);
     this.reached = Array<boolean>(AGENTS).fill(false);
+    this.out = Array<boolean>(AGENTS).fill(false);
+    this.letDown = Array<boolean>(AGENTS).fill(false);
     this.at.fill(0);
     this.step = 0;
+  }
+
+  private adapt(n: number) {
+    this.success[n] += 0.1 * (+this.reached[n] - this.success[n]);
+    if (this.letDown[n]) this.open[n] = Math.max(LEAST_OPEN, this.open[n] * CUT);
+    else if (this.success[n] < 0.5) this.open[n] = Math.min(1, this.open[n] + REOPEN);
+  }
+
+  /** The cell that ends the round for this agent, or -1. */
+  trap(agent: number): number {
+    return this.maze.traps.length ? this.maze.traps[agent % 2] : -1;
   }
 
   /** The strongest value any move has in a cell, for drawing. */

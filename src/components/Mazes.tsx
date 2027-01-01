@@ -15,12 +15,18 @@ interface Props {
   limit: number;
   /** Cells per side. Changing it starts over. */
   size?: number;
+  /** Use the two-route mazes, where each route kills half the agents. */
+  traps?: boolean;
+  /** Let each agent set its own openness. */
+  adaptive?: boolean;
+  /** Draw each agent's openness as a bar under its maze. */
+  bars?: boolean;
   restartKey?: unknown;
   onEpisode?: (p: Population) => void;
 }
 
 /** Eight agents, each in its own copy of the maze. Cells fill in as an agent learns they lead to the exit. */
-export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, restartKey, onEpisode }: Props) {
+export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, traps = false, adaptive = false, bars = false, restartKey, onEpisode }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const population = useRef<Population | null>(null);
   const [solved, setSolved] = useState(0);
@@ -33,7 +39,7 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
     const { size: width, walls, route } = p.maze;
     const across = el.width / el.height > 1.4 ? 4 : 2;
     const down = AGENTS / across;
-    const cell = Math.min(el.width / (across + (across - 1) * GAP), el.height / (down + (down - 1) * GAP)) / width;
+    const cell = Math.min(el.width / (across + (across - 1) * GAP), el.height / (down + (bars ? down : down - 1) * GAP)) / width;
     const side = cell * width;
     const left = (el.width - side * (across + (across - 1) * GAP)) / 2;
     g.clearRect(0, 0, el.width, el.height);
@@ -48,6 +54,27 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
         else if (s === width * width - 1) g.fillStyle = '#f2583e';
         else g.fillStyle = `rgb(255 201 60 / ${Math.min(1, p.value(n, s) ** (ROUTE / route) * 1.15)})`;
         g.fillRect(ox + c * cell, oy + r * cell, cell + 0.5, cell + 0.5);
+      }
+      if (bars) {
+        const top = oy + side * (1 + GAP * 0.3);
+        g.fillStyle = 'rgb(255 255 255 / 0.28)';
+        g.fillRect(ox, top, side, side * GAP * 0.45);
+        g.fillStyle = '#fff';
+        g.fillRect(ox, top, side * p.open[n], side * GAP * 0.45);
+      }
+      const trap = p.trap(n);
+      if (trap >= 0) {
+        const [x, y] = [ox + (trap % width) * cell, oy + Math.floor(trap / width) * cell];
+        g.fillStyle = '#8a1538';
+        g.fillRect(x, y, cell + 0.5, cell + 0.5);
+        g.strokeStyle = '#fff';
+        g.lineWidth = Math.max(1, cell * 0.14);
+        g.beginPath();
+        g.moveTo(x + cell * 0.25, y + cell * 0.25);
+        g.lineTo(x + cell * 0.75, y + cell * 0.75);
+        g.moveTo(x + cell * 0.75, y + cell * 0.25);
+        g.lineTo(x + cell * 0.25, y + cell * 0.75);
+        g.stroke();
       }
       const at = p.at[n];
       g.fillStyle = '#1f5fd6';
@@ -64,10 +91,10 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
   };
 
   useEffect(() => {
-    population.current = new Population(openness, Math.random, size);
+    population.current = new Population(openness, Math.random, { size, traps, adaptive });
     report();
     draw();
-  }, [restartKey, size]);
+  }, [restartKey, size, traps, adaptive]);
   useEffect(() => {
     population.current!.openness = openness;
   }, [openness]);

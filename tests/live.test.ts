@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Annealer, compactness, efficiencyGap, mulberry32, POPULATION_TOLERANCE } from '../src/live/annealer.ts';
 import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
-import { maze, Population, SIZES } from '../src/live/sharing.ts';
+import { maze, Population, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
 import { castRay, Game, isWall } from '../src/dooom/engine.ts';
 import { DISTRICTS, plans, SIZE, voters } from '../src/redistricting.ts';
 
@@ -90,12 +90,41 @@ test('every maze size has a way out, and each is a longer walk than the last', (
 
 test('sharing beats learning alone in the biggest maze', () => {
   const late = (openness: number) => {
-    const p = new Population(openness, mulberry32(3), SIZES[SIZES.length - 1]);
+    const p = new Population(openness, mulberry32(3), { size: SIZES[SIZES.length - 1] });
     while (p.history.length < 600) p.tick();
     return p.history.slice(-20).reduce((a, b) => a + b) / 20;
   };
   assert.ok(late(0) < 0.2);
   assert.ok(late(0.5) > 0.8);
+});
+
+test('each trap leaves one way out for its agents', () => {
+  for (const size of TRAP_SIZES) {
+    const { walls, traps } = trapMaze(size);
+    for (const trap of traps) {
+      const seen = new Set([0]);
+      for (const s of seen) {
+        for (const n of [s - size, s + size, s % size ? s - 1 : -1, (s + 1) % size ? s + 1 : -1]) {
+          if (walls[n] === false && n !== trap) seen.add(n);
+        }
+      }
+      assert.ok(seen.has(size * size - 1), `${size} by ${size}, trap at ${trap}`);
+    }
+  }
+});
+
+test('with traps, agents that adapt beat agents that trust everything', () => {
+  const late = (openness: number, adaptive: boolean) => {
+    let sum = 0;
+    for (const seed of [201, 202, 203, 204, 205]) {
+      const p = new Population(openness, mulberry32(seed), { traps: true, adaptive });
+      while (p.history.length < 600) p.tick();
+      sum += p.history.slice(-60).reduce((a, b) => a + b) / 60;
+    }
+    return sum / 5;
+  };
+  assert.ok(late(1, true) > 0.9);
+  assert.ok(late(0.5, false) < 0.6);
 });
 
 test('rays stop at walls', () => {
