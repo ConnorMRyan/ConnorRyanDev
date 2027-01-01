@@ -1,5 +1,6 @@
 import { GITHUB } from '../components/Layout';
 import Game from '../nigirimon/Game';
+import ProjectFrame from '../components/ProjectFrame';
 
 const JAVA = `${GITHUB}/PokeMaven/blob/6ee659c78b1ad5132e182657b9e738569479e336/src/main/java`;
 
@@ -30,7 +31,7 @@ const TURN_ORDER = `actionQueue.sort(Comparator
 
 export default function NigiriMon() {
   return (
-    <>
+    <ProjectFrame name="PokeMaven">
       <section className="engine">
         <div className="intro">
           <h1>PokeMaven</h1>
@@ -108,6 +109,6 @@ export default function NigiriMon() {
           hopeless or unbeatable.
         </p>
       </section>
-    </>
+    </ProjectFrame>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { GITHUB } from '../components/Layout';
 import Plan, { feet, LAYERS, type Layer, type Point } from '../components/Plan';
 import data from '../data/blueprint.json';
+import ProjectFrame from '../components/ProjectFrame';
 
 /** Corners on the sample sheet, in PDF points. */
 const MEASURES: { name: string; points: [Point, Point] }[] = [
@@ -32,7 +32,7 @@ export default function Blueprints() {
   };
 
   return (
-    <>
+    <ProjectFrame name="BluePrints">
       <section className="drafting">
         <div className="drafting-head">
           <h1>A PDF you can measure</h1>
@@ -99,8 +99,7 @@ export default function Blueprints() {
           The cabin plan is a sample, drawn in code. The Python engine processed it ahead of time, and your browser draws the lines it
           found and does the measuring.
         </p>
-        <p><a href={`${GITHUB}/BluePrints`}>See BluePrints on GitHub</a></p>
       </section>
-    </>
+    </ProjectFrame>
   );
 }

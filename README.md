@@ -14,6 +14,9 @@ dependencies are React and a font.
 | [ZetaStar](https://connorryan.dev/zetastar/) | A StarCraft II game replayed from its replay file | `src/components/Battle.tsx` |
 | [PokeMaven and NigiriMon](https://connorryan.dev/nigirimon/) | A Java battle engine, and its TypeScript port to play in the browser | `src/nigirimon/` |
 
+Each project page is wrapped in `src/components/ProjectFrame.tsx`, which shows the tools, source link and related note from
+`src/projects.ts`. Type sizes and spacing are the `--h1` to `--section` values at the top of `src/index.css`.
+
 ## Run it
 
 ```bash

@@ -37,6 +37,8 @@ export const NOTES = [
   },
 ] as const;
 
+export const NEWEST_NOTES = [...NOTES].sort((a, b) => b.date.localeCompare(a.date));
+
 /** When a note was first published. The fixed time zone keeps the built page and the browser in agreement. */
 export function NoteDate({ date }: { date: string }) {
   const text = new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
@@ -49,7 +51,7 @@ export default function Notes() {
       <h1>Engineering notes</h1>
       <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, a teacher whose every lesson was the same, and a dial that wasn’t doing its job.</p>
       <ul>
-        {NOTES.map((n) => (
+        {NEWEST_NOTES.map((n) => (
           <li key={n.path}>
             <div>
               <h2><a href={n.path}>{n.title}</a></h2>

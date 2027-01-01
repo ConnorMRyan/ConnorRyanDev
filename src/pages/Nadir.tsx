@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { GITHUB } from '../components/Layout';
 import Surface from '../components/Surface';
 import Heatmap from '../components/Heatmap';
 import { BUDGET, LANDSCAPES, RACERS, type Race } from '../live/optimizers';
 import { useMotion } from '../live/useLoop';
+import ProjectFrame from '../components/ProjectFrame';
 
 const show = (error: number) => (Math.abs(error) < 0.001 ? '< 0.001' : error < 100 ? error.toFixed(3) : Math.round(error).toLocaleString('en'));
 
@@ -25,7 +25,7 @@ export default function Nadir() {
   };
 
   return (
-    <>
+    <ProjectFrame name="ProjectNadir">
       <section className="race">
         <div className="race-head">
           <h1>Which way is down?</h1>
@@ -82,8 +82,7 @@ export default function Nadir() {
           <dt>CMA-ES</dt>
           <dd>A well-known method that the project implements itself instead of using a library. It samples a cloud of points, keeps the better half, and shifts and stretches the next cloud toward them. It never needs a gradient.</dd>
         </dl>
-        <p><a href={`${GITHUB}/ProjectNadir`}>See ProjectNadir on GitHub</a></p>
       </section>
-    </>
+    </ProjectFrame>
   );
 }

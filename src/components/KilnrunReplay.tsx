@@ -74,8 +74,7 @@ export default function KilnrunReplay() {
     <section className="kilnrun-demo" id="kilnrun-demo" aria-labelledby="kilnrun-demo-title">
       <div className="kilnrun-demo-head">
         <div>
-          <p className="eyebrow">Kilnrun / benchmark replay</p>
-          <h2 id="kilnrun-demo-title">Same room. Different decisions.</h2>
+          <h3 id="kilnrun-demo-title">Kilnrun: one room, two very different players</h3>
         </div>
         <p>Two actual runs from Basic-Clear-v1, starting on the same held-out level. Watch a hand-written bot and a random agent, take over mid-fight, or try the room yourself.</p>
       </div>
