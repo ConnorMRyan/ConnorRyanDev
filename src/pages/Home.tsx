@@ -1,9 +1,12 @@
 import LiveMap from '../components/LiveMap';
 import Projects from '../components/Projects';
+import Research from '../components/Research';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
 import { NOTES } from './Notes';
 import { QUOTE } from './Readme';
 
+const featuredNotePaths = ['/notes/finish-line/', '/notes/benchmark/'];
+const featuredNotes = featuredNotePaths.flatMap((path) => NOTES.filter((note) => note.path === path));
 const more: { name: string; text: string; tech: string; status?: string; href?: string }[] = [
   {
     name: 'Collatz paper',
@@ -11,7 +14,7 @@ const more: { name: string; text: string; tech: string; status?: string; href?: 
     tech: 'Mathematics',
   },
   {
-    name: 'AIsaac',
+    name: 'AIsaac (earlier work)',
     text: 'A reinforcement learning agent for The Binding of Isaac. It trains in a Python simulation inspired by the game. Early versions ran DQN across parallel environments, and the current one uses PPO, with an experimental DreamerV3 alongside. For the real game, a socket server takes in its state as JSON and answers with button presses.',
     tech: 'Python, PyTorch, Stable-Baselines3',
     status: 'In development, source not public',
@@ -50,12 +53,14 @@ export default function Home() {
               learning and applied optimization, with a toolkit of Java, Spring, Python, FastAPI and Django.
             </p>
             <p>
-              Outside of work, I teach agents to play games, build pipelines that read blueprints, and occasionally demake
-              things that shouldn’t be demade.
+              Outside work, I build simulations and learning agents to explore how AI agents can teach each other,
+              turning hard problems into experiments I can measure. I also build pipelines that read blueprints and
+              occasionally demake things that shouldn’t be demade.
             </p>
             <p className="actions">
-              <a className="primary" href={`mailto:${EMAIL}`}>Email me</a>
+              <a className="primary" href="/#research">Explore my research</a>
               <a href="/resume/">Resume</a>
+              <a href={`mailto:${EMAIL}`}>Email me</a>
               <a href={GITHUB}>GitHub</a>
               <a href={LINKEDIN}>LinkedIn</a>
             </p>
@@ -72,17 +77,32 @@ export default function Home() {
         </div>
       </section>
 
-      <Projects />
+      <Research />
 
-      <section className="pledge">
-        <blockquote>{QUOTE}</blockquote>
-        <p><a href="/readme/">README for Future Employers</a></p>
+      <section className="featured-notes" aria-labelledby="featured-notes-title">
+        <div className="featured-notes-head">
+          <div>
+            <p className="eyebrow">From the lab notebook</p>
+            <h2 id="featured-notes-title">What went wrong, and what I learned.</h2>
+          </div>
+          <a href="/notes/">All engineering notes →</a>
+        </div>
+        <ul>
+          {featuredNotes.map((n) => (
+            <li key={n.path}>
+              <h3><a href={n.path}>{n.title}</a></h3>
+              <p>{n.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
+      <Projects />
+
       <section className="more">
-        <h2>Engineering notes</h2>
+        <h2>More engineering notes</h2>
         <ul>
-          {NOTES.map((n) => (
+          {NOTES.filter((n) => !featuredNotePaths.includes(n.path)).map((n) => (
             <li key={n.path}>
               <h3><a href={n.path}>{n.title}</a></h3>
               <p>{n.text}</p>
@@ -102,6 +122,12 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="pledge">
+        <p className="eyebrow">How I work</p>
+        <blockquote>{QUOTE}</blockquote>
+        <p><a href="/readme/">README for Future Employers</a></p>
       </section>
     </>
   );

@@ -94,10 +94,10 @@ export default function Projects() {
   return (
     <section className="work" id="projects">
       <div className="work-head">
-        <h2>Learning and optimization</h2>
+        <h2>Learning and optimization demos</h2>
         <button aria-pressed={!motion} onClick={toggleMotion}>{motion ? 'Pause the demos' : 'Play the demos'}</button>
       </div>
-      <div className="threes">{[nadir, coffeeShop, zetaStar].map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
+      <div className="threes">{[coffeeShop, nadir, zetaStar].map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
       <div className="work-head"><h2>Tools and games</h2></div>
       <div className="threes">{[bluePrints, dooom, nigiriMon].map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
     </section>
