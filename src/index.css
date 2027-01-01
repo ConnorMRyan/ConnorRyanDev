@@ -202,6 +202,12 @@ dd { margin: 0.2em 0 1.3em; }
 .maze-key .exit { background: #f2583e; }
 .maze-key .known { width: 72px; background: linear-gradient(90deg, var(--floor) 0 33.3%, color-mix(in srgb, var(--yellow), var(--floor)) 33.3% 66.6%, var(--yellow) 66.6%); }
 .maze-key .trap { background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%), #8a1538; }
+.builder { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 16px clamp(28px, 4vw, 56px); align-items: center; margin-bottom: 32px; }
+.builder canvas { display: block; width: 100%; aspect-ratio: 1; cursor: crosshair; touch-action: none; }
+.builder h3 { font-size: 1.25rem; }
+.builder p { margin: 6px 0 14px; max-width: 52ch; }
+.builder .hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.builder .builder-status { min-height: 3em; margin: 0; font-weight: 600; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); }
 .pair h3 { font-size: 1.25rem; }
 .pair p { margin: 2px 0 10px; }
@@ -346,7 +352,8 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 @media (max-width: 600px) {
   .tabs { gap: 3px; padding: 0; }
   .cafe .tabs button { flex: 1; padding: 8px 6px; font-size: 0.95rem; line-height: 1.2; }
-  .pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pair, .builder { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .builder canvas { max-width: 300px; }
   .wide-only { display: none !important; }
   .bar { gap: 12px; }
   .bar nav { gap: 12px; font-size: 0.92rem; }

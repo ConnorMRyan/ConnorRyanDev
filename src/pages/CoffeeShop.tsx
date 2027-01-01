@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { GITHUB } from '../components/Layout';
+import MazeBuilder from '../components/MazeBuilder';
 import Mazes from '../components/Mazes';
-import { DEFAULT_SIZE, SIZES, TRAP_SIZES, type Population } from '../live/sharing';
+import { DEFAULT_SIZE, SIZES, TRAP_SIZES, type Maze, type Population } from '../live/sharing';
 
 const ROUNDS = 600;
 const SMOOTH = 15;
@@ -42,6 +43,8 @@ interface Scene {
   traps: boolean;
   controls: ('openness' | 'size')[];
   more?: ReactNode;
+  /** Show the maze builder. */
+  builder?: boolean;
 }
 
 const SCENES: Scene[] = [
@@ -97,6 +100,16 @@ const SCENES: Scene[] = [
     traps: true,
     controls: ['openness', 'size'],
   },
+  {
+    id: 'build',
+    tab: '4. Build a maze',
+    title: 'Draw a maze and see who gets out',
+    text: 'Now it’s your turn. Draw winding corridors, leave it wide open or start from a random maze, and see when sharing makes a difference.',
+    groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
+    traps: false,
+    controls: ['openness', 'size'],
+    builder: true,
+  },
 ];
 
 const EMPTY = { d: '', n: 0, open: 1 };
@@ -105,6 +118,7 @@ function Demo({ scene }: { scene: Scene }) {
   const { groups, traps, controls } = scene;
   const [openness, setOpenness] = useState(0.5);
   const [size, setSize] = useState(DEFAULT_SIZE);
+  const [custom, setCustom] = useState<Maze>();
   const [running, setRunning] = useState(true);
   const [round, setRound] = useState(0);
   const [first, setFirst] = useState(EMPTY);
@@ -130,6 +144,7 @@ function Demo({ scene }: { scene: Scene }) {
         traps={traps}
         bars={adapting}
         size={size}
+        custom={custom}
         running={running}
         limit={ROUNDS}
         restartKey={round}
@@ -149,6 +164,16 @@ function Demo({ scene }: { scene: Scene }) {
         {traps && <li><i className="trap" aria-hidden="true" />A trap that ends the round</li>}
         <li><i className="known" aria-hidden="true" />The path it has learned, brighter near the exit</li>
       </ul>
+      {scene.builder && (
+        <MazeBuilder
+          key={size}
+          size={size}
+          onChange={(m) => {
+            setCustom(m);
+            setRunning(true);
+          }}
+        />
+      )}
       <div className="pair">
         {maze(groups[0], trackFirst, first.open)}
         {maze(groups[1], trackSecond, second.open)}
@@ -174,6 +199,7 @@ function Demo({ scene }: { scene: Scene }) {
                 aria-valuetext={`${size} by ${size} cells`}
                 onChange={(e) => {
                   setSize(+e.target.value);
+                  setCustom(undefined);
                   setRunning(true);
                 }}
               />
