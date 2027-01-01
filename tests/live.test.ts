@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Annealer, compactness, efficiencyGap, mulberry32, POPULATION_TOLERANCE } from '../src/live/annealer.ts';
 import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
-import { Population } from '../src/live/sharing.ts';
+import { maze, Population, SIZES } from '../src/live/sharing.ts';
 import { castRay, Game, isWall } from '../src/dooom/engine.ts';
 import { DISTRICTS, plans, SIZE, voters } from '../src/redistricting.ts';
 
@@ -81,6 +81,21 @@ test('agents that share learn the maze and agents on their own do not', () => {
   };
   assert.ok(late(0) < 0.1);
   assert.ok(late(0.5) > 0.7);
+});
+
+test('every maze size has a way out, and each is a longer walk than the last', () => {
+  const routes = SIZES.map((size) => maze(size).route);
+  routes.forEach((r, i) => assert.ok(r > (routes[i - 1] ?? 0), `routes: ${routes}`));
+});
+
+test('sharing beats learning alone in the biggest maze', () => {
+  const late = (openness: number) => {
+    const p = new Population(openness, mulberry32(3), SIZES[SIZES.length - 1]);
+    while (p.history.length < 600) p.tick();
+    return p.history.slice(-20).reduce((a, b) => a + b) / 20;
+  };
+  assert.ok(late(0) < 0.2);
+  assert.ok(late(0.5) > 0.8);
 });
 
 test('rays stop at walls', () => {

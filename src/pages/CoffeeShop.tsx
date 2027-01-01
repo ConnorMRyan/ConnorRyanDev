@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { GITHUB } from '../components/Layout';
 import Mazes from '../components/Mazes';
-import type { Population } from '../live/sharing';
+import { DEFAULT_SIZE, SIZES, type Population } from '../live/sharing';
 
 const ROUNDS = 600;
 const SMOOTH = 15;
@@ -20,6 +20,7 @@ function curve(history: number[]): string {
 
 export default function CoffeeShop() {
   const [openness, setOpenness] = useState(0.5);
+  const [size, setSize] = useState(DEFAULT_SIZE);
   const [running, setRunning] = useState(true);
   const [round, setRound] = useState(0);
   const [alone, setAlone] = useState({ d: '', n: 0 });
@@ -68,22 +69,37 @@ export default function CoffeeShop() {
         <div className="pair">
           <div>
             <h2>On their own</h2>
-            <Mazes openness={0} running={running} limit={ROUNDS} restartKey={round} label="On their own" onEpisode={trackAlone} />
+            <Mazes openness={0} running={running} limit={ROUNDS} size={size} restartKey={round} label="On their own" onEpisode={trackAlone} />
           </div>
           <div>
             <h2>Sharing surprises</h2>
-            <Mazes openness={openness} running={running} limit={ROUNDS} restartKey={round} label="Sharing surprises" onEpisode={trackTogether} />
+            <Mazes openness={openness} running={running} limit={ROUNDS} size={size} restartKey={round} label="Sharing surprises" onEpisode={trackTogether} />
           </div>
         </div>
         <div className="cafe-foot">
           <div className="cafe-controls">
             <label htmlFor="openness">Openness <output>{openness.toFixed(2)}</output></label>
             <input id="openness" type="range" min="0.05" max="1" step="0.05" value={openness} onChange={(e) => setOpenness(+e.target.value)} />
+            <label htmlFor="size">Maze size <output>{size} by {size}</output></label>
+            <input
+              id="size"
+              type="range"
+              min={SIZES[0]}
+              max={SIZES[SIZES.length - 1]}
+              step="2"
+              value={size}
+              aria-valuetext={`${size} by ${size} cells`}
+              onChange={(e) => {
+                setSize(+e.target.value);
+                setRunning(true);
+              }}
+            />
             <p>
               <button className="go" onClick={restart}>Start over</button>{' '}
               {!finished && <button onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Keep going'}</button>}
             </p>
-            <p className="note">Openness sets how strongly the agents on the right learn from each other’s finds.</p>
+            <p className="note">Openness sets how strongly the sharing agents learn from each other’s finds. Changing the maze size
+              starts both groups over.</p>
           </div>
           <figure>
             <svg viewBox="-44 0 660 222" role="img" aria-label="Share of agents reaching the exit, round by round, alone and sharing.">
@@ -107,8 +123,14 @@ export default function CoffeeShop() {
       <section className="prose">
         <h2>What the toy shows, and what it doesn’t</h2>
         <p>
-          In 40 test runs of 500 rounds, sharing agents ended up reaching the exit 84 to 90% of the time, depending on
-          openness. Agents on their own almost never did. Even a little openness went most of the way.
+          I ran each maze size 20 times for 600 rounds. By the end, agents sharing at 0.5 openness reached the exit 92 to
+          100% of the time. Agents on their own managed about half in the smallest maze, under 10% in the next, and almost
+          none after that. In the biggest maze openness matters more: 70% at 0.05, against 92% at 0.5.
+        </p>
+        <p>
+          Rounds also get longer as the maze grows, and that choice shapes the result. Give lone agents much longer rounds
+          and they all learn the way out too. Make rounds much shorter and nobody finds the exit of a big maze, so there
+          is nothing to share.
         </p>
         <p>
           This is simple table-based Q-learning in a maze built to make rewards rare. It is an illustration of the idea

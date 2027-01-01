@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { AGENTS, MAZE, MAZE_SIZE, Population } from '../live/sharing';
+import { AGENTS, DEFAULT_SIZE, Population, ROUTE } from '../live/sharing';
 import { useCanvasSize, useLoop } from '../live/useLoop';
 
+/** At 9 by 9. Bigger mazes run faster, so a round takes the same time at any size. */
 const TICKS_PER_SECOND = 5000;
+const STEPS = 120;
 const GAP = 0.09;
 
 interface Props {
@@ -11,12 +13,14 @@ interface Props {
   label: string;
   /** Stop after this many episodes. */
   limit: number;
+  /** Cells per side. Changing it starts over. */
+  size?: number;
   restartKey?: unknown;
   onEpisode?: (p: Population) => void;
 }
 
 /** Eight agents, each in its own copy of the maze. Cells fill in as an agent learns they lead to the exit. */
-export default function Mazes({ openness, running, label, limit, restartKey, onEpisode }: Props) {
+export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, restartKey, onEpisode }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const population = useRef<Population | null>(null);
   const [solved, setSolved] = useState(0);
@@ -26,10 +30,11 @@ export default function Mazes({ openness, running, label, limit, restartKey, onE
     const p = population.current;
     if (!el || !p) return;
     const g = el.getContext('2d')!;
+    const { size: width, walls, route } = p.maze;
     const across = el.width / el.height > 1.4 ? 4 : 2;
     const down = AGENTS / across;
-    const cell = Math.min(el.width / (across + (across - 1) * GAP), el.height / (down + (down - 1) * GAP)) / MAZE_SIZE;
-    const side = cell * MAZE_SIZE;
+    const cell = Math.min(el.width / (across + (across - 1) * GAP), el.height / (down + (down - 1) * GAP)) / width;
+    const side = cell * width;
     const left = (el.width - side * (across + (across - 1) * GAP)) / 2;
     g.clearRect(0, 0, el.width, el.height);
     for (let n = 0; n < AGENTS; n++) {
@@ -37,17 +42,17 @@ export default function Mazes({ openness, running, label, limit, restartKey, onE
       const oy = Math.floor(n / across) * side * (1 + GAP);
       g.fillStyle = '#fff';
       g.fillRect(ox, oy, side, side);
-      for (let s = 0; s < MAZE_SIZE ** 2; s++) {
-        const [r, c] = [Math.floor(s / MAZE_SIZE), s % MAZE_SIZE];
-        if (MAZE[r][c] === '#') g.fillStyle = '#11182b';
-        else if (MAZE[r][c] === 'G') g.fillStyle = '#f2583e';
-        else g.fillStyle = `rgb(255 201 60 / ${Math.min(1, p.value(n, s) * 1.15)})`;
+      for (let s = 0; s < width * width; s++) {
+        const [r, c] = [Math.floor(s / width), s % width];
+        if (walls[s]) g.fillStyle = '#11182b';
+        else if (s === width * width - 1) g.fillStyle = '#f2583e';
+        else g.fillStyle = `rgb(255 201 60 / ${Math.min(1, p.value(n, s) ** (ROUTE / route) * 1.15)})`;
         g.fillRect(ox + c * cell, oy + r * cell, cell + 0.5, cell + 0.5);
       }
       const at = p.at[n];
       g.fillStyle = '#1f5fd6';
       g.beginPath();
-      g.arc(ox + ((at % MAZE_SIZE) + 0.5) * cell, oy + (Math.floor(at / MAZE_SIZE) + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
+      g.arc(ox + ((at % width) + 0.5) * cell, oy + (Math.floor(at / width) + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
       g.fill();
     }
   }
@@ -59,10 +64,10 @@ export default function Mazes({ openness, running, label, limit, restartKey, onE
   };
 
   useEffect(() => {
-    population.current = new Population(openness);
+    population.current = new Population(openness, Math.random, size);
     report();
     draw();
-  }, [restartKey]);
+  }, [restartKey, size]);
   useEffect(() => {
     population.current!.openness = openness;
   }, [openness]);
@@ -72,7 +77,7 @@ export default function Mazes({ openness, running, label, limit, restartKey, onE
     (dt) => {
       const p = population.current!;
       let ended = false;
-      for (let i = 0; i < (TICKS_PER_SECOND * dt) / 1000 && p.history.length < limit; i++) ended = p.tick() || ended;
+      for (let i = 0; i < (TICKS_PER_SECOND * (p.maxSteps / STEPS) * dt) / 1000 && p.history.length < limit; i++) ended = p.tick() || ended;
       if (ended) report();
       draw();
     },
