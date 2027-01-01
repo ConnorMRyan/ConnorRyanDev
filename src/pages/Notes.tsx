@@ -24,13 +24,18 @@ export const NOTES = [
     title: 'The teacher who only shared the finish line',
     text: 'Three AI students copied a perfect teacher and learned nothing. Changing which moments they copied took them from 0% to 98%.',
   },
+  {
+    path: '/notes/adam/',
+    title: 'The dial that Adam canceled out',
+    text: 'Turning a training setting from 1 down to 0.05 made no difference, because the optimizer was quietly undoing it.',
+  },
 ] as const;
 
 export default function Notes() {
   return (
     <section className="notes">
       <h1>Engineering notes</h1>
-      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, and a teacher whose every lesson was the same.</p>
+      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, a teacher whose every lesson was the same, and a dial that wasn’t doing its job.</p>
       <ul>
         {NOTES.map((n) => (
           <li key={n.path}>

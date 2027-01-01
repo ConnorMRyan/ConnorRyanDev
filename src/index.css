@@ -301,6 +301,7 @@ code { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
 .heat.compare thead th { height: auto; padding: 0 6px 8px; line-height: 1.3; }
 .heat.compare thead th:first-child { text-align: left; padding-left: 0; }
 .heat.compare td { height: 42px; width: auto; font-size: 1.05rem; }
+.heat.compare.named th:first-child { width: 34%; white-space: normal; line-height: 1.3; padding: 8px 12px 8px 0; }
 .before-after { width: 100%; border-collapse: collapse; }
 .before-after th { text-align: left; padding: 8px 12px 8px 0; font-weight: 600; width: 34%; }
 .before-after thead th { font-weight: 500; color: var(--muted); font-size: 0.95rem; }
