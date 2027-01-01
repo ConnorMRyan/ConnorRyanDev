@@ -231,7 +231,7 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 @view-transition { navigation: auto; }
 
 .print { background: #123a8c; color: #fff; }
-.plan { display: block; background: #123a8c; }
+.plan-view { display: block; background: #123a8c; }
 .tile.full { grid-column: 1 / -1; flex-direction: row; align-items: center; }
 .tile.full > canvas { flex: 0 0 58%; width: 58%; }
 .tile.flip { flex-direction: row-reverse; }
@@ -240,13 +240,13 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 .drafting { background: #123a8c; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 22rem); gap: 0 clamp(24px, 4vw, 64px); padding: clamp(24px, 4vw, 52px) var(--gutter); }
 .drafting-head { grid-column: 1 / -1; }
 .drafting h1 { font-weight: 800; }
-.drafting .plan { width: 100%; aspect-ratio: 800 / 680; max-height: 82svh; cursor: crosshair; }
+.drafting .plan-view { width: 100%; aspect-ratio: 800 / 680; max-height: 82svh; cursor: crosshair; }
 .drafting-side { align-self: center; }
 .drafting a { color: inherit; }
 .drafting button { border-color: #fff; background: transparent; color: #fff; }
 .drafting button:hover { background: rgb(255 255 255 / 0.16); }
-.reading { font-size: 1.7rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.02em; min-height: 2.3em; display: flex; align-items: flex-end; margin: 0 0 16px; }
-.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.measured { font-size: 1.7rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.02em; min-height: 2.3em; display: flex; align-items: flex-end; margin: 0 0 16px; }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
 .drafting fieldset { border: 0; padding: 0; margin: 24px 0 16px; display: grid; grid-template-columns: 1fr 1fr; }
 .drafting legend { font-weight: 700; padding: 0; }
 .drafting fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; }

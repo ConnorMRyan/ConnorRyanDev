@@ -131,7 +131,7 @@ export default function Plan({ hidden, points = [], onPick, round = 0 }: Props) 
   return (
     <canvas
       ref={ref}
-      className="plan"
+      className="plan-view"
       role="img"
       aria-label="Floor plan of a small cabin, drawn from the lines BluePrints extracted"
       onPointerMove={onPick && ((e) => { hover.current = snap(e); redraw.current(); })}

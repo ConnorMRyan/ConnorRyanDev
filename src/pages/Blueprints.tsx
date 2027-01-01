@@ -43,8 +43,8 @@ export default function Blueprints() {
         </div>
         <Plan hidden={hidden} points={points} round={round} onPick={(p) => setPoints(points.length === 1 ? [points[0], p] : [p])} />
         <div className="drafting-side">
-          <p className="reading" aria-live="polite">{points.length === 2 ? feet(points[0], points[1]) : points.length ? 'Now press a second corner' : 'Press a corner to start'}</p>
-          <div className="choices" role="group" aria-label="Measure">
+          <p className="measured" aria-live="polite">{points.length === 2 ? feet(points[0], points[1]) : points.length ? 'Now press a second corner' : 'Press a corner to start'}</p>
+          <div className="picks" role="group" aria-label="Measure">
             {MEASURES.map((m) => <button key={m.name} onClick={() => setPoints(m.points)}>{m.name}</button>)}
           </div>
           <fieldset>
@@ -67,7 +67,7 @@ export default function Blueprints() {
       <section className="revisions">
         <h2>Spot what changed</h2>
         <p>Someone sends a new version of a drawing. What moved? BluePrints finds out, even when the new sheet is crooked.</p>
-        <div className="choices" role="group" aria-label="Comparison view">
+        <div className="picks" role="group" aria-label="Comparison view">
           {VIEWS.map((v) => <button key={v.id} aria-pressed={v === view} onClick={() => setView(v)}>{v.name}</button>)}
         </div>
         <figure>

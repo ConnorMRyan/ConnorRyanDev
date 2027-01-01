@@ -63,7 +63,7 @@ export default function ZetaStar() {
         </div>
         <div className="war-side">
           <p className="war-clock"><button onClick={toggle}>{t >= END ? 'Watch from the start' : running ? 'Pause' : 'Play'}</button> {clock(t)}</p>
-          <div className="choices" role="group" aria-label="Jump to">
+          <div className="picks" role="group" aria-label="Jump to">
             {CHAPTERS.map((c) => <button key={c.name} aria-pressed={c === chapter} onClick={() => go(c.at)}>{c.name}</button>)}
           </div>
           <p className="war-story">{t >= END ? 'ZetaStar wins. It never lost a worker or a building.' : chapter.text}</p>

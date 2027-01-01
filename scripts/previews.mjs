@@ -12,7 +12,7 @@ const CARDS = [
   { id: 'coffeeshop', path: '/coffeeshop/', pick: '.pair > :last-child canvas', wait: 11000, title: 'CoffeeShop', text: 'Agents that learn from each other', bg: '#1f5fd6', ink: '#fff', size: 78, fit: 'contain' },
   { id: 'dooom', path: '/dooom/', pick: '.screen canvas', wait: 4000, title: 'DOOOM', text: 'A shooter with no image files. Play it in your browser.', bg: '#2a0c07', ink: '#fff' },
   { id: 'nigirimon', path: '/nigirimon/', pick: '.roster', wait: 800, title: 'NigiriMon', text: 'Sushi with opinions', bg: '#ffc93c', ink: '#11182b', size: 82 },
-  { id: 'blueprints', path: '/blueprints/', pick: '.plan', wait: 3500, title: 'A PDF you can measure', text: 'BluePrints reads drawings as geometry', bg: '#123a8c', ink: '#fff', size: 72, fit: 'contain' },
+  { id: 'blueprints', path: '/blueprints/', pick: '.plan-view', wait: 3500, title: 'A PDF you can measure', text: 'BluePrints reads drawings as geometry', bg: '#123a8c', ink: '#fff', size: 72, fit: 'contain' },
   { id: 'zetastar', path: '/zetastar/', pick: '.battle', wait: 12000, title: 'Outgunned, then unstoppable', text: 'A StarCraft II bot’s comeback win', bg: '#11182b', ink: '#fff', size: 64, fit: 'contain' },
 ];
 
