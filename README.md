@@ -8,6 +8,7 @@ dependencies are React and a font.
 | [Home and Redistricting](https://connorryan.dev/redistricting/) | Simulated annealing over district maps, about three million moves per search | `src/live/annealer.ts` |
 | [ProjectNadir](https://connorryan.dev/nadir/) | Five optimizers racing over a 3D surface drawn on a 2D canvas | `src/live/optimizers.ts`, `src/components/Surface.tsx` |
 | [CoffeeShop](https://connorryan.dev/coffeeshop/) | A toy maze demo of experience sharing, using table-based Q-learning. The framework itself trains PPO agents | `src/live/sharing.ts` |
+| [Kilnrun](https://connorryan.dev/#kilnrun-demo) | Two real Basic-Clear-v1 replays, then a playable browser adaptation from a recorded state or fresh start | `src/components/KilnrunReplay.tsx`, `src/live/kilnrunGame.ts` |
 | [DOOOM](https://connorryan.dev/dooom/) | A raycasting shooter that writes its own pixels | `src/dooom/` |
 | [BluePrints](https://connorryan.dev/blueprints/) | A viewer for geometry extracted from a PDF, with snapping and measuring | `src/components/Plan.tsx` |
 | [ZetaStar](https://connorryan.dev/zetastar/) | A StarCraft II game replayed from its replay file | `src/components/Battle.tsx` |
@@ -39,3 +40,5 @@ publishes to GitHub Pages.
   [ProjectNadir](https://github.com/ConnorMRyan/ProjectNadir), how many of 10 random starts ended within 0.01 of the true
   minimum. It was run at commit 173b75d, in 2 and 10 dimensions, with the project's default settings. NGOpt, Ellipsoid, Discus and Zakharov are left out, because the
   project's overflow guards and warnings-as-errors stop most of those runs.
+
+- `src/data/kilnrun-replay.json` contains two actual recordings from the first held-out Basic-Clear-v1 room (level seed 1,000,000, reset and random policy seeds 0) from Kilnrun commit `bb89229dd41c081ef9c5626184a50955ce88f5d3`. Both begin with identical state; the bot clears in 551 ticks, while random play ends in death at 998 ticks. The official evaluator reproduces the outcomes with `python -m kilnrun.evaluate --env Basic-Clear --policy bot --episodes 1 --seed 0` and the same command with `--policy random`. States are sampled every 8 simulation ticks (60 Hz) and the final observation is preserved before autoreset. No private engine source or original assets are bundled. The independent TypeScript room adaptation supports taking over a living player's recorded position, HP, remaining enemies, elapsed time and invulnerability, or restarting at the opening state. Projectile velocities and attack timers are not recorded, so these reset at takeover; playable scores are not official benchmark results.
