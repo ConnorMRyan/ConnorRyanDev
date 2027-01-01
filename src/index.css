@@ -99,12 +99,16 @@ output {  }
 
 .work-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: clamp(28px, 4vw, 56px) var(--gutter) 24px; }
 .work-head h2, .more h2, .benchmark h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 800; }
-.mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.tile { grid-column: span 5; display: flex; flex-direction: column; }
-.tile.wide { grid-column: span 7; }
-.tile > div:last-child { padding: 24px clamp(20px, 3vw, 44px) clamp(28px, 3vw, 44px); }
-.tile > canvas, .sushi { width: 100%; height: clamp(260px, 32vw, 480px); }
-.tile:nth-child(odd) > div:last-child { padding-left: var(--gutter); }
+.feature { display: grid; grid-template-columns: auto minmax(0, 62ch) auto; gap: 8px clamp(28px, 5vw, 80px); align-items: baseline; padding: 24px var(--gutter) 0; }
+.feature h2, .feature p { margin: 0; }
+.feature h2 a { color: inherit; text-decoration: none; }
+.feature h2 a::after { content: ' →'; }
+.feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.threes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { display: flex; flex-direction: column; }
+.tile > div:last-child { padding: 24px clamp(20px, 2.6vw, 40px) clamp(28px, 3vw, 44px); }
+.tile > canvas, .tile .sushi { width: 100%; height: clamp(220px, 24vw, 360px); }
+.threes .sushi .sprite { height: clamp(90px, 10vw, 150px); }
 .tile h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 800; }
 .tile h3 a::after { content: ' →'; }
 .tile h3 a { text-decoration: none; }
@@ -119,7 +123,6 @@ output {  }
 .blue.tile { background: var(--sea); color: #fff; }
 
 .blue.tile .tech { opacity: 1; }
-.blue.tile button { border-color: #fff; }
 .tile .attract { object-fit: cover; image-rendering: pixelated; display: block; }
 .tile .mazes { box-sizing: border-box; padding: clamp(20px, 2.6vw, 40px) clamp(20px, 3vw, 44px) 0; }
 .surface { display: block; cursor: grab; touch-action: pan-y; }
@@ -305,11 +308,6 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 
 .print { background: #123a8c; color: #fff; }
 .plan-view { display: block; background: #123a8c; }
-.tile.full { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-.tile.full > canvas { flex: 0 0 58%; width: 58%; }
-.tile.flip { flex-direction: row-reverse; }
-.tile.full > .battle { height: auto; margin: 32px var(--gutter) 32px 0; flex-basis: calc(58% - var(--gutter)); }
-.tile.flip:nth-child(n) > div:last-child { padding-left: var(--gutter); }
 .drafting { background: #123a8c; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 22rem); gap: 0 clamp(24px, 4vw, 64px); padding: clamp(24px, 4vw, 52px) var(--gutter); }
 .drafting-head { grid-column: 1 / -1; }
 .drafting h1 { font-weight: 800; }
@@ -359,9 +357,6 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 @media (max-width: 860px) {
   .drafting, .war { grid-template-columns: minmax(0, 1fr); }
   .war-story, .war-said { min-height: 0; }
-  .tile.full { flex-direction: column; align-items: stretch; }
-  .tile.full > canvas { flex: none; width: 100%; }
-  .tile.full > .battle { flex: none; margin: 20px var(--gutter) 0; width: auto; }
   .prose { grid-template-columns: minmax(0, 1fr); }
   .prose > *, .prose > h2 { grid-column: 1; grid-row: auto; }
   .prose > h2 { margin-bottom: 16px; }
@@ -369,9 +364,10 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
   .live-map > div { padding-inline: var(--gutter); }
   .live-map canvas { display: block; width: 100vw; height: 100vw; margin-top: 28px; }
   .aside { margin-left: var(--gutter); text-align: left; }
-  .tile, .tile.wide { grid-column: 1 / -1; }
-  .tile > canvas, .sushi { height: clamp(260px, 74vw, 460px); }
-  .sushi .sprite { height: 32vw; }
+  .threes, .feature { grid-template-columns: minmax(0, 1fr); }
+  .tile > canvas, .tile .sushi, .threes .tile > canvas, .threes .sushi { height: clamp(240px, 70vw, 460px); }
+  .tile > .battle { height: 56vw !important; }
+  .sushi .sprite, .threes .sushi .sprite { height: clamp(100px, 30vw, 200px); }
   .tile .mazes { height: 54vw; }
   .race, .cafe-head, .cafe-foot { grid-template-columns: minmax(0, 1fr); }
   .race-head { display: block; }
