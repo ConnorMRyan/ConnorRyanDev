@@ -1,0 +1,9016 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "page_size": [
+      1224.0,
+      792.0
+    ],
+    "total_features": 409,
+    "primitive_counts": {
+      "lines": 125,
+      "curves": 19,
+      "rects": 14,
+      "quads": 0
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            30.0,
+            762.0
+          ],
+          [
+            1194.0,
+            762.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 2.0,
+        "length_pts": 1164.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1194.0,
+            762.0
+          ],
+          [
+            1194.0,
+            30.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 2.0,
+        "length_pts": 732.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1194.0,
+            30.0
+          ],
+          [
+            30.0,
+            30.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 2.0,
+        "length_pts": 1164.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            30.0,
+            30.0
+          ],
+          [
+            30.0,
+            762.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 2.0,
+        "length_pts": 732.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            990.0,
+            762.0
+          ],
+          [
+            990.0,
+            30.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 2.0,
+        "length_pts": 732.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            990.0,
+            642.0
+          ],
+          [
+            1194.0,
+            642.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.2,
+        "length_pts": 204.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            990.0,
+            232.0
+          ],
+          [
+            1194.0,
+            232.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.2,
+        "length_pts": 204.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            990.0,
+            152.0
+          ],
+          [
+            1194.0,
+            152.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.2,
+        "length_pts": 204.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            672.0
+          ],
+          [
+            220.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 90.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            220.0,
+            672.0
+          ],
+          [
+            220.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            220.0,
+            663.0
+          ],
+          [
+            130.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 90.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            663.0
+          ],
+          [
+            130.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            328.0,
+            672.0
+          ],
+          [
+            634.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 306.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            634.0,
+            672.0
+          ],
+          [
+            634.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            634.0,
+            663.0
+          ],
+          [
+            328.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 306.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            328.0,
+            663.0
+          ],
+          [
+            328.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            742.0,
+            672.0
+          ],
+          [
+            850.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 108.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            672.0
+          ],
+          [
+            850.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            663.0
+          ],
+          [
+            742.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 108.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            742.0,
+            663.0
+          ],
+          [
+            742.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            213.0
+          ],
+          [
+            202.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 72.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            202.0,
+            213.0
+          ],
+          [
+            202.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            202.0,
+            204.0
+          ],
+          [
+            130.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 72.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            204.0
+          ],
+          [
+            130.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            310.0,
+            213.0
+          ],
+          [
+            400.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 90.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400.0,
+            213.0
+          ],
+          [
+            400.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400.0,
+            204.0
+          ],
+          [
+            310.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 90.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            310.0,
+            204.0
+          ],
+          [
+            310.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            454.0,
+            213.0
+          ],
+          [
+            670.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 216.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            670.0,
+            213.0
+          ],
+          [
+            670.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            670.0,
+            204.0
+          ],
+          [
+            454.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 216.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            454.0,
+            204.0
+          ],
+          [
+            454.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            742.0,
+            213.0
+          ],
+          [
+            850.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 108.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            213.0
+          ],
+          [
+            850.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            204.0
+          ],
+          [
+            742.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 108.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            742.0,
+            204.0
+          ],
+          [
+            742.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            663.0
+          ],
+          [
+            139.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            663.0
+          ],
+          [
+            139.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 135.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            528.0
+          ],
+          [
+            130.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            528.0
+          ],
+          [
+            130.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 135.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            420.0
+          ],
+          [
+            139.0,
+            420.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            420.0
+          ],
+          [
+            139.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 207.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            213.0
+          ],
+          [
+            130.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            213.0
+          ],
+          [
+            130.0,
+            420.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 207.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            841.0,
+            663.0
+          ],
+          [
+            850.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            663.0
+          ],
+          [
+            850.0,
+            600.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 63.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            600.0
+          ],
+          [
+            841.0,
+            600.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            841.0,
+            600.0
+          ],
+          [
+            841.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 63.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            841.0,
+            528.0
+          ],
+          [
+            850.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            528.0
+          ],
+          [
+            850.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 315.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            213.0
+          ],
+          [
+            841.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 9.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            841.0,
+            213.0
+          ],
+          [
+            841.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 315.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            663.0
+          ],
+          [
+            569.2,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            663.0
+          ],
+          [
+            569.2,
+            546.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 117.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            546.0
+          ],
+          [
+            562.0,
+            546.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            546.0
+          ],
+          [
+            562.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 117.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            492.0
+          ],
+          [
+            569.2,
+            492.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            492.0
+          ],
+          [
+            569.2,
+            330.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 162.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            330.0
+          ],
+          [
+            562.0,
+            330.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            330.0
+          ],
+          [
+            562.0,
+            492.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 162.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            276.0
+          ],
+          [
+            569.2,
+            276.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            276.0
+          ],
+          [
+            569.2,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 63.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            213.0
+          ],
+          [
+            562.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            213.0
+          ],
+          [
+            562.0,
+            276.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 63.0,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            438.0
+          ],
+          [
+            841.0,
+            438.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 271.8,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            841.0,
+            438.0
+          ],
+          [
+            841.0,
+            430.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            841.0,
+            430.8
+          ],
+          [
+            569.2,
+            430.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 271.8,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            569.2,
+            430.8
+          ],
+          [
+            569.2,
+            438.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.8,
+        "length_pts": 7.2,
+        "layer": "Walls"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            204.0
+          ],
+          [
+            562.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.2,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            204.0
+          ],
+          [
+            562.0,
+            96.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.2,
+        "length_pts": 108.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            96.0
+          ],
+          [
+            166.0,
+            96.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.2,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            96.0
+          ],
+          [
+            166.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "heavy_structural",
+        "width": 1.2,
+        "length_pts": 108.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            220.0,
+            672.0
+          ],
+          [
+            328.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            220.0,
+            667.5
+          ],
+          [
+            328.0,
+            667.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            220.0,
+            663.0
+          ],
+          [
+            328.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            634.0,
+            672.0
+          ],
+          [
+            742.0,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            634.0,
+            667.5
+          ],
+          [
+            742.0,
+            667.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            634.0,
+            663.0
+          ],
+          [
+            742.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            202.0,
+            213.0
+          ],
+          [
+            310.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            202.0,
+            208.5
+          ],
+          [
+            310.0,
+            208.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            202.0,
+            204.0
+          ],
+          [
+            310.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            670.0,
+            213.0
+          ],
+          [
+            742.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            670.0,
+            208.5
+          ],
+          [
+            742.0,
+            208.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            670.0,
+            204.0
+          ],
+          [
+            742.0,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            528.0
+          ],
+          [
+            130.0,
+            420.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            134.5,
+            528.0
+          ],
+          [
+            134.5,
+            420.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            528.0
+          ],
+          [
+            139.0,
+            420.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 108.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            841.0,
+            600.0
+          ],
+          [
+            841.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            845.5,
+            600.0
+          ],
+          [
+            845.5,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            600.0
+          ],
+          [
+            850.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400.0,
+            213.0
+          ],
+          [
+            400.0,
+            267.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.9,
+        "length_pts": 54.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400.0,
+            267.0
+          ],
+          [
+            407.33,
+            266.51
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.34,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            407.33,
+            266.51
+          ],
+          [
+            414.36,
+            265.07
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.17,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            414.36,
+            265.07
+          ],
+          [
+            421.02,
+            262.76
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.05,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            421.02,
+            262.76
+          ],
+          [
+            427.26,
+            259.63
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.98,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            427.26,
+            259.63
+          ],
+          [
+            433.0,
+            255.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.93,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            433.0,
+            255.75
+          ],
+          [
+            438.18,
+            251.18
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.91,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            438.18,
+            251.18
+          ],
+          [
+            442.75,
+            246.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.91,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            442.75,
+            246.0
+          ],
+          [
+            446.63,
+            240.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.93,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            446.63,
+            240.26
+          ],
+          [
+            449.76,
+            234.02
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.98,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            449.76,
+            234.02
+          ],
+          [
+            452.07,
+            227.36
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.05,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            452.07,
+            227.36
+          ],
+          [
+            453.51,
+            220.33
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.17,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            453.51,
+            220.33
+          ],
+          [
+            454.0,
+            213.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.34,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            546.0
+          ],
+          [
+            562.0,
+            492.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.9,
+        "length_pts": 54.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            492.0
+          ],
+          [
+            554.67,
+            492.49
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.34,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            554.67,
+            492.49
+          ],
+          [
+            547.64,
+            493.93
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.17,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            547.64,
+            493.93
+          ],
+          [
+            540.98,
+            496.24
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.05,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540.98,
+            496.24
+          ],
+          [
+            534.74,
+            499.37
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.98,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            534.74,
+            499.37
+          ],
+          [
+            529.0,
+            503.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.93,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            529.0,
+            503.25
+          ],
+          [
+            523.82,
+            507.82
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.91,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            523.82,
+            507.82
+          ],
+          [
+            519.25,
+            513.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.91,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            519.25,
+            513.0
+          ],
+          [
+            515.37,
+            518.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.93,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            515.37,
+            518.74
+          ],
+          [
+            512.24,
+            524.98
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.98,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            512.24,
+            524.98
+          ],
+          [
+            509.93,
+            531.64
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.05,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            509.93,
+            531.64
+          ],
+          [
+            508.49,
+            538.67
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.17,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            508.49,
+            538.67
+          ],
+          [
+            508.0,
+            546.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.34,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            330.0
+          ],
+          [
+            562.0,
+            276.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.9,
+        "length_pts": 54.0,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            276.0
+          ],
+          [
+            554.67,
+            276.49
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.34,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            554.67,
+            276.49
+          ],
+          [
+            547.64,
+            277.93
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.17,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            547.64,
+            277.93
+          ],
+          [
+            540.98,
+            280.24
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.05,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540.98,
+            280.24
+          ],
+          [
+            534.74,
+            283.37
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.98,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            534.74,
+            283.37
+          ],
+          [
+            529.0,
+            287.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.93,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            529.0,
+            287.25
+          ],
+          [
+            523.82,
+            291.82
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.91,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            523.82,
+            291.82
+          ],
+          [
+            519.25,
+            297.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.91,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            519.25,
+            297.0
+          ],
+          [
+            515.37,
+            302.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.93,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            515.37,
+            302.74
+          ],
+          [
+            512.24,
+            308.98
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 6.98,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            512.24,
+            308.98
+          ],
+          [
+            509.93,
+            315.64
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.05,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            509.93,
+            315.64
+          ],
+          [
+            508.49,
+            322.67
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.17,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            508.49,
+            322.67
+          ],
+          [
+            508.0,
+            330.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 7.34,
+        "layer": "Openings"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            364.0,
+            663.0
+          ],
+          [
+            526.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 162.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            526.0,
+            663.0
+          ],
+          [
+            526.0,
+            627.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 36.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            526.0,
+            627.0
+          ],
+          [
+            364.0,
+            627.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 162.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            364.0,
+            627.0
+          ],
+          [
+            364.0,
+            663.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 36.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            382.0,
+            655.8
+          ],
+          [
+            425.2,
+            655.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            425.2,
+            655.8
+          ],
+          [
+            425.2,
+            634.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            425.2,
+            634.2
+          ],
+          [
+            382.0,
+            634.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            382.0,
+            634.2
+          ],
+          [
+            382.0,
+            655.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.8,
+            652.2
+          ],
+          [
+            459.85,
+            651.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.85,
+            651.52
+          ],
+          [
+            459.98,
+            650.87
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.98,
+            650.87
+          ],
+          [
+            460.19,
+            650.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.19,
+            650.25
+          ],
+          [
+            460.48,
+            649.68
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.48,
+            649.68
+          ],
+          [
+            460.84,
+            649.14
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.84,
+            649.14
+          ],
+          [
+            461.26,
+            648.66
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.26,
+            648.66
+          ],
+          [
+            461.74,
+            648.24
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.74,
+            648.24
+          ],
+          [
+            462.28,
+            647.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.28,
+            647.88
+          ],
+          [
+            462.85,
+            647.59
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.85,
+            647.59
+          ],
+          [
+            463.47,
+            647.38
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            463.47,
+            647.38
+          ],
+          [
+            464.12,
+            647.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.12,
+            647.25
+          ],
+          [
+            464.8,
+            647.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.8,
+            647.2
+          ],
+          [
+            465.48,
+            647.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            465.48,
+            647.25
+          ],
+          [
+            466.13,
+            647.38
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.13,
+            647.38
+          ],
+          [
+            466.75,
+            647.59
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.75,
+            647.59
+          ],
+          [
+            467.32,
+            647.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.32,
+            647.88
+          ],
+          [
+            467.86,
+            648.24
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.86,
+            648.24
+          ],
+          [
+            468.34,
+            648.66
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.34,
+            648.66
+          ],
+          [
+            468.76,
+            649.14
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.76,
+            649.14
+          ],
+          [
+            469.12,
+            649.68
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.12,
+            649.68
+          ],
+          [
+            469.41,
+            650.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.41,
+            650.25
+          ],
+          [
+            469.62,
+            650.87
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.62,
+            650.87
+          ],
+          [
+            469.75,
+            651.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.75,
+            651.52
+          ],
+          [
+            469.8,
+            652.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.8,
+            652.2
+          ],
+          [
+            469.75,
+            652.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.75,
+            652.88
+          ],
+          [
+            469.62,
+            653.53
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.62,
+            653.53
+          ],
+          [
+            469.41,
+            654.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.41,
+            654.15
+          ],
+          [
+            469.12,
+            654.72
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.12,
+            654.72
+          ],
+          [
+            468.76,
+            655.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.76,
+            655.26
+          ],
+          [
+            468.34,
+            655.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.34,
+            655.74
+          ],
+          [
+            467.86,
+            656.16
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.86,
+            656.16
+          ],
+          [
+            467.32,
+            656.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.32,
+            656.52
+          ],
+          [
+            466.75,
+            656.81
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.75,
+            656.81
+          ],
+          [
+            466.13,
+            657.02
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.13,
+            657.02
+          ],
+          [
+            465.48,
+            657.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            465.48,
+            657.15
+          ],
+          [
+            464.8,
+            657.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.8,
+            657.2
+          ],
+          [
+            464.12,
+            657.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.12,
+            657.15
+          ],
+          [
+            463.47,
+            657.02
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            463.47,
+            657.02
+          ],
+          [
+            462.85,
+            656.81
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.85,
+            656.81
+          ],
+          [
+            462.28,
+            656.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.28,
+            656.52
+          ],
+          [
+            461.74,
+            656.16
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.74,
+            656.16
+          ],
+          [
+            461.26,
+            655.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.26,
+            655.74
+          ],
+          [
+            460.84,
+            655.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.84,
+            655.26
+          ],
+          [
+            460.48,
+            654.72
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.48,
+            654.72
+          ],
+          [
+            460.19,
+            654.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.19,
+            654.15
+          ],
+          [
+            459.98,
+            653.53
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.98,
+            653.53
+          ],
+          [
+            459.85,
+            652.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.85,
+            652.88
+          ],
+          [
+            459.8,
+            652.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.8,
+            637.8
+          ],
+          [
+            459.85,
+            637.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.85,
+            637.12
+          ],
+          [
+            459.98,
+            636.47
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.98,
+            636.47
+          ],
+          [
+            460.19,
+            635.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.19,
+            635.85
+          ],
+          [
+            460.48,
+            635.28
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.48,
+            635.28
+          ],
+          [
+            460.84,
+            634.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.84,
+            634.74
+          ],
+          [
+            461.26,
+            634.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.26,
+            634.26
+          ],
+          [
+            461.74,
+            633.84
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.74,
+            633.84
+          ],
+          [
+            462.28,
+            633.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.28,
+            633.48
+          ],
+          [
+            462.85,
+            633.19
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.85,
+            633.19
+          ],
+          [
+            463.47,
+            632.98
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            463.47,
+            632.98
+          ],
+          [
+            464.12,
+            632.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.12,
+            632.85
+          ],
+          [
+            464.8,
+            632.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.8,
+            632.8
+          ],
+          [
+            465.48,
+            632.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            465.48,
+            632.85
+          ],
+          [
+            466.13,
+            632.98
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.13,
+            632.98
+          ],
+          [
+            466.75,
+            633.19
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.75,
+            633.19
+          ],
+          [
+            467.32,
+            633.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.32,
+            633.48
+          ],
+          [
+            467.86,
+            633.84
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.86,
+            633.84
+          ],
+          [
+            468.34,
+            634.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.34,
+            634.26
+          ],
+          [
+            468.76,
+            634.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.76,
+            634.74
+          ],
+          [
+            469.12,
+            635.28
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.12,
+            635.28
+          ],
+          [
+            469.41,
+            635.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.41,
+            635.85
+          ],
+          [
+            469.62,
+            636.47
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.62,
+            636.47
+          ],
+          [
+            469.75,
+            637.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.75,
+            637.12
+          ],
+          [
+            469.8,
+            637.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.8,
+            637.8
+          ],
+          [
+            469.75,
+            638.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.75,
+            638.48
+          ],
+          [
+            469.62,
+            639.13
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.62,
+            639.13
+          ],
+          [
+            469.41,
+            639.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.41,
+            639.75
+          ],
+          [
+            469.12,
+            640.32
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            469.12,
+            640.32
+          ],
+          [
+            468.76,
+            640.86
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.76,
+            640.86
+          ],
+          [
+            468.34,
+            641.34
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            468.34,
+            641.34
+          ],
+          [
+            467.86,
+            641.76
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.86,
+            641.76
+          ],
+          [
+            467.32,
+            642.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            467.32,
+            642.12
+          ],
+          [
+            466.75,
+            642.41
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.75,
+            642.41
+          ],
+          [
+            466.13,
+            642.62
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            466.13,
+            642.62
+          ],
+          [
+            465.48,
+            642.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            465.48,
+            642.75
+          ],
+          [
+            464.8,
+            642.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.8,
+            642.8
+          ],
+          [
+            464.12,
+            642.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            464.12,
+            642.75
+          ],
+          [
+            463.47,
+            642.62
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            463.47,
+            642.62
+          ],
+          [
+            462.85,
+            642.41
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.85,
+            642.41
+          ],
+          [
+            462.28,
+            642.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            462.28,
+            642.12
+          ],
+          [
+            461.74,
+            641.76
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.74,
+            641.76
+          ],
+          [
+            461.26,
+            641.34
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            461.26,
+            641.34
+          ],
+          [
+            460.84,
+            640.86
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.84,
+            640.86
+          ],
+          [
+            460.48,
+            640.32
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.48,
+            640.32
+          ],
+          [
+            460.19,
+            639.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            460.19,
+            639.75
+          ],
+          [
+            459.98,
+            639.13
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.98,
+            639.13
+          ],
+          [
+            459.85,
+            638.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            459.85,
+            638.48
+          ],
+          [
+            459.8,
+            637.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.0,
+            652.2
+          ],
+          [
+            485.05,
+            651.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.05,
+            651.52
+          ],
+          [
+            485.18,
+            650.87
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.18,
+            650.87
+          ],
+          [
+            485.39,
+            650.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.39,
+            650.25
+          ],
+          [
+            485.68,
+            649.68
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.68,
+            649.68
+          ],
+          [
+            486.04,
+            649.14
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.04,
+            649.14
+          ],
+          [
+            486.46,
+            648.66
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.46,
+            648.66
+          ],
+          [
+            486.94,
+            648.24
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.94,
+            648.24
+          ],
+          [
+            487.48,
+            647.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            487.48,
+            647.88
+          ],
+          [
+            488.05,
+            647.59
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.05,
+            647.59
+          ],
+          [
+            488.67,
+            647.38
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.67,
+            647.38
+          ],
+          [
+            489.32,
+            647.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            489.32,
+            647.25
+          ],
+          [
+            490.0,
+            647.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.0,
+            647.2
+          ],
+          [
+            490.68,
+            647.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.68,
+            647.25
+          ],
+          [
+            491.33,
+            647.38
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.33,
+            647.38
+          ],
+          [
+            491.95,
+            647.59
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.95,
+            647.59
+          ],
+          [
+            492.52,
+            647.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            492.52,
+            647.88
+          ],
+          [
+            493.06,
+            648.24
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.06,
+            648.24
+          ],
+          [
+            493.54,
+            648.66
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.54,
+            648.66
+          ],
+          [
+            493.96,
+            649.14
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.96,
+            649.14
+          ],
+          [
+            494.32,
+            649.68
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.32,
+            649.68
+          ],
+          [
+            494.61,
+            650.25
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.61,
+            650.25
+          ],
+          [
+            494.82,
+            650.87
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.82,
+            650.87
+          ],
+          [
+            494.95,
+            651.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.95,
+            651.52
+          ],
+          [
+            495.0,
+            652.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            495.0,
+            652.2
+          ],
+          [
+            494.95,
+            652.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.95,
+            652.88
+          ],
+          [
+            494.82,
+            653.53
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.82,
+            653.53
+          ],
+          [
+            494.61,
+            654.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.61,
+            654.15
+          ],
+          [
+            494.32,
+            654.72
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.32,
+            654.72
+          ],
+          [
+            493.96,
+            655.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.96,
+            655.26
+          ],
+          [
+            493.54,
+            655.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.54,
+            655.74
+          ],
+          [
+            493.06,
+            656.16
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.06,
+            656.16
+          ],
+          [
+            492.52,
+            656.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            492.52,
+            656.52
+          ],
+          [
+            491.95,
+            656.81
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.95,
+            656.81
+          ],
+          [
+            491.33,
+            657.02
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.33,
+            657.02
+          ],
+          [
+            490.68,
+            657.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.68,
+            657.15
+          ],
+          [
+            490.0,
+            657.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.0,
+            657.2
+          ],
+          [
+            489.32,
+            657.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            489.32,
+            657.15
+          ],
+          [
+            488.67,
+            657.02
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.67,
+            657.02
+          ],
+          [
+            488.05,
+            656.81
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.05,
+            656.81
+          ],
+          [
+            487.48,
+            656.52
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            487.48,
+            656.52
+          ],
+          [
+            486.94,
+            656.16
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.94,
+            656.16
+          ],
+          [
+            486.46,
+            655.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.46,
+            655.74
+          ],
+          [
+            486.04,
+            655.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.04,
+            655.26
+          ],
+          [
+            485.68,
+            654.72
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.68,
+            654.72
+          ],
+          [
+            485.39,
+            654.15
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.39,
+            654.15
+          ],
+          [
+            485.18,
+            653.53
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.18,
+            653.53
+          ],
+          [
+            485.05,
+            652.88
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.05,
+            652.88
+          ],
+          [
+            485.0,
+            652.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.0,
+            637.8
+          ],
+          [
+            485.05,
+            637.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.05,
+            637.12
+          ],
+          [
+            485.18,
+            636.47
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.18,
+            636.47
+          ],
+          [
+            485.39,
+            635.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.39,
+            635.85
+          ],
+          [
+            485.68,
+            635.28
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.68,
+            635.28
+          ],
+          [
+            486.04,
+            634.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.04,
+            634.74
+          ],
+          [
+            486.46,
+            634.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.46,
+            634.26
+          ],
+          [
+            486.94,
+            633.84
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.94,
+            633.84
+          ],
+          [
+            487.48,
+            633.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            487.48,
+            633.48
+          ],
+          [
+            488.05,
+            633.19
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.05,
+            633.19
+          ],
+          [
+            488.67,
+            632.98
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.67,
+            632.98
+          ],
+          [
+            489.32,
+            632.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            489.32,
+            632.85
+          ],
+          [
+            490.0,
+            632.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.0,
+            632.8
+          ],
+          [
+            490.68,
+            632.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.68,
+            632.85
+          ],
+          [
+            491.33,
+            632.98
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.33,
+            632.98
+          ],
+          [
+            491.95,
+            633.19
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.95,
+            633.19
+          ],
+          [
+            492.52,
+            633.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            492.52,
+            633.48
+          ],
+          [
+            493.06,
+            633.84
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.06,
+            633.84
+          ],
+          [
+            493.54,
+            634.26
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.54,
+            634.26
+          ],
+          [
+            493.96,
+            634.74
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.96,
+            634.74
+          ],
+          [
+            494.32,
+            635.28
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.32,
+            635.28
+          ],
+          [
+            494.61,
+            635.85
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.61,
+            635.85
+          ],
+          [
+            494.82,
+            636.47
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.82,
+            636.47
+          ],
+          [
+            494.95,
+            637.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.95,
+            637.12
+          ],
+          [
+            495.0,
+            637.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            495.0,
+            637.8
+          ],
+          [
+            494.95,
+            638.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.95,
+            638.48
+          ],
+          [
+            494.82,
+            639.13
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.82,
+            639.13
+          ],
+          [
+            494.61,
+            639.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.61,
+            639.75
+          ],
+          [
+            494.32,
+            640.32
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            494.32,
+            640.32
+          ],
+          [
+            493.96,
+            640.86
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.96,
+            640.86
+          ],
+          [
+            493.54,
+            641.34
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.54,
+            641.34
+          ],
+          [
+            493.06,
+            641.76
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            493.06,
+            641.76
+          ],
+          [
+            492.52,
+            642.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            492.52,
+            642.12
+          ],
+          [
+            491.95,
+            642.41
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.95,
+            642.41
+          ],
+          [
+            491.33,
+            642.62
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            491.33,
+            642.62
+          ],
+          [
+            490.68,
+            642.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.68,
+            642.75
+          ],
+          [
+            490.0,
+            642.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            490.0,
+            642.8
+          ],
+          [
+            489.32,
+            642.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            489.32,
+            642.75
+          ],
+          [
+            488.67,
+            642.62
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.67,
+            642.62
+          ],
+          [
+            488.05,
+            642.41
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            488.05,
+            642.41
+          ],
+          [
+            487.48,
+            642.12
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            487.48,
+            642.12
+          ],
+          [
+            486.94,
+            641.76
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.94,
+            641.76
+          ],
+          [
+            486.46,
+            641.34
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.46,
+            641.34
+          ],
+          [
+            486.04,
+            640.86
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            486.04,
+            640.86
+          ],
+          [
+            485.68,
+            640.32
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.64,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.68,
+            640.32
+          ],
+          [
+            485.39,
+            639.75
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.39,
+            639.75
+          ],
+          [
+            485.18,
+            639.13
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.65,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.18,
+            639.13
+          ],
+          [
+            485.05,
+            638.48
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.66,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            485.05,
+            638.48
+          ],
+          [
+            485.0,
+            637.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.5,
+        "length_pts": 0.68,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            384.0
+          ],
+          [
+            178.6,
+            384.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            178.6,
+            384.0
+          ],
+          [
+            178.6,
+            294.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 90.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            178.6,
+            294.0
+          ],
+          [
+            139.0,
+            294.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            294.0
+          ],
+          [
+            139.0,
+            384.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 90.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            375.0
+          ],
+          [
+            178.6,
+            375.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            366.0
+          ],
+          [
+            178.6,
+            366.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            357.0
+          ],
+          [
+            178.6,
+            357.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            348.0
+          ],
+          [
+            178.6,
+            348.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            339.0
+          ],
+          [
+            178.6,
+            339.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            330.0
+          ],
+          [
+            178.6,
+            330.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            321.0
+          ],
+          [
+            178.6,
+            321.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            312.0
+          ],
+          [
+            178.6,
+            312.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.0,
+            303.0
+          ],
+          [
+            178.6,
+            303.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.3,
+        "length_pts": 39.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            733.0,
+            645.0
+          ],
+          [
+            832.0,
+            645.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 99.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            832.0,
+            645.0
+          ],
+          [
+            832.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 117.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            832.0,
+            528.0
+          ],
+          [
+            733.0,
+            528.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 99.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            733.0,
+            528.0
+          ],
+          [
+            733.0,
+            645.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 117.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            636.0
+          ],
+          [
+            824.8,
+            636.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            636.0
+          ],
+          [
+            824.8,
+            592.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            592.8
+          ],
+          [
+            803.2,
+            592.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            592.8
+          ],
+          [
+            803.2,
+            636.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            580.2
+          ],
+          [
+            824.8,
+            580.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            580.2
+          ],
+          [
+            824.8,
+            537.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            537.0
+          ],
+          [
+            803.2,
+            537.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            537.0
+          ],
+          [
+            803.2,
+            580.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            733.0,
+            393.0
+          ],
+          [
+            832.0,
+            393.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 99.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            832.0,
+            393.0
+          ],
+          [
+            832.0,
+            276.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 117.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            832.0,
+            276.0
+          ],
+          [
+            733.0,
+            276.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 99.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            733.0,
+            276.0
+          ],
+          [
+            733.0,
+            393.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 117.0,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            384.0
+          ],
+          [
+            824.8,
+            384.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            384.0
+          ],
+          [
+            824.8,
+            340.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            340.8
+          ],
+          [
+            803.2,
+            340.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            340.8
+          ],
+          [
+            803.2,
+            384.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            328.2
+          ],
+          [
+            824.8,
+            328.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            328.2
+          ],
+          [
+            824.8,
+            285.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            824.8,
+            285.0
+          ],
+          [
+            803.2,
+            285.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 21.6,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            803.2,
+            285.0
+          ],
+          [
+            803.2,
+            328.2
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 43.2,
+        "layer": "Fixtures"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            195.0
+          ],
+          [
+            562.0,
+            195.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            186.0
+          ],
+          [
+            562.0,
+            186.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            177.0
+          ],
+          [
+            562.0,
+            177.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            168.0
+          ],
+          [
+            562.0,
+            168.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            159.0
+          ],
+          [
+            562.0,
+            159.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            150.0
+          ],
+          [
+            562.0,
+            150.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            141.0
+          ],
+          [
+            562.0,
+            141.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            132.0
+          ],
+          [
+            562.0,
+            132.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            123.0
+          ],
+          [
+            562.0,
+            123.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            114.0
+          ],
+          [
+            562.0,
+            114.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            166.0,
+            105.0
+          ],
+          [
+            562.0,
+            105.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.25,
+        "length_pts": 396.0,
+        "layer": "Deck"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            708.0
+          ],
+          [
+            850.0,
+            708.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 720.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            717.0
+          ],
+          [
+            130.0,
+            699.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            125.5,
+            703.5
+          ],
+          [
+            134.5,
+            712.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            717.0
+          ],
+          [
+            850.0,
+            699.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            845.5,
+            703.5
+          ],
+          [
+            854.5,
+            712.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            736.8
+          ],
+          [
+            562.0,
+            736.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 432.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            130.0,
+            745.8
+          ],
+          [
+            130.0,
+            727.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            125.5,
+            732.3
+          ],
+          [
+            134.5,
+            741.3
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            745.8
+          ],
+          [
+            562.0,
+            727.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            557.5,
+            732.3
+          ],
+          [
+            566.5,
+            741.3
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            736.8
+          ],
+          [
+            850.0,
+            736.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 288.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            562.0,
+            745.8
+          ],
+          [
+            562.0,
+            727.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            557.5,
+            732.3
+          ],
+          [
+            566.5,
+            741.3
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            850.0,
+            745.8
+          ],
+          [
+            850.0,
+            727.8
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            845.5,
+            732.3
+          ],
+          [
+            854.5,
+            741.3
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            86.8,
+            672.0
+          ],
+          [
+            86.8,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 468.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.8,
+            672.0
+          ],
+          [
+            95.8,
+            672.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            82.3,
+            667.5
+          ],
+          [
+            91.3,
+            676.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.8,
+            204.0
+          ],
+          [
+            95.8,
+            204.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.4,
+        "length_pts": 18.0,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            82.3,
+            199.5
+          ],
+          [
+            91.3,
+            208.5
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.7,
+        "length_pts": 12.73,
+        "layer": "Dimensions"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1010.0,
+            84.0
+          ],
+          [
+            1046.0,
+            84.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 36.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1046.0,
+            84.0
+          ],
+          [
+            1046.0,
+            77.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 7.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1046.0,
+            77.0
+          ],
+          [
+            1010.0,
+            77.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 36.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1010.0,
+            77.0
+          ],
+          [
+            1010.0,
+            84.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 7.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1046.0,
+            84.0
+          ],
+          [
+            1082.0,
+            84.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 36.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1082.0,
+            84.0
+          ],
+          [
+            1082.0,
+            77.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 7.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1082.0,
+            77.0
+          ],
+          [
+            1046.0,
+            77.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 36.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1046.0,
+            77.0
+          ],
+          [
+            1046.0,
+            84.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 7.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1082.0,
+            84.0
+          ],
+          [
+            1154.0,
+            84.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1154.0,
+            84.0
+          ],
+          [
+            1154.0,
+            77.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 7.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1154.0,
+            77.0
+          ],
+          [
+            1082.0,
+            77.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 72.0,
+        "layer": "Sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1082.0,
+            77.0
+          ],
+          [
+            1082.0,
+            84.0
+          ]
+        ]
+      },
+      "properties": {
+        "category": "fine_annotation",
+        "width": 0.6,
+        "length_pts": 7.0,
+        "layer": "Sheet"
+      }
+    }
+  ]
+}

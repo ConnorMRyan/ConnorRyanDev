@@ -2,6 +2,7 @@ import { StrictMode, type ComponentType } from 'react';
 import { renderToString } from 'react-dom/server';
 import Layout from './components/Layout';
 import type { PagePath } from './pages';
+import Blueprints from './pages/Blueprints';
 import CoffeeShop from './pages/CoffeeShop';
 import Dooom from './pages/Dooom';
 import Home from './pages/Home';
@@ -22,6 +23,7 @@ const components: Record<PagePath, ComponentType> = {
   '/coffeeshop/': CoffeeShop,
   '/dooom/': Dooom,
   '/nigirimon/': NigiriMon,
+  '/blueprints/': Blueprints,
   '/notes/': Notes,
   '/notes/compactness/': Compactness,
   '/notes/near-misses/': NearMisses,

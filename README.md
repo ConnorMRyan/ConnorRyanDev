@@ -9,6 +9,7 @@ dependencies are React and a font.
 | [ProjectNadir](https://connorryan.dev/nadir/) | Five optimizers racing over a 3D surface drawn on a 2D canvas | `src/live/optimizers.ts`, `src/components/Surface.tsx` |
 | [CoffeeShop](https://connorryan.dev/coffeeshop/) | Q-learning agents that share their most surprising experiences | `src/live/sharing.ts` |
 | [DOOOM](https://connorryan.dev/dooom/) | A raycasting shooter that writes its own pixels | `src/dooom/` |
+| [BluePrints](https://connorryan.dev/blueprints/) | A viewer for geometry extracted from a PDF, with snapping and measuring | `src/components/Plan.tsx` |
 | [NigiriMon](https://connorryan.dev/nigirimon/) | A turn-based battle engine, checked against the Java original | `src/nigirimon/` |
 
 ## Run it
@@ -27,6 +28,8 @@ publishes to GitHub Pages.
 
 ## Data
 
+- `src/data/blueprint.json` and `public/blueprints/` come from running the BluePrints engine on its sample sheets, with
+  `scripts/blueprint.py`.
 - `src/data/redistricting.json` holds output from the [Epsilon_Systems](https://github.com/ConnorMRyan/Epsilon_Systems)
   simulator: voter seed 42, bisection start, 300 runs per target (seeds 42 to 341), keeping the most compact map that hit
   each target. Compactness is recomputed with the full district perimeter.

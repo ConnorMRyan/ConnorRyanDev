@@ -4,6 +4,7 @@ import LiveMap from '../components/LiveMap';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
 import { NOTES } from './Notes';
 import Mazes from '../components/Mazes';
+import Plan from '../components/Plan';
 import Surface from '../components/Surface';
 import { LANDSCAPES } from '../live/optimizers';
 import { useMotion } from '../live/useLoop';
@@ -15,11 +16,6 @@ const more = [
     text: 'A StarCraft II bot that scouts its opponent, adapts its strategy and runs an entire economy and army on its own. It already has wins against the game’s built-in VeryHard AI.',
     tech: 'Python, python-sc2',
     href: `${GITHUB}/ZetaStar`,
-  },
-  {
-    name: 'CAD/PDF blueprint engine',
-    text: 'Reads technical drawings, pulls the vector geometry out of PDF blueprints and exports it to CAD-ready DXF files.',
-    tech: 'PyMuPDF, OpenCV',
   },
   {
     name: 'Collatz paper',
@@ -109,6 +105,18 @@ export default function Home() {
               </p>
               <p className="tech">PyTorch, NumPy, ONNX</p>
               <button onClick={() => setRound(round + 1)}>Start them over</button>
+            </div>
+          </article>
+
+          <article className="tile print full">
+            <Plan />
+            <div>
+              <h3><a href="/blueprints/">BluePrints</a></h3>
+              <p>
+                This floor plan came out of a PDF as real geometry, ready for CAD. The engine reads the drawing’s scale, so you can
+                measure any wall, and it spots what changed between two versions even when one is crooked.
+              </p>
+              <p className="tech">Python, PyMuPDF, OpenCV</p>
             </div>
           </article>
         </div>

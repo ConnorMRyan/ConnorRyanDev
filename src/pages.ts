@@ -33,6 +33,11 @@ export const PAGES = [
     description: 'Pick a team of three sushi creatures and battle the computer, on an engine ported from my Java game.',
   },
   {
+    path: '/blueprints/',
+    title: 'BluePrints | Connor Ryan',
+    description: 'A PDF you can measure. See an engine pull the geometry out of a blueprint, read its scale and spot what changed.',
+  },
+  {
     path: '/notes/',
     title: 'Engineering notes | Connor Ryan',
     description: 'The detective work behind the projects: three hard problems, the evidence and the fixes.',
