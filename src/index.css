@@ -185,7 +185,7 @@ dd { margin: 0.2em 0 1.3em; }
 .reading { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px clamp(28px, 4vw, 64px); margin-top: 32px; }
 .reading p { margin: 8px 0 0; }
 
-.cafe { background: var(--sea); color: #fff; padding: clamp(20px, 3vw, 44px) var(--gutter) clamp(36px, 4vw, 60px); }
+.cafe { --alone: #a8deff; background: var(--sea); color: #fff; padding: clamp(20px, 3vw, 44px) var(--gutter) clamp(36px, 4vw, 60px); }
 .cafe-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px clamp(28px, 5vw, 80px); align-items: end; }
 .cafe-head p { margin: 0; }
 .tabs { display: flex; gap: 6px; margin: clamp(24px, 3vw, 40px) calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); border-bottom: 3px solid var(--yellow); }
@@ -212,8 +212,9 @@ dd { margin: 0.2em 0 1.3em; }
 .pair h3 { font-size: 1.25rem; }
 .pair p { margin: 2px 0 10px; }
 .pair .mazes { display: block; width: 100%; aspect-ratio: 2; }
-.line-first, .line-second { padding: 1px 6px; color: var(--ink); background: #fff; }
+.line-first, .line-second, .line-alone { padding: 1px 6px; color: var(--ink); background: #fff; }
 .line-second { background: var(--yellow); }
+.line-alone { background: var(--alone); }
 .cafe details { margin-top: 32px; border-top: 1px solid rgb(255 255 255 / 0.4); padding-top: 14px; max-width: 75ch; }
 .cafe summary { font-weight: 600; cursor: pointer; min-height: 32px; }
 .cafe details p { margin: 12px 0; }

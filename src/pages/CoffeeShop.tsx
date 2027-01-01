@@ -125,11 +125,15 @@ function Demo({ scene }: { scene: Scene }) {
   const [second, setSecond] = useState(EMPTY);
   const trackFirst = useCallback((p: Population) => setFirst({ d: curve(p.history), n: p.history.length, open: p.openness }), []);
   const trackSecond = useCallback((p: Population) => setSecond({ d: curve(p.history), n: p.history.length, open: p.openness }), []);
-  const finished = first.n >= ROUNDS && second.n >= ROUNDS;
+  const [alone, setAlone] = useState(EMPTY);
+  const trackAlone = useCallback((p: Population) => setAlone({ d: curve(p.history), n: p.history.length, open: 0 }), []);
+  // Every chart shows agents on their own. Where no group is, they run without being drawn.
+  const hidden = groups.every((g) => g.open !== 0);
+  const finished = first.n >= ROUNDS && second.n >= ROUNDS && (!hidden || alone.n >= ROUNDS);
   const sizes = traps ? TRAP_SIZES : SIZES;
   const adapting = groups.some((g) => g.open === 'adaptive');
 
-  const maze = ({ name, open }: Group, track: (p: Population) => void, now: number) => (
+  const maze = ({ name, open }: Group, track: (p: Population) => void, now: number, onAlone?: (p: Population) => void) => (
     <div>
       <h3>{name}</h3>
       {/* The first scene doesn't explain openness yet, so it describes the groups in words. */}
@@ -150,6 +154,7 @@ function Demo({ scene }: { scene: Scene }) {
         restartKey={round}
         label={name}
         onEpisode={track}
+        onAlone={onAlone}
       />
     </div>
   );
@@ -175,7 +180,7 @@ function Demo({ scene }: { scene: Scene }) {
         />
       )}
       <div className="pair">
-        {maze(groups[0], trackFirst, first.open)}
+        {maze(groups[0], trackFirst, first.open, hidden ? trackAlone : undefined)}
         {maze(groups[1], trackSecond, second.open)}
       </div>
       <div className="cafe-foot">
@@ -219,7 +224,7 @@ function Demo({ scene }: { scene: Scene }) {
           </p>
         </div>
         <figure>
-          <svg viewBox="-44 0 660 222" role="img" aria-label={`Share of agents reaching the exit, round by round: ${groups[0].name} and ${groups[1].name}.`}>
+          <svg viewBox="-44 0 660 222" role="img" aria-label={`Share of agents reaching the exit, round by round: ${hidden ? 'On their own, ' : ''}${groups[0].name} and ${groups[1].name}.`}>
             <path d="M0 20H600M0 105H600M0 190H600" stroke="#fff" strokeOpacity="0.3" />
             <g fill="#fff" fontSize="15">
               <text x="-8" y="25" textAnchor="end">All</text>
@@ -227,12 +232,14 @@ function Demo({ scene }: { scene: Scene }) {
               <text x="0" y="214">Round 1</text>
               <text x="600" y="214" textAnchor="end">{ROUNDS}</text>
             </g>
+            {hidden && <path d={alone.d} fill="none" stroke="var(--alone)" strokeWidth="4" strokeDasharray="11 6" strokeLinejoin="round" />}
             <path d={first.d} fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
             <path d={second.d} fill="none" stroke="var(--yellow)" strokeWidth="4" strokeLinejoin="round" />
           </svg>
           <figcaption>
-            Agents reaching the exit: <b className="line-second">{groups[1].name.toLowerCase()}</b> and{' '}
+            Agents reaching the exit: <b className="line-second">{groups[1].name.toLowerCase()}</b>{hidden ? ', ' : ' and '}
             <b className="line-first">{groups[0].name.toLowerCase()}</b>
+            {hidden && <> and <b className="line-alone">on their own</b></>}
           </figcaption>
         </figure>
       </div>
