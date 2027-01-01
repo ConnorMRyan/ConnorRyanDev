@@ -404,7 +404,7 @@ export default function CoffeeShop() {
         <p>The mazes above use simple table-based learning. These tests use neural networks trained with PPO, and the results are mixed.</p>
         <dl>
           <dt>Sharing can pass on a skill</dt>
-          <dd>In a small maze with one safe path, three agents learned the way from one that already knew it. Sharing took them from 0% to 98%, but only when they copied strongly. With openness at 0.2 instead of 0.8, they averaged 2% in the same time. <a href="/notes/finish-line/">Choosing what to share made the difference</a>.</dd>
+          <dd>In a small maze with one safe path, three agents learned the way from one that already knew it. Sharing took them from 0% to 98%. Copying strength matters, too: the original default was so gentle that they averaged 2%, so CoffeeShop now copies four times as fast by default and reaches 98% that way as well. <a href="/notes/finish-line/">Choosing what to share made the difference</a>.</dd>
           <dt>In Overcooked, it depends on the kitchen</dt>
           <dd>In a kitchen where neither cook can score alone, agents that shared whole routes averaged 59 points. Agents that relearned only from their own best steps averaged 33. In an easier kitchen the order flipped: 66 points with sharing and 135 without it. Each average covers ten runs. I haven’t tested why the kitchens differ.</dd>
           <dt>One bad agent can spoil it</dt>

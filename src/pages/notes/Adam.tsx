@@ -101,7 +101,7 @@ export default function Adam() {
       </figure>
       <p>
         At first glance, the fix broke openness 0.2. In fact, the old 98% was the warning sign: agents told to copy gently were learning
-        as if they’d been told to copy hard. Now 0.2 really is gentle, and gentle is too slow for this much practice.
+        as if they’d been told to copy hard. Now 0.2 really is gentle, and gentle was too slow for this much practice. With the dial working, the speed could be set on purpose: CoffeeShop’s agents now copy four times as fast, and <a href={`${GITHUB}/CoffeeShop/blob/d662a513d27e61601c9a1a57fc67752141bf1b64/results/openness.md`}>openness 0.2 reaches 98% again</a>.
       </p>
       <p>
         This is a separate problem from <a href="/notes/finish-line/">the teacher who only shared the finish line</a>. Fixing the

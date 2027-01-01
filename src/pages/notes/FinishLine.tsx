@@ -135,7 +135,7 @@ export default function FinishLine() {
       <h2>Limitations</h2>
       <ul>
         <li>These are toy mazes, and this is a diagnosis of one rule in one project. Systems that replay surprising experiences usually draw them in proportion, and don’t always take the top.</li>
-        <li>Students have to copy strongly. Openness sets how strongly, and these results use 0.8. At CoffeeShop’s current default of 0.2, the new rule averaged only 2% in the same amount of practice.</li>
+        <li>Students have to copy strongly. Openness sets how strongly, and these results use 0.8. At the default of 0.2, the new rule averaged only 2% in the same amount of practice. CoffeeShop has since made its agents copy four times as fast, and <a href={`${GITHUB}/CoffeeShop/blob/d662a513d27e61601c9a1a57fc67752141bf1b64/results/openness.md`}>the default now reaches 98% too</a>.</li>
         <li>The teacher is scripted and perfect, so much of this is filtering out noise. Agents that all start from nothing are a harder test.</li>
       </ul>
 
