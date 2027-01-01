@@ -19,13 +19,18 @@ export const NOTES = [
     title: '300 passing tests, and what they couldn’t see',
     text: 'The browser version of my battle game matched the Java original on all 300 attacks. The original had two bugs that no number of matches like those would show.',
   },
+  {
+    path: '/notes/finish-line/',
+    title: 'The teacher who only shared the finish line',
+    text: 'Three AI students copied a perfect teacher and learned nothing. Changing which moments they copied took them from 0% to 98%.',
+  },
 ] as const;
 
 export default function Notes() {
   return (
     <section className="notes">
       <h1>Engineering notes</h1>
-      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, and a perfect test score that hid two bugs.</p>
+      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, and a teacher whose every lesson was the same.</p>
       <ul>
         {NOTES.map((n) => (
           <li key={n.path}>

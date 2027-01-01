@@ -290,6 +290,9 @@ code { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
 .note-body ul { margin: 0 0 1.2em; padding-left: 1.2em; }
 .note-next { max-width: 712px; margin-top: 2em; font-weight: 600; }
 .squares > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 36px); }
+.squares.two > div { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+.note-body figure { margin: 1.6em 0; }
+.note-body figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
 .squares svg { display: block; width: 100%; }
 .squares p { margin: 8px 0 0; line-height: 1.35; }
 .squares p b { font-size: clamp(1.5rem, 4vw, 2.3rem); display: block; line-height: 1.1; }

@@ -10,6 +10,7 @@ import Nadir from './pages/Nadir';
 import NigiriMon from './pages/NigiriMon';
 import Benchmark from './pages/notes/Benchmark';
 import Compactness from './pages/notes/Compactness';
+import FinishLine from './pages/notes/FinishLine';
 import NearMisses from './pages/notes/NearMisses';
 import Port from './pages/notes/Port';
 import Notes from './pages/Notes';
@@ -36,6 +37,7 @@ const components: Record<PagePath, ComponentType> = {
   '/notes/near-misses/': NearMisses,
   '/notes/benchmark/': Benchmark,
   '/notes/port/': Port,
+  '/notes/finish-line/': FinishLine,
 };
 
 /** The page as HTML, so it can be read before any script loads. */

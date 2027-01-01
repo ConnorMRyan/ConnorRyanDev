@@ -73,6 +73,11 @@ export const PAGES = [
     description: 'A game rebuilt in TypeScript matched its Java original on all 300 attacks, and two bugs in the original stayed out of sight.',
   },
   {
+    path: '/notes/finish-line/',
+    title: 'The teacher who only shared the finish line | Connor Ryan',
+    description: 'Three AI students copied a perfect teacher and learned nothing, because all 32 moments they were given were the same one.',
+  },
+  {
     path: '/resume/',
     title: 'Resume | Connor Ryan',
     description: 'Backend and AI/ML engineer in Columbus, Ohio. Experience, projects and skills, with a one-page PDF.',

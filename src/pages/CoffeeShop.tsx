@@ -403,7 +403,7 @@ export default function CoffeeShop() {
         <p>The mazes above use simple table-based learning. These tests use neural networks trained with PPO, and the results are mixed.</p>
         <dl>
           <dt>Sharing can pass on a skill</dt>
-          <dd>In a small maze with one safe path, three agents learned the way from one that already knew it. Sharing took them from 0% to 98%, but only when they copied strongly. With openness at 0.2 instead of 0.8, they reached 6% in the same time.</dd>
+          <dd>In a small maze with one safe path, three agents learned the way from one that already knew it. Sharing took them from 0% to 98%, but only when they copied strongly. With openness at 0.2 instead of 0.8, they averaged 2% in the same time. <a href="/notes/finish-line/">Choosing what to share made the difference</a>.</dd>
           <dt>No benefit in Overcooked so far</dt>
           <dd>Over ten runs each, agents averaged 52 points with sharing and 57 without, a gap small enough to be chance. That version mostly copied the moment of reward and not the steps leading up to it, so the question is still open. A test that shares whole routes hasn’t finished yet.</dd>
           <dt>One bad agent can spoil it</dt>
