@@ -28,7 +28,7 @@ const more: { name: string; text: string; tech: string; status?: string; href?: 
     name: 'RuneLite Plugin',
     text: 'Low GP Mode, a plugin for the Old School RuneScape client RuneLite. When you complete a Combat Achievement, it records your inventory, worn gear and rune pouch, adds up their value and saves the snapshot as JSON.',
     tech: 'Java, RuneLite API',
-    status: 'Source not public',
+    href: `${GITHUB}/LowGPMode`,
   },
   {
     name: 'ADOM OCR Bot',
@@ -41,7 +41,7 @@ const more: { name: string; text: string; tech: string; status?: string; href?: 
     name: 'Zork Discord Bot',
     text: 'Play Zork together in a Discord channel. Each channel gets its own game, running as a separate process of the dfrotz interpreter. The bot passes commands in, reads until the next prompt and fits long replies into Discord’s message limit.',
     tech: 'Python, asyncio, discord.py',
-    status: 'Source not public',
+    href: `${GITHUB}/ZorkBot`,
   },
 ];
 
