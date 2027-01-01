@@ -13,7 +13,7 @@ const RESULTS = [
 ];
 
 const cell = (n: number) => (
-  <td className={n >= 13 ? 'deep' : ''} style={{ background: n ? `color-mix(in oklab, var(--blue) ${n * 5}%, #e3eafa)` : undefined }}>{n}</td>
+  <td className={n >= 13 ? 'deep' : ''} style={{ background: n ? `color-mix(in oklab, var(--mark) ${n * 5}%, var(--pale))` : undefined }}>{n}</td>
 );
 
 function Table() {

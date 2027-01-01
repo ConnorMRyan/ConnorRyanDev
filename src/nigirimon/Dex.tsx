@@ -51,9 +51,9 @@ const ring = (radius: (i: number) => number) => ROWS.map((_, i) => corner(i, rad
 function Radar({ monster }: { monster: Monster }) {
   return (
     <svg className="radar" viewBox="-160 -98 320 196" role="img" aria-label={ROWS.map((r) => `${r.label} ${r.read(monster)}`).join(', ')}>
-      {[1, 0.66, 0.33].map((k) => <polygon key={k} points={ring(() => 70 * k)} fill="none" stroke="#c9d1e0" />)}
-      <polygon points={ring((i) => (70 * ROWS[i].read(monster)) / RANGE[ROWS[i].key].most)} fill="var(--blue)" fillOpacity="0.8" stroke="var(--blue)" strokeWidth="2" strokeLinejoin="round" />
-      <polygon points={ring((i) => (70 * RANGE[ROWS[i].key].mean) / RANGE[ROWS[i].key].most)} fill="none" stroke="var(--ink)" strokeWidth="2" strokeDasharray="4 4" />
+      {[1, 0.66, 0.33].map((k) => <polygon key={k} points={ring(() => 70 * k)} fill="none" stroke="var(--line)" />)}
+      <polygon points={ring((i) => (70 * ROWS[i].read(monster)) / RANGE[ROWS[i].key].most)} fill="var(--mark)" fillOpacity="0.8" stroke="var(--blue)" strokeWidth="2" strokeLinejoin="round" />
+      <polygon points={ring((i) => (70 * RANGE[ROWS[i].key].mean) / RANGE[ROWS[i].key].most)} fill="none" stroke="var(--text)" strokeWidth="2" strokeDasharray="4 4" />
       {ROWS.map(({ key, label, read }, i) => {
         const [x, y] = corner(i, 80);
         return (

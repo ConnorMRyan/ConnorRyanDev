@@ -45,7 +45,7 @@ export default function Heatmap() {
                     <td
                       key={functions[c]}
                       className={n === null ? 'none' : n >= results.starts * 0.55 ? 'deep' : ''}
-                      style={n ? { background: `color-mix(in oklab, var(--blue) ${(n / results.starts) * 100}%, #e3eafa)` } : undefined}
+                      style={n ? { background: `color-mix(in oklab, var(--mark) ${(n / results.starts) * 100}%, var(--pale))` } : undefined}
                     >
                       {n ?? '–'}
                     </td>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AGENTS, DEFAULT_SIZE, Population, ROUTE } from '../live/sharing';
+import { useTheme } from '../live/theme';
 import { useCanvasSize, useLoop } from '../live/useLoop';
 
 /** At 9 by 9. Bigger mazes run faster, so a round takes the same time at any size. */
@@ -30,6 +31,8 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
   const canvas = useRef<HTMLCanvasElement>(null);
   const population = useRef<Population | null>(null);
   const [solved, setSolved] = useState(0);
+  const [theme] = useTheme();
+  const [floor, wall, agent] = theme === 'dark' ? ['#43527c', '#0a0f1c', '#8fb6ff'] : ['#fff', '#11182b', '#1f5fd6'];
 
   function draw() {
     const el = canvas.current;
@@ -37,7 +40,7 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
     if (!el || !p) return;
     const g = el.getContext('2d')!;
     const { size: width, walls, route } = p.maze;
-    const across = el.width / el.height > 1.4 ? 4 : 2;
+    const across = el.width / el.height > 1.1 ? 4 : 2;
     const down = AGENTS / across;
     const cell = Math.min(el.width / (across + (across - 1) * GAP), el.height / (down + (bars ? down : down - 1) * GAP)) / width;
     const side = cell * width;
@@ -46,11 +49,11 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
     for (let n = 0; n < AGENTS; n++) {
       const ox = left + (n % across) * side * (1 + GAP);
       const oy = Math.floor(n / across) * side * (1 + GAP);
-      g.fillStyle = '#fff';
+      g.fillStyle = floor;
       g.fillRect(ox, oy, side, side);
       for (let s = 0; s < width * width; s++) {
         const [r, c] = [Math.floor(s / width), s % width];
-        if (walls[s]) g.fillStyle = '#11182b';
+        if (walls[s]) g.fillStyle = wall;
         else if (s === width * width - 1) g.fillStyle = '#f2583e';
         else g.fillStyle = `rgb(255 201 60 / ${Math.min(1, p.value(n, s) ** (ROUTE / route) * 1.15)})`;
         g.fillRect(ox + c * cell, oy + r * cell, cell + 0.5, cell + 0.5);
@@ -77,7 +80,7 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
         g.stroke();
       }
       const at = p.at[n];
-      g.fillStyle = '#1f5fd6';
+      g.fillStyle = agent;
       g.beginPath();
       g.arc(ox + ((at % width) + 0.5) * cell, oy + (Math.floor(at / width) + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
       g.fill();
@@ -98,6 +101,7 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
   useEffect(() => {
     population.current!.openness = openness;
   }, [openness]);
+  useEffect(draw, [theme]);
   useCanvasSize(canvas, draw);
   useLoop(
     canvas,

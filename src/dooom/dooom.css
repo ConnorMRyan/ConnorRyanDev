@@ -7,7 +7,7 @@
 .cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; translate: -50% -50%; pointer-events: none; background: linear-gradient(#fff 0 0) center / 2px 100% no-repeat, linear-gradient(#fff 0 0) center / 100% 2px no-repeat; }
 .message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgb(20 4 2 / 0.45); text-align: center; }
 .message p { margin: 0; font-size: clamp(2.2rem, 7vw, 5.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
-.message button { background: var(--yellow); border-color: var(--yellow); font-size: 1.15rem; padding: 0 28px; min-height: 52px; }
+.message button { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-size: 1.15rem; padding: 0 28px; min-height: 52px; }
 .message button:hover { background: #ffd970; }
 .hud { display: flex; justify-content: space-between; gap: 12px; background: #0d0706; padding: 12px clamp(12px, 2vw, 24px); font-size: clamp(0.9rem, 2vw, 1.15rem);  }
 .hud b { font-size: 1.25em; }

@@ -15,10 +15,10 @@ function Squares() {
         {CASES.map((c) => (
           <div key={c.name}>
             <svg viewBox="-0.3 -0.3 10.6 10.6" role="img" aria-label={`${c.name}: ${c.counted} of 40 sides counted, for a score of ${c.score}`}>
-              <rect width="10" height="10" fill="#fff" stroke="var(--ink)" strokeWidth="0.12" />
+              <rect width="10" height="10" fill="var(--bg)" stroke="var(--text)" strokeWidth="0.12" />
               <g transform={`translate(${c.x} ${c.y})`}>
-                <rect width="4" height="4" fill="#a9c4f7" />
-                <path d="M0 0H4V4H0Z" fill="none" stroke="var(--ink)" strokeWidth="0.1" strokeDasharray="0.3 0.3" />
+                <rect width="4" height="4" fill="color-mix(in srgb, var(--mark) 45%, var(--bg))" />
+                <path d="M0 0H4V4H0Z" fill="none" stroke="var(--text)" strokeWidth="0.1" strokeDasharray="0.3 0.3" />
                 {c.sides.map((s) => <path key={s} d={LINE[s]} stroke="var(--red)" strokeWidth="0.45" strokeLinecap="square" />)}
               </g>
             </svg>
