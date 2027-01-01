@@ -278,6 +278,11 @@ code { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
 .note-figure, .note-body, .note-next { max-width: 880px; margin-inline: auto; padding: 0 16px; }
 .note-figure { margin-top: clamp(28px, 4vw, 52px); }
 .note-figure figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+.sides { width: 100%; border-collapse: collapse; }
+.sides th, .sides td { text-align: left; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; width: 24%; }
+.sides thead th { border: 0; padding-top: 0; font-weight: 500; color: var(--muted); font-size: 0.95rem; }
+.sides tbody th { font-weight: 600; }
+.sides td:nth-child(n + 3) { font-weight: 700; }
 .note-body { max-width: 712px; margin-top: 12px; }
 .note-body h2 { font-size: 1.5rem; margin: 1.8em 0 0.5em; }
 .note-body p { margin: 0 0 1em; }

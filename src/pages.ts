@@ -67,6 +67,11 @@ export const PAGES = [
     title: 'The benchmark that failed its best optimizer | Connor Ryan',
     description: 'Powell’s method could solve these problems every time, but a safety limit made it look like a failure.',
   },
+  {
+    path: '/notes/port/',
+    title: '300 passing tests, and what they couldn’t see | Connor Ryan',
+    description: 'A game rebuilt in TypeScript matched its Java original on all 300 attacks, and two bugs in the original stayed out of sight.',
+  },
 ] as const;
 
 export type PagePath = (typeof PAGES)[number]['path'];

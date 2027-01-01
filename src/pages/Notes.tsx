@@ -14,13 +14,18 @@ export const NOTES = [
     title: 'The benchmark that failed its best optimizer',
     text: 'Powell’s method could solve these problems every time, but a safety limit in my benchmark made it look like a failure.',
   },
+  {
+    path: '/notes/port/',
+    title: '300 passing tests, and what they couldn’t see',
+    text: 'The browser version of my battle game matched the Java original on all 300 attacks. The original had two bugs that no number of matches like those would show.',
+  },
 ] as const;
 
 export default function Notes() {
   return (
     <section className="notes">
       <h1>Engineering notes</h1>
-      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, and a benchmark that failed its best contender.</p>
+      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, and a perfect test score that hid two bugs.</p>
       <ul>
         {NOTES.map((n) => (
           <li key={n.path}>

@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [react(), { name: 'theme', transformIndexHtml: () => [{ tag: 'script', children: theme, injectTo: 'head-prepend' }] }],
   build: {
     rollupOptions: {
-      input: ['index.html', 'redistricting/index.html', 'nadir/index.html', 'coffeeshop/index.html', 'dooom/index.html', 'nigirimon/index.html', 'blueprints/index.html', 'zetastar/index.html', 'readme/index.html', 'notes/index.html', 'notes/compactness/index.html', 'notes/near-misses/index.html', 'notes/benchmark/index.html', '404.html'].map((p) =>
+      input: ['index.html', 'redistricting/index.html', 'nadir/index.html', 'coffeeshop/index.html', 'dooom/index.html', 'nigirimon/index.html', 'blueprints/index.html', 'zetastar/index.html', 'readme/index.html', 'notes/index.html', 'notes/compactness/index.html', 'notes/near-misses/index.html', 'notes/benchmark/index.html', 'notes/port/index.html', '404.html'].map((p) =>
         resolve(import.meta.dirname, p),
       ),
     },

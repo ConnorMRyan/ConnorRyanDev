@@ -54,6 +54,24 @@ test('damage rolls match the Java engine', () => {
   }
 });
 
+test('boosting the target’s defenses lowers the damage of every recorded attack', () => {
+  const cases = JSON.parse(readFileSync(new URL('./fixtures/java-damage.json', import.meta.url), 'utf8'));
+  let landed = 0;
+  for (const [u, t, u1, u2, t1, t2, type, power, accuracy, seed, , damage] of cases) {
+    if (damage <= 0) continue;
+    const species = ([hp, atk, def, spc, spd]: number[], one: number, two: number): Species => ({
+      id: '', name: '', topping: '', moves: [], base: { hp, atk, def, spc, spd },
+      types: two === 15 ? [TYPES[one]] : [TYPES[one], TYPES[two]],
+    });
+    const target = createMonster(species(t, t1, t2));
+    target.stages.def = target.stages.spc = 2;
+    const move = { name: '', pp: 1, type: TYPES[type] as Type, power, accuracy };
+    assert.ok(rollDamage(move, createMonster(species(u, u1, u2)), target, javaRandom(seed))!.damage < damage, `seed ${seed}`);
+    landed++;
+  }
+  assert.equal(landed, 247);
+});
+
 test('the faster monster moves first', () => {
   const steps = resolveTurn(battleOf(['tamagolem'], ['unagizap']), { player: use(2), foe: use(0) }, steady);
   assert.match(steps[0].text, /rival’s Unagizap used/);

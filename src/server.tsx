@@ -11,6 +11,7 @@ import NigiriMon from './pages/NigiriMon';
 import Benchmark from './pages/notes/Benchmark';
 import Compactness from './pages/notes/Compactness';
 import NearMisses from './pages/notes/NearMisses';
+import Port from './pages/notes/Port';
 import Notes from './pages/Notes';
 import Readme from './pages/Readme';
 import Redistricting from './pages/Redistricting';
@@ -32,6 +33,7 @@ const components: Record<PagePath, ComponentType> = {
   '/notes/compactness/': Compactness,
   '/notes/near-misses/': NearMisses,
   '/notes/benchmark/': Benchmark,
+  '/notes/port/': Port,
 };
 
 /** The page as HTML, so it can be read before any script loads. */
