@@ -145,8 +145,8 @@ export default function FinishLine() {
         picks showed why straight away: they were 32 copies of one step.
       </p>
       <p>
-        See <a href={`${GITHUB}/CoffeeShop/blob/23a3475e9dcc0efad5bd8edffa38e8ed54e075f0/results/fix_ablation.md`}>the full results</a>,{' '}
-        <a href={`${GITHUB}/CoffeeShop/blob/23a3475e9dcc0efad5bd8edffa38e8ed54e075f0/experiments/fix_ablation.py`}>the experiment</a> and{' '}
+        See <a href={`${GITHUB}/CoffeeShop/blob/a5e037799594f0736e72376ea1ca3a886cc5de43/results/fix_ablation.md`}>the full results</a>,{' '}
+        <a href={`${GITHUB}/CoffeeShop/blob/a5e037799594f0736e72376ea1ca3a886cc5de43/experiments/fix_ablation.py`}>the experiment</a> and{' '}
         <a href={`${GITHUB}/CoffeeShop/blob/78e36ed/core_marl/experience_buffer.py`}>the original rule</a> on GitHub.
       </p>
     </Note>
