@@ -73,6 +73,11 @@ export const PAGES = [
     description: 'Powell’s method could solve these problems every time, but a safety limit made it look like a failure.',
   },
   {
+    path: '/notes/lost-jobs/',
+    title: 'The job that ran forever | Connor Ryan',
+    description: 'A worker died halfway through a job, and nothing noticed. How a heartbeat and one careful database update bring lost work back.',
+  },
+  {
     path: '/notes/port/',
     title: '300 passing tests, and what they couldn’t see | Connor Ryan',
     description: 'A game rebuilt in TypeScript matched its Java original on all 300 attacks, and two bugs in the original stayed out of sight.',

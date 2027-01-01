@@ -30,6 +30,11 @@ export const NOTES = [
     title: 'The dial that Adam canceled out',
     text: 'Turning a training setting from 1 down to 0.05 made no difference, because the optimizer was quietly undoing it.',
   },
+  {
+    path: '/notes/lost-jobs/',
+    title: 'The job that ran forever',
+    text: 'When a worker died halfway through a simulation, its job said “Running” for good. Now another attempt starts within about half a minute.',
+  },
 ] as const;
 
 export const NEWEST_NOTES = [...NOTES].reverse();
@@ -38,7 +43,7 @@ export default function Notes() {
   return (
     <section className="notes">
       <h1>Engineering notes</h1>
-      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, a teacher whose every lesson was the same, and a dial that wasn’t doing its job.</p>
+      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, a teacher whose every lesson was the same, a dial that wasn’t doing its job, and a job that nobody was running.</p>
       <ul>
         {NEWEST_NOTES.map((n) => (
           <li key={n.path}>

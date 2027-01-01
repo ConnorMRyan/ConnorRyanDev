@@ -3,7 +3,7 @@ import type { NOTES } from './pages/Notes';
 
 /** The facts each project page shows at the top, in the order "next project" follows. */
 export const PROJECTS = [
-  { name: 'Epsilon', path: '/redistricting/', since: 2024, tech: 'Python, Django, Celery, TypeScript', repo: 'Epsilon_Systems', note: '/notes/near-misses/' },
+  { name: 'Epsilon', path: '/redistricting/', since: 2024, tech: 'Python, Django, Celery, TypeScript', repo: 'Epsilon_Systems', note: '/notes/lost-jobs/' },
   { name: 'PokeMaven', path: '/nigirimon/', since: 2020, tech: 'Java, Maven, JUnit, TypeScript', repo: 'PokeMaven', note: '/notes/port/' },
   { name: 'BluePrints', path: '/blueprints/', since: 2026, tech: 'Python, PyMuPDF, OpenCV', repo: 'BluePrints' },
   { name: 'DOOOM', path: '/dooom/', since: 2025, tech: 'Python, pygame, TypeScript', repo: 'DOOOM' },

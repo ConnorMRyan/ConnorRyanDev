@@ -102,10 +102,10 @@ export default function Home() {
       <section className="band" id="notes" aria-labelledby="notes-title">
         <div className="band-head">
           <h2 id="notes-title">Engineering notes</h2>
-          <p>What went wrong, how I tracked it down and what the numbers showed.</p>
+          <p>What went wrong, how I tracked it down and what the numbers showed. <a href="/notes/">See all {NEWEST_NOTES.length}</a></p>
         </div>
         <div className="cards">
-          {NEWEST_NOTES.map((n) => (
+          {NEWEST_NOTES.slice(0, 6).map((n) => (
             <article className="card" key={n.path}>
               <h3><a href={n.path}>{n.title}</a></h3>
               <p className="blurb">{n.text}</p>
