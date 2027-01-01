@@ -78,6 +78,11 @@ export const PAGES = [
     description: 'Three AI students copied a perfect teacher and learned nothing, because all 32 moments they were given were the same one.',
   },
   {
+    path: '/notes/adam/',
+    title: 'The dial that Adam canceled out | Connor Ryan',
+    description: 'Turning a training setting from 1 down to 0.05 made no difference, because the optimizer was quietly undoing it.',
+  },
+  {
     path: '/resume/',
     title: 'Resume | Connor Ryan',
     description: 'Backend and AI/ML engineer in Columbus, Ohio. Experience, projects and skills, with a one-page PDF.',
