@@ -3,7 +3,7 @@ import LiveMap from '../components/LiveMap';
 import Projects from '../components/Projects';
 import Research from '../components/Research';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
-import { NEWEST_NOTES, NoteDate } from './Notes';
+import { NEWEST_NOTES } from './Notes';
 import { QUOTE } from './Readme';
 import { project } from '../projects';
 
@@ -108,7 +108,6 @@ export default function Home() {
           {NEWEST_NOTES.map((n) => (
             <article className="card" key={n.path}>
               <h3><a href={n.path}>{n.title}</a></h3>
-              <NoteDate date={n.date} />
               <p className="blurb">{n.text}</p>
             </article>
           ))}
