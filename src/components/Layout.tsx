@@ -12,9 +12,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       <header className="bar">
         <a href="/" className="name">Connor Ryan</a>
         <nav aria-label="Main">
+          <a href="/#research">Research</a>
           <a href="/#projects" className="wide-only">Projects</a>
           <a href="/notes/">Notes</a>
-          <a href="/readme/">README</a>
+          <a href="/readme/" className="wide-only">How I work</a>
           <a href="/resume/">Resume</a>
           <a href={GITHUB} className="wide-only">GitHub</a>
           <a href={LINKEDIN} className="wide-only">LinkedIn</a>

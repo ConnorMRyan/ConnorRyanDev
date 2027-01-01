@@ -5,7 +5,7 @@ export const PAGES = [
   {
     path: '/',
     title: 'Connor Ryan, Backend & AI/ML Engineer',
-    description: 'Mathematician turned software engineer. Flip an election, race optimizers down a mountain and fight off demons, all live in your browser.',
+    description: 'Mathematician turned software engineer exploring reinforcement learning, simulation and applied optimization. Research, engineering notes and live experiments.',
   },
   {
     path: '/redistricting/',
@@ -50,7 +50,7 @@ export const PAGES = [
   {
     path: '/notes/',
     title: 'Engineering notes | Connor Ryan',
-    description: 'The detective work behind the projects: three hard problems, the evidence and the fixes.',
+    description: 'The detective work behind the projects: hard problems, the evidence and the fixes.',
   },
   {
     path: '/notes/compactness/',
