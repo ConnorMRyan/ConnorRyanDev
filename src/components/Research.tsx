@@ -39,6 +39,7 @@ export default function Research() {
           </div>
           <p className="tech">Python · Numba · Gymnasium</p>
           <p className="research-status">Basic-v1 benchmark frozen · Source not public</p>
+          <div className="research-links"><a href="#kilnrun-demo">Watch &amp; play</a></div>
         </article>
         <article className="research-card">
           <p className="eyebrow">03 / The harder domain</p>
