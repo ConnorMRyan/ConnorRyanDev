@@ -14,6 +14,7 @@ import NearMisses from './pages/notes/NearMisses';
 import Port from './pages/notes/Port';
 import Notes from './pages/Notes';
 import Readme from './pages/Readme';
+import Resume from './pages/Resume';
 import Redistricting from './pages/Redistricting';
 import ZetaStar from './pages/ZetaStar';
 
@@ -30,6 +31,7 @@ const components: Record<PagePath, ComponentType> = {
   '/zetastar/': ZetaStar,
   '/readme/': Readme,
   '/notes/': Notes,
+  '/resume/': Resume,
   '/notes/compactness/': Compactness,
   '/notes/near-misses/': NearMisses,
   '/notes/benchmark/': Benchmark,

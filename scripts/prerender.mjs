@@ -6,7 +6,7 @@ const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/
 
 for (const { path, title, description } of PAGES) {
   const file = `dist${path}index.html`;
-  const image = `/og/${path === '/' || path.startsWith('/notes/') ? 'home' : path.slice(1, -1)}.png`;
+  const image = `/og/${path === '/' || path === '/resume/' || path.startsWith('/notes/') ? 'home' : path.slice(1, -1)}.png`;
   if (!existsSync(`dist${image}`)) throw new Error(`Missing link preview image: ${image}`);
   const tags = [
     `<title>${escape(title)}</title>`,

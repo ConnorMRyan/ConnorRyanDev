@@ -72,6 +72,11 @@ export const PAGES = [
     title: '300 passing tests, and what they couldn’t see | Connor Ryan',
     description: 'A game rebuilt in TypeScript matched its Java original on all 300 attacks, and two bugs in the original stayed out of sight.',
   },
+  {
+    path: '/resume/',
+    title: 'Resume | Connor Ryan',
+    description: 'Backend and AI/ML engineer in Columbus, Ohio. Experience, projects and skills, with a one-page PDF.',
+  },
 ] as const;
 
 export type PagePath = (typeof PAGES)[number]['path'];

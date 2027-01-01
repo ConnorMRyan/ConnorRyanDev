@@ -12,9 +12,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       <header className="bar">
         <a href="/" className="name">Connor Ryan</a>
         <nav aria-label="Main">
-          <a href="/#projects">Projects</a>
+          <a href="/#projects" className="wide-only">Projects</a>
           <a href="/notes/">Notes</a>
           <a href="/readme/">README</a>
+          <a href="/resume/">Resume</a>
           <a href={GITHUB} className="wide-only">GitHub</a>
           <a href={LINKEDIN} className="wide-only">LinkedIn</a>
           <button className="theme" aria-label="Dark mode" aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>

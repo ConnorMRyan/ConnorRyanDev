@@ -55,6 +55,7 @@ export default function Home() {
             </p>
             <p className="actions">
               <a className="primary" href={`mailto:${EMAIL}`}>Email me</a>
+              <a href="/resume/">Resume</a>
               <a href={GITHUB}>GitHub</a>
               <a href={LINKEDIN}>LinkedIn</a>
             </p>
