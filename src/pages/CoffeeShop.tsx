@@ -410,7 +410,7 @@ export default function CoffeeShop() {
           <dt>One bad agent can spoil it</dt>
           <dd>When one agent lied about its rewards, the two safeguards in the paper draft didn’t reliably stop it. Trusting others only when copying them pays off worked better, but it gives up too early on skills that are slow to learn.</dd>
           <dt>Learned openness mostly guards against late lies</dt>
-          <dd>The paper’s idea is that agents do better when each one sets its own openness from how unsure it is. As first written, that rule lost to the best fixed setting. Made ten times faster, it won across five maze tests, finishing at 88% against 61%, but only because agents had stopped listening by the time a liar turned up. In a trap maze, a fixed setting did better, 93% to 65%. Lowering everyone’s openness on a set schedule stopped late lies just as well. <a href={`${GITHUB}/CoffeeShop/blob/master/results/learned_openness.md`}>See the full results</a>.</dd>
+          <dd>The paper’s idea is that agents do better when each one sets its own openness from how unsure it is. As first written, that rule lost to the best fixed setting. Made ten times faster, it won on average over five maze tests, finishing at 88% against 61%, but only because agents had stopped listening by the time a liar turned up. In a trap maze, a fixed setting did better, 93% to 65%. Lowering everyone’s openness on a set schedule stopped late lies just as well. <a href={`${GITHUB}/CoffeeShop/blob/master/results/learned_openness.md`}>See the full results</a>.</dd>
         </dl>
       </section>
 
