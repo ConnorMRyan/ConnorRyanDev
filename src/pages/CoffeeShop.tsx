@@ -92,10 +92,10 @@ const SCENES: Scene[] = [
     id: 'when-it-hurts',
     tab: '3. When sharing hurts',
     title: 'Advice that helps one agent can trap another',
-    text: 'Here the sharing agents can’t adapt, and the perfect route for one is a dead end for its neighbor. You set their openness. Turn it up and they lead each other straight into traps. Turn it down and watch them recover.',
+    text: 'Here the sharing agents can’t adapt, and the perfect route for one is a dead end for its neighbor. You set their openness. Turn it up and they lead each other straight into traps. Turn it down and some of them recover. Then try a bigger maze, where agents on their own rarely get out and even flawed advice beats none.',
     groups: [{ name: 'On their own', open: 0 }, { name: 'Sharing', open: 'slider' }],
     traps: true,
-    controls: ['openness'],
+    controls: ['openness', 'size'],
   },
 ];
 
