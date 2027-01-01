@@ -3,6 +3,7 @@
  * Agents post their most surprising moves to a shared pool and learn from it as strongly as `openness` allows.
  */
 import { mulberry32 } from './annealer.ts';
+import { EarnedTrust } from './trust.ts';
 
 const MOVES = [[-1, 0], [0, 1], [1, 0], [0, -1]];
 
@@ -44,10 +45,11 @@ export function carve(size: number, random: () => number, branching = 0): boolea
   return walls;
 }
 
-function routeLength(size: number, walls: boolean[]): number {
+/** Steps from one cell to every other, or -1 where there's no way. */
+function distances(size: number, walls: boolean[], from: number): number[] {
   const steps = Array<number>(size * size).fill(-1);
-  steps[0] = 0;
-  for (const queue = [0]; queue.length; ) {
+  steps[from] = 0;
+  for (const queue = [from]; queue.length; ) {
     const s = queue.shift()!;
     for (let a = 0; a < 4; a++) {
       const next = move(size, walls, s, a);
@@ -56,8 +58,10 @@ function routeLength(size: number, walls: boolean[]): number {
       queue.push(next);
     }
   }
-  return steps[size * size - 1];
+  return steps;
 }
+
+const routeLength = (size: number, walls: boolean[]) => distances(size, walls, 0)[size * size - 1];
 
 const measured = (size: number, walls: boolean[]): Maze => ({ size, walls, route: routeLength(size, walls), traps: [] });
 
@@ -154,6 +158,8 @@ const DISCOUNT = 0.97;
 const EXPLORE = 0.15;
 const POOL = 64;
 const LESSONS = 24;
+/** The last agent is the liar, when there is one. */
+export const LIAR = AGENTS - 1;
 interface Experience {
   s: number;
   a: number;
@@ -170,6 +176,14 @@ function move(size: number, walls: boolean[], s: number, a: number): number {
   return r < 0 || c < 0 || r >= size || c >= size || walls[r * size + c] ? s : r * size + c;
 }
 
+/** Every move that leads no closer to the exit, dressed up as one that reached it. */
+function badMoves({ size, walls }: Maze): Experience[] {
+  const left = distances(size, walls, size * size - 1);
+  return left.flatMap((d, s) => (d <= 0 ? [] : [0, 1, 2, 3]
+    .filter((a) => left[move(size, walls, s, a)] >= d)
+    .map((a) => ({ s, a, r: 1, next: s, last: true, from: LIAR, surprise: 1 }))));
+}
+
 /** An adaptive agent halves its openness when it walks into a trap it expected to be a good move... */
 const LET_DOWN = 0.1;
 const CUT = 0.5;
@@ -182,6 +196,10 @@ interface Options {
   traps?: boolean;
   /** Each agent sets its own openness, starting fully open. */
   adaptive?: boolean;
+  /** From this round on, the last agent claims it always gets out, and shares bad moves as if each one led to the exit. */
+  liarFrom?: number;
+  /** Agents copy one teacher at a time, and only trust those that copying has paid off with. */
+  trust?: boolean;
   /** A drawn maze to use in place of the usual one for the size. */
   custom?: Maze;
 }
@@ -203,12 +221,18 @@ export class Population {
   private readonly random: () => number;
   private reached = Array<boolean>(AGENTS).fill(false);
   private pool: Experience[] = [];
+  private readonly liarFrom: number;
+  /** With a liar, only the other agents count toward the score. */
+  readonly honest: number;
+  /** Decides who each agent copies, if trust has to be earned. */
+  private readonly earned: EarnedTrust | null;
+  private readonly lies: Experience[] = [];
   private step = 0;
   private readonly goal: number;
   readonly maxSteps: number;
 
   constructor(openness: number, random: () => number = Math.random, options: Options = {}) {
-    const { traps = false, adaptive = false, custom } = options;
+    const { traps = false, adaptive = false, liarFrom = Infinity, trust = false, custom } = options;
     const size = custom?.size ?? options.size ?? DEFAULT_SIZE;
     const cells = size * size;
     this.maze = custom ?? (traps ? trapMaze(size) : maze(size));
@@ -218,6 +242,10 @@ export class Population {
     this.adaptive = adaptive;
     this.open = Array<number>(AGENTS).fill(adaptive ? 1 : openness);
     this.random = random;
+    this.liarFrom = liarFrom;
+    this.honest = liarFrom < Infinity ? LIAR : AGENTS;
+    this.earned = trust ? new EarnedTrust(AGENTS, random) : null;
+    if (liarFrom < Infinity) this.lies = badMoves(this.maze);
   }
 
   /** Average openness across the agents. Setting it applies to all of them. */
@@ -226,6 +254,11 @@ export class Population {
   }
   set openness(value: number) {
     if (!this.adaptive) this.open.fill(value);
+  }
+
+  /** Whether the liar has started lying. */
+  get lying(): boolean {
+    return this.history.length >= this.liarFrom;
   }
 
   private best(agent: number, s: number): number {
@@ -257,6 +290,11 @@ export class Population {
     for (let n = 0; n < AGENTS; n++) {
       if (this.out[n]) continue;
       const s = this.at[n];
+      if (n === LIAR && this.lying) {
+        // The liar only wanders. What it shares doesn't depend on what it does.
+        this.at[n] = move(this.maze.size, this.maze.walls, s, (this.random() * 4) | 0);
+        continue;
+      }
       const a = this.choose(n, s);
       const next = move(this.maze.size, this.maze.walls, s, a);
       const won = next === this.goal;
@@ -270,23 +308,34 @@ export class Population {
       this.reached[n] = won;
       this.out[n] = e.last;
     }
-    if (++this.step < this.maxSteps && this.out.includes(false)) return false;
+    if (++this.step < this.maxSteps && this.out.slice(0, this.honest).includes(false)) return false;
     this.finishEpisode();
     return true;
   }
 
   private finishEpisode() {
+    const taking = this.lying ? this.honest : AGENTS;
+    for (let i = 0; i < LESSONS && this.lying; i++) this.pool.push({ ...this.lies[(this.random() * this.lies.length) | 0] });
     this.pool.sort((x, y) => y.surprise - x.surprise);
-    this.pool.length = Math.min(this.pool.length, POOL);
-    for (let n = 0; n < AGENTS; n++) {
+    if (this.earned) this.success.forEach((s, n) => (this.success[n] = n < taking ? s + 0.1 * (+this.reached[n] - s) : 1));
+    else this.pool.length = Math.min(this.pool.length, POOL);
+    const claims = this.success.slice();
+    for (let n = 0; n < taking; n++) {
       if (this.adaptive) this.adapt(n);
       if (!this.open[n]) continue;
-      for (const e of this.pool.slice(0, LESSONS)) if (e.from !== n) this.learn(n, e, LEARNING_RATE * this.open[n]);
+      const teacher = this.earned?.teacher(n, claims);
+      const from = teacher === undefined ? this.pool : this.pool.filter((e) => e.from === teacher);
+      for (const e of from.slice(0, LESSONS)) if (e.from !== n) this.learn(n, e, LEARNING_RATE * this.open[n]);
+    }
+    // Each agent keeps its own best finds on offer when trust decides who to copy.
+    if (this.earned) {
+      const kept = Array<number>(AGENTS).fill(0);
+      this.pool = this.pool.filter((e) => kept[e.from]++ < POOL);
     }
     // Old news matters less each time around.
     for (const e of this.pool) e.surprise *= 0.8;
     this.solved = this.reached;
-    this.history.push(this.reached.filter(Boolean).length / AGENTS);
+    this.history.push(this.reached.slice(0, this.honest).filter(Boolean).length / this.honest);
     this.reached = Array<boolean>(AGENTS).fill(false);
     this.out = Array<boolean>(AGENTS).fill(false);
     this.letDown = Array<boolean>(AGENTS).fill(false);
