@@ -405,8 +405,8 @@ export default function CoffeeShop() {
         <dl>
           <dt>Sharing can pass on a skill</dt>
           <dd>In a small maze with one safe path, three agents learned the way from one that already knew it. Sharing took them from 0% to 98%, but only when they copied strongly. With openness at 0.2 instead of 0.8, they averaged 2% in the same time. <a href="/notes/finish-line/">Choosing what to share made the difference</a>.</dd>
-          <dt>No benefit in Overcooked so far</dt>
-          <dd>Over ten runs each, agents averaged 52 points with sharing and 57 without, a gap small enough to be chance. That version mostly copied the moment of reward and not the steps leading up to it, so the question is still open. A test that shares whole routes hasn’t finished yet.</dd>
+          <dt>In Overcooked, it depends on the kitchen</dt>
+          <dd>In a kitchen where neither cook can score alone, agents that shared whole routes averaged 59 points. Agents that relearned only from their own best steps averaged 33. In an easier kitchen the order flipped: 66 points with sharing and 135 without it. Each average covers ten runs. I haven’t tested why the kitchens differ.</dd>
           <dt>One bad agent can spoil it</dt>
           <dd>When one agent lied about its rewards, the two safeguards in the paper draft didn’t reliably stop it. Trusting others only when copying them pays off worked better, but it gives up too early on skills that are slow to learn.</dd>
         </dl>
@@ -420,7 +420,7 @@ export default function CoffeeShop() {
           <dt>Still to prove</dt>
           <dd>The main claim in the paper draft: that agents do better when openness rises with their own uncertainty than when it’s fixed. The adaptive demo above uses a simpler rule of its own.</dd>
           <dt>Next</dt>
-          <dd>Finish the whole-route test in Overcooked, then run Crafter against a plain PPO baseline. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
+          <dd>Find out why sharing helps in one Overcooked kitchen and not the other, then run Crafter against a plain PPO baseline. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
         </dl>
         <p>
           See the <a href={`${GITHUB}/CoffeeShop`}>code on GitHub</a> or read{' '}
