@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { AGENTS, DEFAULT_SIZE, Population, ROUTE } from '../live/sharing';
+import { AGENTS, DEFAULT_SIZE, Population, ROUTE, type Maze } from '../live/sharing';
 import { useTheme } from '../live/theme';
 import { useCanvasSize, useLoop } from '../live/useLoop';
 
 /** At 9 by 9. Bigger mazes run faster, so a round takes the same time at any size. */
 const TICKS_PER_SECOND = 5000;
 const STEPS = 120;
+/** The longest a frame may spend learning, in milliseconds. Slow devices fall behind in huge mazes, but the page stays responsive. */
+const BUDGET = 7;
 const GAP = 0.09;
 
 interface Props {
@@ -16,6 +18,8 @@ interface Props {
   limit: number;
   /** Cells per side. Changing it starts over. */
   size?: number;
+  /** A drawn maze, used in place of the usual one. Changing it starts over. */
+  custom?: Maze;
   /** Use the two-route mazes, where each route kills half the agents. */
   traps?: boolean;
   /** Let each agent set its own openness. */
@@ -27,7 +31,7 @@ interface Props {
 }
 
 /** Eight agents, each in its own copy of the maze. Cells fill in as an agent learns they lead to the exit. */
-export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, traps = false, adaptive = false, bars = false, restartKey, onEpisode }: Props) {
+export default function Mazes({ openness, running, label, limit, size = DEFAULT_SIZE, custom, traps = false, adaptive = false, bars = false, restartKey, onEpisode }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const population = useRef<Population | null>(null);
   const [solved, setSolved] = useState(0);
@@ -94,10 +98,10 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
   };
 
   useEffect(() => {
-    population.current = new Population(openness, Math.random, { size, traps, adaptive });
+    population.current = new Population(openness, Math.random, { size, traps, adaptive, custom });
     report();
     draw();
-  }, [restartKey, size, traps, adaptive]);
+  }, [restartKey, size, traps, adaptive, custom]);
   useEffect(() => {
     population.current!.openness = openness;
   }, [openness]);
@@ -108,7 +112,12 @@ export default function Mazes({ openness, running, label, limit, size = DEFAULT_
     (dt) => {
       const p = population.current!;
       let ended = false;
-      for (let i = 0; i < (TICKS_PER_SECOND * (p.maxSteps / STEPS) * dt) / 1000 && p.history.length < limit; i++) ended = p.tick() || ended;
+      const until = performance.now() + BUDGET;
+      const ticks = (TICKS_PER_SECOND * (p.maxSteps / STEPS) * dt) / 1000;
+      for (let i = 0; i < ticks && p.history.length < limit; i++) {
+        ended = p.tick() || ended;
+        if (i % 64 === 63 && performance.now() > until) break;
+      }
       if (ended) report();
       draw();
     },

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Annealer, compactness, efficiencyGap, mulberry32, POPULATION_TOLERANCE } from '../src/live/annealer.ts';
 import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
-import { maze, Population, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
+import { drawn, maze, Population, randomMaze, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
 import { blocked, castRay, Game, isWall, SPRITES } from '../src/dooom/engine.ts';
 import { DISTRICTS, plans, SIZE, voters } from '../src/redistricting.ts';
 
@@ -96,6 +96,25 @@ test('sharing beats learning alone in the biggest maze', () => {
   };
   assert.ok(late(0) < 0.2);
   assert.ok(late(0.5) > 0.8);
+});
+
+test('sharing beats learning alone in random mazes from the builder', () => {
+  const custom = randomMaze(15, mulberry32(11));
+  assert.ok(custom.route > 0);
+  const late = (openness: number) => {
+    const p = new Population(openness, mulberry32(201), { custom });
+    while (p.history.length < 600) p.tick();
+    return p.history.slice(-20).reduce((a, b) => a + b) / 20;
+  };
+  assert.ok(late(0) < 0.2);
+  assert.ok(late(0.5) > 0.8);
+});
+
+test('the builder can tell when a drawn maze has no way out', () => {
+  const walls = Array<boolean>(81).fill(false);
+  assert.equal(drawn(9, walls).route, 16);
+  for (let c = 0; c < 9; c++) walls[4 * 9 + c] = true;
+  assert.equal(drawn(9, walls).route, -1);
 });
 
 test('each trap leaves one way out for its agents', () => {

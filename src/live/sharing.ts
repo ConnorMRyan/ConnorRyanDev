@@ -7,7 +7,7 @@ import { mulberry32 } from './annealer.ts';
 const MOVES = [[-1, 0], [0, 1], [1, 0], [0, -1]];
 
 /** The sizes on offer, in cells per side. Odd, so walls and corridors alternate. */
-export const SIZES = [5, 7, 9, 11, 13, 15, 17, 19, 21];
+export const SIZES = [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31];
 export const DEFAULT_SIZE = 9;
 /** Steps from start to exit in the 9 by 9 maze. */
 export const ROUTE = 24;
@@ -24,7 +24,7 @@ export interface Maze {
 const ORIGINAL = '...#......#.#.###..#...#....#####.#....#...#.##.#.###....#.#....###.#.##.....#...';
 
 /** Carves corridors by walking at random and backtracking, so there is one route between any two cells. */
-function carve(size: number, random: () => number, branching = 0): boolean[] {
+export function carve(size: number, random: () => number, branching = 0): boolean[] {
   const walls = Array<boolean>(size * size).fill(true);
   walls[0] = false;
   const trail = [0];
@@ -62,10 +62,18 @@ function routeLength(size: number, walls: boolean[]): number {
 const measured = (size: number, walls: boolean[]): Maze => ({ size, walls, route: routeLength(size, walls), traps: [] });
 
 /** Random mazes vary a lot, so take the one whose route best fits its size. That keeps bigger ones harder. */
-function chosen(size: number): Maze {
+function closest(size: number, options: Maze[]): Maze {
   const wanted = (size * ROUTE) / DEFAULT_SIZE;
-  const options = Array.from({ length: 40 }, (_, seed) => measured(size, carve(size, mulberry32(seed + 1))));
   return options.reduce((a, b) => (Math.abs(b.route - wanted) < Math.abs(a.route - wanted) ? b : a));
+}
+
+/** Good fits are rare among the biggest mazes, so these seeds were searched for ahead of time. */
+const FOUND: Record<number, number> = { 23: 134, 25: 57, 27: 520, 29: 117, 31: 508 };
+
+function chosen(size: number): Maze {
+  if (size in FOUND) return measured(size, carve(size, mulberry32(FOUND[size])));
+  const options = Array.from({ length: 40 }, (_, seed) => measured(size, carve(size, mulberry32(seed + 1))));
+  return closest(size, options);
 }
 
 const made = new Map<number, Maze>();
@@ -90,6 +98,11 @@ const FORKED: Record<number, { seed: number; opening: number; traps: number[] }>
   17: { seed: 22, opening: 145, traps: [84, 212] },
   19: { seed: 21, opening: 299, traps: [181, 349] },
   21: { seed: 52, opening: 335, traps: [132, 260] },
+  23: { seed: 243, opening: 47, traps: [43, 509] },
+  25: { seed: 330, opening: 287, traps: [417, 435] },
+  27: { seed: 327, opening: 475, traps: [211, 601] },
+  29: { seed: 372, opening: 471, traps: [19, 445] },
+  31: { seed: 375, opening: 433, traps: [295, 751] },
 };
 export const TRAP_SIZES = SIZES.filter((size) => size in FORKED);
 
@@ -108,6 +121,14 @@ export function trapMaze(size: number): Maze {
   return m;
 }
 
+/** A maze someone drew. Its route is -1 if the walls shut off the exit. */
+export const drawn = (size: number, walls: boolean[]): Maze => measured(size, walls);
+
+/** A new random maze about as hard as the usual one for its size. */
+export function randomMaze(size: number, random: () => number = Math.random): Maze {
+  return closest(size, Array.from({ length: 20 }, () => measured(size, carve(size, random, 0.1))));
+}
+
 export const AGENTS = 8;
 /**
  * Rounds get longer with the square of the route, from 120 steps at 9 by 9. Chosen by trying several rules: with
@@ -116,7 +137,18 @@ export const AGENTS = 8;
 const STEPS = 120;
 /** Traps cut rounds short, so those mazes allow longer ones. */
 const TRAP_PATIENCE = 1.7;
-const stepLimit = (m: Maze) => Math.round(STEPS * (m.route / ROUTE) ** 2 * (m.traps.length ? TRAP_PATIENCE : 1));
+/** The biggest mazes have so many dead ends that even sharing agents need longer. */
+const HUGE_PATIENCE = 1.5;
+const stepLimit = (m: Maze) =>
+  Math.round(STEPS * (m.route / ROUTE) ** 2 * (m.traps.length ? TRAP_PATIENCE : 1) * (m.size > 21 ? HUGE_PATIENCE : 1));
+/**
+ * Drawn mazes can be wide open, where a short route is still hard to find, or wind so much that rounds would drag on.
+ * Random ones are less carefully picked than the usual ones, so the limit also grows a little with size.
+ */
+const drawnStepLimit = (m: Maze) => {
+  const byRoute = STEPS * (m.route / ROUTE) ** 2 * (1 + Math.max(0, m.size - DEFAULT_SIZE) / 22);
+  return Math.round(Math.min(Math.max(byRoute, 1.5 * m.size ** 2), 6000));
+};
 const LEARNING_RATE = 0.5;
 const DISCOUNT = 0.97;
 const EXPLORE = 0.15;
@@ -150,6 +182,8 @@ interface Options {
   traps?: boolean;
   /** Each agent sets its own openness, starting fully open. */
   adaptive?: boolean;
+  /** A drawn maze to use in place of the usual one for the size. */
+  custom?: Maze;
 }
 
 export class Population {
@@ -174,12 +208,13 @@ export class Population {
   readonly maxSteps: number;
 
   constructor(openness: number, random: () => number = Math.random, options: Options = {}) {
-    const { size = DEFAULT_SIZE, traps = false, adaptive = false } = options;
+    const { traps = false, adaptive = false, custom } = options;
+    const size = custom?.size ?? options.size ?? DEFAULT_SIZE;
     const cells = size * size;
-    this.maze = traps ? trapMaze(size) : maze(size);
+    this.maze = custom ?? (traps ? trapMaze(size) : maze(size));
     this.q = Array.from({ length: AGENTS }, () => new Float64Array(cells * 4));
     this.goal = cells - 1;
-    this.maxSteps = stepLimit(this.maze);
+    this.maxSteps = custom ? drawnStepLimit(custom) : stepLimit(this.maze);
     this.adaptive = adaptive;
     this.open = Array<number>(AGENTS).fill(adaptive ? 1 : openness);
     this.random = random;
