@@ -13,7 +13,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <a href="/" className="name">Connor Ryan</a>
         <nav aria-label="Main">
           <a href="/#research">Research</a>
-          <a href="/#projects" className="wide-only">Projects</a>
+          <a href="/#projects">Projects</a>
           <a href="/notes/">Notes</a>
           <a href="/readme/">How I work</a>
           <a href="/resume/">Resume</a>

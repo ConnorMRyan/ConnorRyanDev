@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NOTES } from '../Notes';
+import { NOTES, NoteDate } from '../Notes';
 
 interface Props {
   path: (typeof NOTES)[number]['path'];
@@ -17,6 +17,7 @@ export default function Note({ path, lead, figure, children }: Props) {
       <header>
         <h1>{NOTES[here].title}</h1>
         <p>{lead}</p>
+        <NoteDate date={NOTES[here].date} />
       </header>
       <div className="note-figure">{figure}</div>
       <div className="note-body">{children}</div>

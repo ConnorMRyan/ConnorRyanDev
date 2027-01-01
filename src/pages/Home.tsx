@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import LiveMap from '../components/LiveMap';
 import Projects from '../components/Projects';
 import Research from '../components/Research';
 import KilnrunReplay from '../components/KilnrunReplay';
 import { EMAIL, GITHUB, LINKEDIN } from '../components/Layout';
-import { NOTES } from './Notes';
+import { NOTES, NoteDate } from './Notes';
 import { QUOTE } from './Readme';
 
 const featuredNotePaths = ['/notes/finish-line/', '/notes/benchmark/'];
@@ -47,6 +48,7 @@ const more: { name: string; text: string; tech: string; group: 'research' | 'too
 ];
 
 export default function Home() {
+  const [showMore, setShowMore] = useState(false);
   return (
     <>
       <section className="opening">
@@ -99,6 +101,7 @@ export default function Home() {
             <li key={n.path}>
               <p className="note-category">{n.path === '/notes/finish-line/' ? 'Reinforcement learning' : 'Optimization'}</p>
               <h3><a href={n.path}>{n.title}</a></h3>
+              <NoteDate date={n.date} />
               <p>{n.text}</p>
             </li>
           ))}
@@ -119,6 +122,7 @@ export default function Home() {
           {NOTES.filter((n) => !featuredNotePaths.includes(n.path)).map((n) => (
             <li key={n.path}>
               <h3><a href={n.path}>{n.title}</a></h3>
+              <NoteDate date={n.date} />
               <p>{n.text}</p>
             </li>
           ))}
@@ -133,7 +137,11 @@ export default function Home() {
           </div>
           <p>Side experiments, prototypes, and small tools worth keeping around.</p>
         </div>
-        <div className="other-groups">
+        {/* Phones start with the list folded. Wider screens always show it and hide the button. */}
+        <button className="unfold" aria-expanded={showMore} aria-controls="other-groups" onClick={() => setShowMore(!showMore)}>
+          {showMore ? 'Hide these projects' : `Show ${more.length} more projects`}
+        </button>
+        <div className={showMore ? 'other-groups' : 'other-groups folded'} id="other-groups">
           {([
             ['research', 'Research & prototypes'],
             ['tools', 'Tools & game experiments'],

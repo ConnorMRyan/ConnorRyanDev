@@ -410,7 +410,7 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
   .wide-only { display: none !important; }
   /* Name and dark mode button on the first row, links on the second. */
   .bar { position: relative; }
-  .bar nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
+  .bar nav { width: 100%; justify-content: space-between; gap: 8px; font-size: clamp(0.78rem, 3.9vw, 0.95rem); }
   .bar .theme { position: absolute; top: 8px; right: var(--gutter); height: 44px; }
   .axioms, .readme-lists, .double-stuf { grid-template-columns: minmax(0, 1fr); }
   .notes li, .resume header, .resume .entry, .resume dl div { grid-template-columns: minmax(0, 1fr); }
@@ -731,4 +731,18 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 @media (max-width: 360px) {
   .kilnrun-human-controls { grid-template-columns: 1fr; }
   .kilnrun-human-actions { grid-column: auto; }
+}
+
+.note-date { display: block; font-size: 0.95rem; opacity: 0.85; margin: 6px 0; }
+.note-page header .note-date { margin: 14px 0 0; opacity: 1; }
+.unfold { display: none; }
+
+/* Phones: a shorter home page. */
+@media (max-width: 600px) {
+  .unfold { display: block; width: 100%; margin-top: 20px; }
+  .other-groups.folded { display: none; }
+  .past-notes li p { display: none; }
+  .threes .tile > canvas, .threes .sushi { height: 190px; }
+  .threes .sushi .sprite { height: 84px; }
+  .threes .tile .mazes { height: 46vw; }
 }
