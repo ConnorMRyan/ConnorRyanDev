@@ -51,7 +51,7 @@ export default function Research() {
       </div>
       <p className="next-step">
         <b>Next experiment:</b> compare independent PPO with fixed and adaptive experience sharing on matched training budgets,
-        using unseen levels and several training seeds. Whether learned openness wins is still an open question.
+        using unseen levels and several training seeds. In a first test in small mazes, learned openness beat fixed settings only when a bad agent turned up late.
       </p>
     </section>
   );
