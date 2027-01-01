@@ -605,8 +605,6 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
   .kilnrun-human-actions { grid-column: auto; }
 }
 
-.note-date { display: block; font-size: 0.95rem; opacity: 0.85; margin: 6px 0; }
-.note-page header .note-date { margin: 14px 0 0; opacity: 1; }
 .unfold { display: none; }
 
 /* Phones: a shorter home page. */
