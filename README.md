@@ -11,7 +11,7 @@ dependencies are React and a font.
 | [DOOOM](https://connorryan.dev/dooom/) | A raycasting shooter that writes its own pixels | `src/dooom/` |
 | [BluePrints](https://connorryan.dev/blueprints/) | A viewer for geometry extracted from a PDF, with snapping and measuring | `src/components/Plan.tsx` |
 | [ZetaStar](https://connorryan.dev/zetastar/) | A StarCraft II game replayed from its replay file | `src/components/Battle.tsx` |
-| [NigiriMon](https://connorryan.dev/nigirimon/) | A turn-based battle engine, checked against the Java original | `src/nigirimon/` |
+| [PokeMaven and NigiriMon](https://connorryan.dev/nigirimon/) | A Java battle engine, and its TypeScript port to play in the browser | `src/nigirimon/` |
 
 ## Run it
 

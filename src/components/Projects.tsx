@@ -63,12 +63,12 @@ const dooom: Project = {
   tech: 'Python and pygame, ported to TypeScript',
   demo: (motion) => <Attract playing={motion} />,
 };
-const nigiriMon: Project = {
-  name: 'NigiriMon',
+const pokeMaven: Project = {
+  name: 'PokeMaven',
   path: '/nigirimon/',
   color: 'yellow',
-  text: 'Build a team of sushi creatures and battle a rival that weighs every move. It’s a browser port of the battle simulator I started in Java in 2020, and an automated parity suite checks its damage against the original across 300 recorded attacks.',
-  tech: 'Java, TypeScript, React',
+  text: 'A turn-based battle engine in Java that I started in 2020. It loads creatures from a live API, settles who moves first and saves battles mid-fight. Play it as NigiriMon, a TypeScript port with sushi creatures that matches the Java on all 300 recorded attacks.',
+  tech: 'Java, Maven, JUnit, TypeScript',
   demo: () => (
     <div className="sushi" aria-hidden="true">
       {['wasabuff', 'sakeshi', 'ebiblade', 'tamagolem'].map((id) => <Sprite key={id} id={id} />)}
@@ -99,7 +99,7 @@ export default function Projects() {
       </div>
       <div className="threes">{[coffeeShop, nadir, zetaStar].map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
       <div className="work-head"><h2>Tools and games</h2></div>
-      <div className="threes">{[bluePrints, dooom, nigiriMon].map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
+      <div className="threes">{[bluePrints, dooom, pokeMaven].map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
     </section>
   );
 }
