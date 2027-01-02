@@ -1,281 +1,287 @@
-import type { Frame, Replay } from './kilnrunReplay.ts';
+import type { Frame, Room } from './kilnrunReplay.ts';
 
-export type KilnrunInput = { moveX: number; moveY: number; shootX: number; shootY: number };
-type Phase = 'playing' | 'clear' | 'death' | 'timeout';
-type Point = [number, number];
-type Enemy = Frame['enemies'][number];
+/** One of nine moves (0 is standing still) and five ways to shoot (0 is holding fire), numbered as in Kilnrun. */
+export type KilnrunInput = { move: number; shoot: number };
+export type Phase = 'playing' | 'clear' | 'death' | 'timeout';
+type Enemy = { id: number; kind: number; x: number; y: number; vx: number; vy: number; hp: number; r: number; wait: number; drawn: Point };
 type Projectile = { x: number; y: number; vx: number; vy: number; life: number };
+type Point = [number, number];
 
-const PLAYER_RADIUS = 0.28;
-const PROJECTILE_RADIUS = 0.10;
-const FPS = 60;
-const TICK_MS = 1000 / FPS;
-const LIMIT = FPS * 60;
-const DEAD_ZONE = 0.1;
-/** Room an enemy leaves between itself and a corner when it picks a straight line. */
-const CLEARANCE = 0.03;
-/** How much of the way an enemy gets to its new speed and direction each tick. */
-const EASE = 0.2;
-/** Enemies already touching the player slow down between these distances and stop, instead of shuffling over the same spot. */
-const SLOW = 0.6, STOP = 0.2;
-const clampInput = (n: number) => Number.isFinite(n) ? Math.max(-1, Math.min(1, n)) : 0;
-const distance = (x: number, y: number, a: number, b: number) => Math.hypot(x - a, y - b);
+export const WIDTH = 15, HEIGHT = 9, TPS = 60;
+export const CHASER = 0, TURRET = 1, CHARGER = 2;
+const TICK_MS = 1000 / TPS;
+const LIMIT = TPS * 60;
+const PLAYER_RADIUS = .33;
+const HP = [3, 4, 4], RADIUS = [.33, .38, .38];
+const D = Math.SQRT1_2;
+/**
+ * How much of the way a drawn enemy gets to its real place each tick. Kilnrun's enemies steer tile by
+ * tile and can turn on the spot, which looks like a twitch at 60 frames a second, so the drawing
+ * follows them closely instead of copying every flick. The rules only ever use the real place.
+ */
+const FOLLOW = .25, FOLLOW_DASH = .45;
+const MOVE: Point[] = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-D, -D], [D, -D], [-D, D], [D, D]];
 
 /**
- * An independently written, simplified playable interpretation of the
- * recorded room. The replay supplies the initial map and actors only.
- * This browser game does not implement the Kilnrun benchmark protocol.
+ * Kilnrun keeps its state in 32-bit floats and does some of its sums in 64 bits. Rounding in the same
+ * places is what lets this version stay equal to the Python one to the last bit.
+ */
+const f = Math.fround;
+const gap2 = (ax: number, ay: number, bx: number, by: number) => {
+  const dx = f(ax - bx), dy = f(ay - by);
+  return f(f(dx * dx) + f(dy * dy));
+};
+
+/** Which of the nine moves a pair of directions stands for. */
+export const moveIndex = (x: number, y: number) => x && y ? 5 + (y > 0 ? 2 : 0) + (x > 0 ? 1 : 0) : y ? (y < 0 ? 1 : 2) : x ? (x < 0 ? 3 : 4) : 0;
+
+/** A recorded run stores one character for every four ticks: move * 5 + shoot. */
+export function recordedInput(actions: string, tick: number): KilnrunInput {
+  const code = actions.charCodeAt(Math.floor(tick / 4)) - 48;
+  return { move: Math.floor(code / 5), shoot: code % 5 };
+}
+
+/**
+ * The rules of Kilnrun's Basic-Clear-v1, ported from Python. Nothing in a fight is random, so the
+ * same room and the same actions always give the same run as the real game. The tests check that
+ * tick by tick.
  */
 export class KilnrunGame {
   phase: Phase = 'playing';
-  private readonly width: number;
-  private readonly height: number;
-  private readonly solid: Uint8Array;
-  private readonly player: Frame['player'];
+  tick = 0;
+  readonly room: Room;
+  private readonly solid = new Uint8Array(WIDTH * HEIGHT);
+  private dist = new Int16Array(WIDTH * HEIGHT);
+  private playerTile = -1;
+  private player = { x: 7.5, y: 4.5, vx: 0, vy: 0, hp: 6, safe: 0, cool: 0 };
+  private wake = 30;
   private enemies: Enemy[];
   private shots: Projectile[] = [];
   private bullets: Projectile[] = [];
-  private tick = 0;
   private accumulator = 0;
   /** Where everything was one tick ago, for drawing between ticks. */
   private before = new Map<object, Point>();
-  private velocities = new WeakMap<Enemy, Point>();
-  private cooldown = 0;
 
-  /** Start fresh, or take over a recorded frame. The recording contains
-   * projectile positions but not their velocities or firing timers, so these
-   * transient systems intentionally reset on takeover.
-   */
-  constructor(replay: Replay, startFrame?: Frame) {
-    const initial = startFrame ?? replay.runs[0].frames[0];
-    this.width = replay.width;
-    this.height = replay.height;
-    this.solid = new Uint8Array(this.width * this.height);
-    for (const [x, y] of replay.blocks) this.solid[y * this.width + x] = 1;
-    this.tick = initial.tick;
-    this.player = [...initial.player];
-    this.enemies = initial.enemies.map(enemy => [...enemy]);
-    if (this.player[2] === 0) this.phase = 'death';
-    else if (this.enemies.length === 0) this.phase = 'clear';
-    else if (this.tick >= LIMIT) this.phase = 'timeout';
+  constructor(room: Room) {
+    this.room = room;
+    for (const [x, y] of room.blocks) this.solid[y * WIDTH + x] = 1;
+    this.enemies = room.enemies.map(([x, y, kind, wait], id) => ({ id, kind, x, y, vx: 0, vy: 0, hp: HP[kind], r: f(RADIUS[kind]), wait, drawn: [x, y] }));
   }
 
-  /** Snapshot arrays are independent, so rendering cannot mutate the game. */
-  get frame(): Frame {
-    return {
-      tick: this.tick,
-      player: [...this.player],
-      enemies: this.enemies.map(enemy => [...enemy]),
-      shots: this.shots.map(p => [p.x, p.y]),
-      bullets: this.bullets.map(p => [p.x, p.y]),
-    };
+  /** An independent copy that carries on from exactly this moment. */
+  clone(): KilnrunGame {
+    const copy = new KilnrunGame(this.room);
+    copy.phase = this.phase;
+    copy.tick = this.tick;
+    copy.dist = this.dist.slice();
+    copy.playerTile = this.playerTile;
+    copy.player = { ...this.player };
+    copy.wake = this.wake;
+    copy.enemies = this.enemies.map((e) => ({ ...e, drawn: [...e.drawn] }));
+    copy.shots = this.shots.map((p) => ({ ...p }));
+    copy.bullets = this.bullets.map((p) => ({ ...p }));
+    return copy;
   }
 
-  /**
-   * The frame to draw. Screens rarely refresh exactly once per tick, so this
-   * places everything between the last two ticks instead of letting it stutter.
-   */
-  get view(): Frame {
-    const t = this.phase === 'playing' ? Math.min(1, this.accumulator / TICK_MS) : 1;
-    const at = (body: object, x: number, y: number): Point => {
+  /** What to draw, `t` of the way from the tick before to this one. */
+  view(t = this.phase === 'playing' ? Math.min(1, this.accumulator / TICK_MS) : 1): Frame {
+    const between = (body: object, x: number, y: number): Point => {
       const [px, py] = this.before.get(body) ?? [x, y];
       return [px + (x - px) * t, py + (y - py) * t];
     };
-    const [x, y, ...player] = this.player;
+    const at = (body: { x: number; y: number }) => between(body, body.x, body.y);
+    const { hp, safe } = this.player;
     return {
       tick: this.tick,
-      player: [...at(this.player, x, y), ...player],
-      enemies: this.enemies.map(enemy => {
-        const [ex, ey, ...rest] = enemy;
-        return [...at(enemy, ex, ey), ...rest];
-      }),
-      shots: this.shots.map(p => at(p, p.x, p.y)),
-      bullets: this.bullets.map(p => at(p, p.x, p.y)),
+      player: [...at(this.player), hp, safe],
+      enemies: this.enemies.map((e) => ({ id: e.id, kind: e.kind, at: between(e, ...e.drawn), r: e.r, dash: e.kind === CHARGER ? [Math.sign(e.vx), Math.sign(e.vy)] : [0, 0] })),
+      shots: this.shots.map(at),
+      bullets: this.bullets.map(at),
     };
   }
 
-  private blocked(x: number, y: number, radius: number): boolean {
-    if (x - radius < 0 || y - radius < 0 || x + radius > this.width || y + radius > this.height) return true;
-    for (let row = Math.floor(y - radius); row <= Math.min(this.height - 1, Math.floor(y + radius)); row++) {
-      for (let col = Math.floor(x - radius); col <= Math.min(this.width - 1, Math.floor(x + radius)); col++) {
-        if (!this.solid[row * this.width + col]) continue;
-        const nearX = Math.max(col, Math.min(col + 1, x));
-        const nearY = Math.max(row, Math.min(row + 1, y));
-        if (distance(x, y, nearX, nearY) < radius) return true;
+  /** Everything that moves, in the order the Python exporter hashes it. */
+  snapshot(): Float32Array {
+    const p = this.player;
+    return Float32Array.from([
+      p.x, p.y, p.vx, p.vy, p.hp, p.safe, p.cool,
+      ...this.enemies.flatMap((e) => [e.id, e.x, e.y, e.vx, e.vy, e.hp, e.wait]),
+      ...[...this.shots, ...this.bullets].flatMap((b) => [b.x, b.y, b.vx, b.vy, b.life]),
+    ]);
+  }
+
+  /** A body is treated as a square here, as in Kilnrun. The edges arrive already rounded. */
+  private hits(left: number, top: number, right: number, bottom: number): boolean {
+    for (let y = Math.trunc(top); y <= Math.min(Math.trunc(bottom), HEIGHT - 1); y++) {
+      for (let x = Math.trunc(left); x <= Math.min(Math.trunc(right), WIDTH - 1); x++) {
+        if (this.solid[y * WIDTH + x]) return true;
       }
     }
     return false;
   }
 
-  private move(x: number, y: number, dx: number, dy: number, radius: number): Point {
-    if (!this.blocked(x + dx, y, radius)) x += dx;
-    if (!this.blocked(x, y + dy, radius)) y += dy;
-    return [x, y];
+  private blocked(x: number, y: number, r: number): boolean {
+    return x < r || y < r || x > WIDTH - r || y > HEIGHT - r || this.hits(x - r, y - r, x + r, y + r);
   }
 
-  private tile(x: number, y: number): number {
-    return Math.min(this.height - 1, Math.max(0, Math.floor(y))) * this.width
-      + Math.min(this.width - 1, Math.max(0, Math.floor(x)));
+  /** Enemies keep their radius as a 32-bit number, so their edges round differently. */
+  private blockedEnemy(x: number, y: number, r: number): boolean {
+    return x < r || y < r || x > WIDTH - r || y > HEIGHT - r || this.hits(f(x - r), f(y - r), f(x + r), f(y + r));
   }
 
-  private neighbours(cell: number): number[] {
-    const row = Math.floor(cell / this.width), col = cell % this.width;
-    const n: number[] = [];
-    if (col > 0) n.push(cell - 1);
-    if (col + 1 < this.width) n.push(cell + 1);
-    if (row > 0) n.push(cell - this.width);
-    if (row + 1 < this.height) n.push(cell + this.width);
-    return n.filter(i => !this.solid[i]);
-  }
-
-  private flow(): Int16Array {
-    const d = new Int16Array(this.width * this.height).fill(-1);
-    const start = this.tile(this.player[0], this.player[1]);
+  /** Steps to the player from every tile. */
+  private flood(start: number): void {
+    this.dist.fill(999);
+    this.dist[start] = 0;
     const queue = [start];
-    d[start] = 0;
-    for (let head = 0; head < queue.length; head++) {
-      const cell = queue[head];
-      for (const n of this.neighbours(cell)) {
-        if (d[n] >= 0) continue;
-        d[n] = d[cell] + 1;
-        queue.push(n);
+    for (const cell of queue) {
+      const x = cell % WIDTH;
+      for (const next of [cell - WIDTH, cell + WIDTH, x > 0 ? cell - 1 : -1, x < WIDTH - 1 ? cell + 1 : -1]) {
+        if (next < 0 || next >= WIDTH * HEIGHT || this.solid[next] || this.dist[next] !== 999) continue;
+        this.dist[next] = this.dist[cell] + 1;
+        queue.push(next);
       }
     }
-    return d;
   }
 
-  /** True when a body of this radius can slide straight from one point to the other. */
-  private clear(x: number, y: number, tx: number, ty: number, radius: number): boolean {
-    const steps = Math.ceil(distance(x, y, tx, ty) / .05);
-    for (let i = 1; i <= steps; i++) {
-      if (this.blocked(x + (tx - x) * i / steps, y + (ty - y) * i / steps, radius)) return false;
-    }
-    return true;
+  /** Moves an enemy one axis at a time. True if something stopped it. */
+  private slide(e: Enemy): boolean {
+    const x = f(e.x + e.vx), y = f(e.y + e.vy);
+    let hit = false;
+    if (this.blockedEnemy(x, e.y, e.r)) hit = true; else e.x = x;
+    if (this.blockedEnemy(e.x, y, e.r)) hit = true; else e.y = y;
+    return hit;
   }
 
-  /**
-   * Head straight for the player when nothing is in the way. Otherwise follow
-   * the shortest route, aiming at the farthest tile on it that can be reached
-   * in a straight line. Steering tile by tile made enemies twitch back to the
-   * middle of a tile every time the player crossed into another one.
-   */
-  private target(enemy: Enemy, flow: Int16Array): Point {
-    const [x, y, , , radius] = enemy;
-    const player: Point = [this.player[0], this.player[1]];
-    const start = this.tile(x, y);
-    if (flow[start] <= 0) return player;
-    const centre = (c: number): Point => [c % this.width + .5, Math.floor(c / this.width) + .5];
-    // An enemy already closer to a corner than it would like still moves on, rather than backing away first.
-    for (const reach of [radius + CLEARANCE, radius]) {
-      if (this.clear(x, y, ...player, reach)) return player;
-      let aim: Point | undefined;
-      for (let cell = start; flow[cell] > 0;) {
-        cell = this.neighbours(cell).find(n => flow[n] === flow[cell] - 1)!;
-        const next = centre(cell);
-        if (!this.clear(x, y, ...next, reach)) break;
-        aim = next;
+  /** One step along the shortest way to the player, tile by tile, and straight at them from the next tile. */
+  private chase(e: Enemy, speed: number): void {
+    const tx = Math.trunc(e.x), ty = Math.trunc(e.y);
+    let gx = this.player.x, gy = this.player.y, best = this.dist[ty * WIDTH + tx];
+    if (best > 1) {
+      for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+        const nx = tx + dx, ny = ty + dy;
+        if (nx < 0 || nx >= WIDTH || ny < 0 || ny >= HEIGHT || this.dist[ny * WIDTH + nx] >= best) continue;
+        best = this.dist[ny * WIDTH + nx];
+        gx = nx + .5;
+        gy = ny + .5;
       }
-      if (aim) return aim;
     }
-    return centre(start);
+    const dx = gx - e.x, dy = gy - e.y;
+    const length = Math.max(1e-6, Math.sqrt(dx * dx + dy * dy));
+    e.vx = f(speed * dx / length);
+    e.vy = f(speed * dy / length);
+    this.slide(e);
   }
 
-  /** Ease an enemy toward a velocity, so a new route or a charge bends its path instead of snapping it. */
-  private ease(enemy: Enemy, vx: number, vy: number): Point {
-    const [ox, oy] = this.velocities.get(enemy) ?? [0, 0];
-    const velocity: Point = [ox + (vx - ox) * EASE, oy + (vy - oy) * EASE];
-    this.velocities.set(enemy, velocity);
-    return velocity;
-  }
-
-  private fire(x: number, y: number, dx: number, dy: number, speed: number): Projectile {
-    const scale = speed / Math.hypot(dx, dy);
-    return { x, y, vx: dx * scale, vy: dy * scale, life: 80 };
-  }
-
-  private hurt(): void {
-    if (this.player[4] > 0) return;
-    this.player[2] = Math.max(0, this.player[2] - 1);
-    this.player[4] = 55;
-  }
-
-  private updateProjectiles(projectiles: Projectile[], hostile: boolean): Projectile[] {
-    return projectiles.filter(p => {
-      if (--p.life <= 0) return false;
-      p.x += p.vx;
-      p.y += p.vy;
-      if (this.blocked(p.x, p.y, PROJECTILE_RADIUS)) return false;
-      if (hostile) {
-        if (distance(p.x, p.y, this.player[0], this.player[1]) < PLAYER_RADIUS + PROJECTILE_RADIUS) {
-          this.hurt();
-          return false;
-        }
-      } else {
-        const hit = this.enemies.find(e => e[3] > 0 && distance(p.x, p.y, e[0], e[1]) < e[4] + PROJECTILE_RADIUS);
-        if (hit) {
-          hit[3] = Math.max(0, hit[3] - 1);
-          return false;
-        }
+  private think(e: Enemy): void {
+    e.wait--;
+    const dx = f(this.player.x - e.x), dy = f(this.player.y - e.y);
+    if (e.kind === CHASER) this.chase(e, .045);
+    else if (e.kind === TURRET) {
+      if (e.wait > 0) return;
+      const length = Math.max(1e-6, f(Math.sqrt(f(f(dx * dx) + f(dy * dy)))));
+      this.bullets.push({ x: e.x, y: e.y, vx: f(.075 * (dx / length)), vy: f(.075 * (dy / length)), life: 150 });
+      e.wait = 80;
+    } else if (e.vx || e.vy) {
+      // A charger in full dash only stops when it runs into something.
+      if (this.slide(e)) {
+        e.vx = e.vy = 0;
+        e.wait = 50;
       }
-      return true;
-    });
+    } else if (e.wait <= 0) {
+      if (Math.abs(dy) < .5) e.vx = f(.13 * Math.sign(dx));
+      else if (Math.abs(dx) < .5) e.vy = f(.13 * Math.sign(dy));
+      else {
+        this.chase(e, .02);
+        e.vx = e.vy = 0;
+      }
+    }
   }
 
-  private fixedStep(input: KilnrunInput): void {
-    this.tick++;
+  /** Moves projectiles and drops the ones that are spent, filling gaps from the end as Kilnrun does. */
+  private fly(list: Projectile[], spent: (p: Projectile) => boolean): void {
+    for (let i = 0; i < list.length;) {
+      if (!spent(list[i])) {
+        i++;
+        continue;
+      }
+      const last = list.pop()!;
+      if (i < list.length) list[i] = last;
+    }
+  }
+
+  /** Advance one tick, a sixtieth of a second. */
+  advance({ move, shoot }: KilnrunInput): void {
+    if (this.phase !== 'playing') return;
+    const p = this.player;
     this.before.clear();
-    for (const body of [this.player, ...this.enemies]) this.before.set(body, [body[0], body[1]]);
-    for (const p of [...this.shots, ...this.bullets]) this.before.set(p, [p.x, p.y]);
-    if (this.cooldown > 0) this.cooldown--;
-    if (this.player[4] > 0) this.player[4]--;
+    for (const e of this.enemies) this.before.set(e, [...e.drawn]);
+    for (const body of [p, ...this.shots, ...this.bullets]) this.before.set(body, [body.x, body.y]);
+    this.tick++;
+    if (p.safe > 0) p.safe--;
+    if (p.cool > 0) p.cool--;
+    if (this.wake > 0) this.wake--;
 
-    const mx = clampInput(input.moveX), my = clampInput(input.moveY);
-    const scale = 0.075 / Math.max(1, Math.hypot(mx, my));
-    [this.player[0], this.player[1]] = this.move(this.player[0], this.player[1], mx * scale, my * scale, PLAYER_RADIUS);
-    const ax = clampInput(input.shootX), ay = clampInput(input.shootY);
-    if (this.cooldown === 0 && Math.max(Math.abs(ax), Math.abs(ay)) > DEAD_ZONE) {
-      const horizontal = Math.abs(ax) >= Math.abs(ay);
-      this.shots.push(this.fire(this.player[0], this.player[1], horizontal ? Math.sign(ax) : 0, horizontal ? 0 : Math.sign(ay), .18));
-      this.cooldown = 14;
+    p.vx = f(.7 * p.vx + .3 * f(.09) * MOVE[move][0]);
+    p.vy = f(.7 * p.vy + .3 * f(.09) * MOVE[move][1]);
+    const x = f(p.x + p.vx), y = f(p.y + p.vy);
+    if (!this.blocked(x, p.y, PLAYER_RADIUS)) p.x = x;
+    if (!this.blocked(p.x, y, PLAYER_RADIUS)) p.y = y;
+    const tile = Math.trunc(p.y) * WIDTH + Math.trunc(p.x);
+    if (tile !== this.playerTile) this.flood(this.playerTile = tile);
+
+    if (shoot > 0 && p.cool === 0) {
+      p.cool = 24;
+      this.shots.push({ x: p.x, y: p.y, vx: f(.16 * MOVE[shoot][0] + .3 * p.vx), vy: f(.16 * MOVE[shoot][1] + .3 * p.vy), life: 42 });
     }
 
-    this.shots = this.updateProjectiles(this.shots, false);
-    this.enemies = this.enemies.filter(e => e[3] > 0);
-    const flow = this.flow();
-    this.enemies.forEach((enemy, index) => {
-      const [x, y, kind, , radius] = enemy;
-      const dx = this.player[0] - x, dy = this.player[1] - y;
-      if (kind === 1) {
-        if ((this.tick + index * 13) % 85 === 0 && Math.hypot(dx, dy) > .01) {
-          this.bullets.push(this.fire(x, y, dx, dy, .12));
-        }
-      } else {
-        const [tx, ty] = this.target(enemy, flow);
-        const len = distance(tx, ty, x, y);
-        // Chargers periodically move faster; they still follow the open corridor.
-        const charge = kind === 2 && (this.tick + index * 23) % 155 < 28;
-        const near = Math.max(0, Math.min(1, (Math.hypot(dx, dy) - STOP) / (SLOW - STOP)));
-        const pace = Math.min(len, near * (charge ? .072 : kind === 2 ? .032 : .026));
-        const [vx, vy] = this.ease(enemy, len > 0 ? (tx - x) * pace / len : 0, len > 0 ? (ty - y) * pace / len : 0);
-        [enemy[0], enemy[1]] = this.move(x, y, vx, vy, radius);
-      }
-      if (distance(enemy[0], enemy[1], this.player[0], this.player[1]) < PLAYER_RADIUS + radius) this.hurt();
-    });
-    this.bullets = this.updateProjectiles(this.bullets, true);
+    let hurt = false;
+    for (const e of this.enemies) {
+      if (this.wake === 0) this.think(e);
+      const follow = e.kind === CHARGER && (e.vx || e.vy) ? FOLLOW_DASH : FOLLOW;
+      e.drawn = [e.drawn[0] + (e.x - e.drawn[0]) * follow, e.drawn[1] + (e.y - e.drawn[1]) * follow];
+      if (gap2(e.x, e.y, p.x, p.y) < (e.r + PLAYER_RADIUS - .08) ** 2) hurt = true;
+    }
 
-    if (this.player[2] === 0) this.phase = 'death';
-    else if (this.enemies.length === 0) this.phase = 'clear';
-    else if (this.tick >= LIMIT) this.phase = 'timeout';
+    this.fly(this.shots, (s) => {
+      if (--s.life <= 0) return true;
+      const nx = f(s.x + s.vx), ny = f(s.y + s.vy);
+      if (this.blocked(nx, s.y, .1) || this.blocked(s.x, ny, .1)) return true;
+      s.x = nx;
+      s.y = ny;
+      const hit = this.enemies.find((e) => e.hp > 0 && gap2(e.x, e.y, s.x, s.y) < (e.r + .16) ** 2);
+      if (hit) hit.hp--;
+      return Boolean(hit);
+    });
+    this.enemies = this.enemies.filter((e) => e.hp > 0);
+
+    this.fly(this.bullets, (b) => {
+      b.x = f(b.x + b.vx);
+      b.y = f(b.y + b.vy);
+      if (--b.life <= 0 || this.blocked(b.x, b.y, .1)) return true;
+      if (gap2(b.x, b.y, p.x, p.y) >= .1764) return false;
+      return hurt = true;
+    });
+
+    if (hurt && p.safe === 0) {
+      p.hp--;
+      p.safe = 60;
+    }
+    if (p.hp <= 0) this.phase = 'death';
+    else if (!this.enemies.length) {
+      this.bullets = [];
+      this.phase = 'clear';
+    } else if (this.tick >= LIMIT) this.phase = 'timeout';
   }
 
-  /** Advance by bounded wall-clock time, using a deterministic 60 Hz step. */
+  /** Advance by wall-clock time. */
   step(dtMs: number, input: KilnrunInput): void {
     if (this.phase !== 'playing' || !Number.isFinite(dtMs) || dtMs <= 0) return;
     this.accumulator += Math.min(dtMs, 100);
     // Epsilon avoids losing a step to the rounding of common frame durations.
     while (this.accumulator + 1e-7 >= TICK_MS && this.phase === 'playing') {
       this.accumulator = Math.max(0, this.accumulator - TICK_MS);
-      this.fixedStep(input);
+      this.advance(input);
     }
   }
 }
