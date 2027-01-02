@@ -1,82 +1,68 @@
+import { KilnrunGame, recordedInput } from './kilnrunGame.ts';
+
+export type Policy = 'bot' | 'random';
+export type Run = { outcome: 'clear' | 'death' | 'timeout'; ticks: number; actions: string; crc: number };
+export type Room = {
+  level: number;
+  blocks: [number, number][];
+  /** x, y, kind, and ticks until it first acts. */
+  enemies: [number, number, number, number][];
+  runs: Record<Policy, Run>;
+};
+export type Recording = { preset: string; sourceCommit: string; rooms: Room[] };
+
+/** What the room drawing needs. */
 export type Frame = {
   tick: number;
-  player: [number, number, number, number, number];
-  enemies: [number, number, number, number, number][];
+  /** x, y, half-hearts, and ticks of safety left after a hit. */
+  player: [number, number, number, number];
+  enemies: { id: number; kind: number; at: [number, number]; r: number; dash: [number, number] }[];
   shots: [number, number][];
   bullets: [number, number][];
 };
 
-export type ReplayRun = {
-  policy: 'bot' | 'random';
-  outcome: 'clear' | 'death' | 'timeout';
-  durationTicks: number;
-  frames: Frame[];
-};
+/** Plays a recorded run again from its actions. Going back in time starts the room over. */
+export class RunPlayer {
+  private game: KilnrunGame;
+  private readonly room: Room;
+  private readonly run: Run;
 
-export type Replay = {
-  schema: 1;
-  levelSeed: number;
-  resetSeed: number;
-  randomSeed: number;
-  sourceCommit: string;
-  width: number;
-  height: number;
-  ticksPerSecond: number;
-  sampleEveryTicks: number;
-  blocks: [number, number][];
-  runs: ReplayRun[];
-};
-
-/** Show the last recorded frame at or before this time, including a short terminal frame. */
-export function frameAtTick(run: ReplayRun, tick: number): Frame {
-  let lo = 0;
-  let hi = run.frames.length;
-  while (lo + 1 < hi) {
-    const mid = (lo + hi) >>> 1;
-    if (run.frames[mid].tick <= tick) lo = mid;
-    else hi = mid;
+  constructor(room: Room, run: Run) {
+    this.room = room;
+    this.run = run;
+    this.game = new KilnrunGame(room);
   }
-  return run.frames[lo];
-}
 
-/** An enemy covers at most about one tile between samples, so a longer jump is a different enemy. */
-const MAX_MOVE = 1.5;
-
-/**
- * Find each enemy of one sample in the next. The recording lists enemies in no
- * fixed order, so the same position in the list can be a different enemy.
- * Enemies that are gone from the next sample come back undefined.
- */
-function matchEnemies(from: Frame['enemies'], to: Frame['enemies']): (Frame['enemies'][number] | undefined)[] {
-  const pairs = from.flatMap((a, i) => to.map((b, j) => ({ i, j, gap: Math.hypot(a[0] - b[0], a[1] - b[1]) }))
-    .filter(({ j, gap }) => gap <= MAX_MOVE && a[2] === to[j][2] && a[4] === to[j][4] && to[j][3] <= a[3]));
-  pairs.sort((p, q) => p.gap - q.gap);
-  const found: (Frame['enemies'][number] | undefined)[] = from.map(() => undefined);
-  const taken = new Set<number>();
-  for (const { i, j } of pairs) {
-    if (found[i] || taken.has(j)) continue;
-    found[i] = to[j];
-    taken.add(j);
+  /** The game at the end of the tick that `tick` falls in. Copy it before changing it. */
+  at(tick: number): KilnrunGame {
+    const whole = Math.min(Math.ceil(tick), this.run.ticks);
+    if (whole < this.game.tick) this.game = new KilnrunGame(this.room);
+    while (this.game.tick < whole) this.game.advance(recordedInput(this.run.actions, this.game.tick));
+    return this.game;
   }
-  return found;
+
+  frame(tick: number): Frame {
+    const game = this.at(tick);
+    return game.view(Math.min(1, 1 - (game.tick - Math.min(tick, this.run.ticks))));
+  }
 }
 
-/** Like frameAtTick, but moves players and enemies smoothly between the recorded frames. For showing, not for taking over. */
-export function smoothFrame(run: ReplayRun, tick: number): Frame {
-  const a = frameAtTick(run, tick);
-  const b = run.frames[run.frames.indexOf(a) + 1];
-  if (!b) return a;
-  const t = Math.min((tick - a.tick) / (b.tick - a.tick), 1);
-  const glide = <T extends number[]>(from: T, to: T) => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t, ...from.slice(2)] as T;
-  const next = matchEnemies(a.enemies, b.enemies);
-  return {
-    ...a,
-    player: glide(a.player, b.player),
-    enemies: a.enemies.map((e, i) => glide(e, next[i] ?? e)),
-  };
-}
-
-export const timeLabel = (ticks: number, tps: number) => {
+export const timeLabel = (ticks: number, tps = 60) => {
   const seconds = Math.floor(ticks / tps);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 };
+
+const seconds = (ticks: number) => `${(ticks / 60).toFixed(1)} seconds`;
+
+/** How a run you started yourself compares with the scripted bot's run in the same room. */
+export function compareWithBot(bot: Run, outcome: Run['outcome'], ticks: number): string {
+  if (bot.outcome !== 'clear') {
+    return outcome === 'clear'
+      ? `You cleared it in ${seconds(ticks)}. The bot never did: it was defeated after ${seconds(bot.ticks)}.`
+      : `The bot didn’t clear this room either. It lasted ${seconds(bot.ticks)}, and you lasted ${seconds(ticks)}.`;
+  }
+  if (outcome !== 'clear') return `The bot cleared this room in ${seconds(bot.ticks)}.`;
+  const gap = Math.abs(ticks - bot.ticks);
+  if (gap < 6) return `You took ${seconds(ticks)}, neck and neck with the bot.`;
+  return `You took ${seconds(ticks)}, ${seconds(gap)} ${ticks < bot.ticks ? 'faster' : 'slower'} than the bot.`;
+}
