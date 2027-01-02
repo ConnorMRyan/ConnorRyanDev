@@ -85,13 +85,13 @@ for (let k = 0; k < DISTRICTS; k++) {
         searches and 14 wins in only one.
       </p>
       <p>
-        Better scoring isn’t enough by itself, either. When each search gets only 300 moves, as it does in the Python version, near-miss scoring
+        Better scoring isn’t enough by itself, either. When each search gets only 300 moves, as it did in the original Python version, near-miss scoring
         manages nothing but the easy 9–9 split. Reaching the extremes takes both.
       </p>
 
       <h2>Making 3 million moves cheap</h2>
       <p>
-        The Python version measures the whole map again after every move. The browser version keeps running totals, so each move
+        The original Python version measured the whole map again after every move. The browser version keeps running totals, so each move
         only updates two districts. The most expensive step is checking that a district is still in one piece, so that runs
         only after a move has passed every other test. A full search needs about 0.15 seconds of computing on the machine used
         for testing, and the page spreads it over four seconds so that you can watch it happen.

@@ -40,6 +40,8 @@ publishes to GitHub Pages.
 - `src/data/ohio.json` holds Ohio's people (2010) and presidential votes (2016) in five-kilometer squares. `scripts/ohio.py`
   makes it from the precinct data of the [Metric Geometry and Gerrymandering Group](https://github.com/mggg-states/OH-shapefiles).
   Both are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not this repo's license.
+- `src/data/neutral.json` counts blue wins in 20,000 Ohio maps drawn without looking at votes. `scripts/neutral.ts` makes
+  it in about a minute.
 - `src/data/redistricting.json` holds output from the [Epsilon_Systems](https://github.com/ConnorMRyan/Epsilon_Systems)
   simulator: voter seed 42, bisection start, 300 runs per target (seeds 42 to 341), keeping the most compact map that hit
   each target. Compactness is recomputed with the full district perimeter.
