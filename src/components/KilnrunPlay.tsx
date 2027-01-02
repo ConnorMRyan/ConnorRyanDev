@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import type { Frame, Replay } from '../live/kilnrunReplay';
-import { KilnrunGame } from '../live/kilnrunGame';
+import { compareWithBot, type Room } from '../live/kilnrunReplay';
+import { KilnrunGame, moveIndex } from '../live/kilnrunGame';
 import { useLoop } from '../live/useLoop';
 import { Hud } from './KilnrunReplay';
 import KilnrunRoom, { palette } from './KilnrunRoom';
@@ -14,18 +14,21 @@ const directions = [
   ['Up', '↑'], ['Left', '←'], ['Down', '↓'], ['Right', '→'],
 ] as const;
 
-export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
-  replay: Replay; startFrame?: Frame; origin: string; onBack: () => void;
+const shots: Held[] = ['shootUp', 'shootDown', 'shootLeft', 'shootRight'];
+
+/** `from` is a game to take over, and `origin` is who was playing it. Without them the room starts fresh. */
+export default function KilnrunPlay({ room: level, from, origin, onBack }: {
+  room: Room; from?: KilnrunGame; origin?: string; onBack: () => void;
 }) {
   const game = useRef<KilnrunGame | null>(null);
-  if (!game.current) game.current = new KilnrunGame(replay, startFrame);
+  if (!game.current) game.current = from ?? new KilnrunGame(level);
   const stage = useRef<HTMLDivElement>(null);
   const room = useRef<HTMLDivElement>(null);
   const held = useRef(new Set<Held>());
-  const [frame, setFrame] = useState(() => game.current!.frame);
+  const [frame, setFrame] = useState(() => game.current!.view());
   const [phase, setPhase] = useState(() => game.current!.phase);
   const [started, setStarted] = useState(false);
-  const [handoff, setHandoff] = useState(Boolean(startFrame));
+  const [handoff, setHandoff] = useState(Boolean(from));
   const [active, setActive] = useState(false);
   const running = active && phase === 'playing';
 
@@ -39,14 +42,14 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
     held.current.clear();
     setActive(false);
   }
-  function fresh() {
+  function fresh(start = false) {
     held.current.clear();
-    game.current = new KilnrunGame(replay);
+    game.current = new KilnrunGame(level);
     setPhase(game.current.phase);
-    setFrame(game.current.frame);
-    setStarted(false);
+    setFrame(game.current.view());
+    setStarted(start);
     setHandoff(false);
-    setActive(false);
+    setActive(start);
     stage.current?.focus({ preventScroll: true });
   }
 
@@ -65,13 +68,13 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
   useLoop(room, (dt) => {
     const on = (k: Held) => held.current.has(k) ? 1 : 0;
     const g = game.current!;
+    // The newest arrow wins when two are held, since Kilnrun fires one way at a time.
+    const aim = [...held.current].filter((k) => shots.includes(k)).at(-1);
     g.step(dt, {
-      moveX: on('moveRight') - on('moveLeft'),
-      moveY: on('moveDown') - on('moveUp'),
-      shootX: on('shootRight') - on('shootLeft'),
-      shootY: on('shootDown') - on('shootUp'),
+      move: moveIndex(on('moveRight') - on('moveLeft'), on('moveDown') - on('moveUp')),
+      shoot: aim ? shots.indexOf(aim) + 1 : 0,
     });
-    setFrame(g.view);
+    setFrame(g.view());
     if (g.phase !== 'playing') {
       held.current.clear();
       setPhase(g.phase);
@@ -87,7 +90,14 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
   function keyDown(e: KeyboardEvent<HTMLDivElement>) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Escape' || e.code === 'KeyP') {
-      if (running) { e.preventDefault(); pause(); }
+      if (phase === 'playing' && started) { e.preventDefault(); if (running) pause(); else begin(); }
+      return;
+    }
+    if (e.code === 'KeyR') { e.preventDefault(); if (!e.repeat) fresh(true); return; }
+    // A focused button handles Enter and Space itself.
+    if ((e.code === 'Enter' || e.code === 'Space') && e.target === e.currentTarget) {
+      e.preventDefault();
+      if (phase !== 'playing') fresh(true); else begin();
       return;
     }
     const action = KEY[e.code];
@@ -130,22 +140,23 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
       }}
     >
       <div className="kiln-stage" ref={room}>
-        <KilnrunRoom replay={replay} frame={frame} color={palette.player} id="human" label="your playable room" />
+        <KilnrunRoom room={level} frame={frame} color={palette.player} id="human" label="your playable room" />
         {!running && (
           <div className="kiln-message" role="status">
             <strong>{heading}</strong>
+            {phase !== 'playing' && !handoff && <p>{compareWithBot(level.runs.bot, phase, frame.tick)}</p>}
             {phase === 'playing' ? (
               <button type="button" className="go" onClick={begin}>{started ? 'Resume' : 'Start playing'}</button>
             ) : (
-              <button type="button" className="go" onClick={fresh}>Try again</button>
+              <button type="button" className="go" onClick={() => fresh(true)}>Try again</button>
             )}
           </div>
         )}
       </div>
       <div className="kiln-side">
-        <h2>{handoff ? `You took over from the ${origin.toLowerCase()}` : 'Your run'}</h2>
+        <h2>{handoff ? `You took over from the ${origin}` : 'Your run'}</h2>
         <Hud frame={frame} />
-        <p>Move with WASD and shoot with the arrow keys, both at once if you like. On a touch screen, hold the two pads.</p>
+        <p>Move with WASD and shoot with the arrow keys, both at once if you like. P pauses and R starts again. On a touch screen, hold the two pads.</p>
         <div className="kiln-pads">
           {(['move', 'shoot'] as const).map((mode) => (
             <fieldset key={mode} className="kiln-pad">
@@ -161,7 +172,7 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
         </div>
         <div className="kiln-buttons">
           {running && <button type="button" onClick={pause}>Pause</button>}
-          <button type="button" onClick={fresh}>Start over</button>
+          <button type="button" onClick={() => fresh()}>Start over</button>
           <button type="button" onClick={onBack}>Back to the replays</button>
         </div>
       </div>
