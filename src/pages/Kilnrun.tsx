@@ -16,7 +16,7 @@ export default function Kilnrun() {
           <h1>Same room. Can you beat the bot?</h1>
           <p>
             Kilnrun is a game I’m building to test learning agents. Here a scripted bot and a random player face the same room with
-            the same enemies. Watch how differently it goes, then take over from either one or play it from the start.
+            the same enemies. Pick one of four rooms, watch how differently it goes, then take over from either one or play it from the start.
           </p>
         </div>
         <KilnrunReplay />
@@ -63,9 +63,13 @@ export default function Kilnrun() {
       <section className="prose">
         <h2>About this demo</h2>
         <p>
-          Both replays are real runs of the Python game, and one pair of runs is an example, not a score. The version you play is a
-          simpler one written for the browser. When you take over, the room, health, enemies and time carry over, while shots in
-          the air and attack timers start fresh.
+          You’re playing by the real rules. The Python game’s rules are rewritten here for the browser, and a test replays 512 recorded
+          runs from 256 rooms through both. They agree exactly after every tick, more than half a million in all. The replays above
+          are real runs too, and when you take over, everything carries on from that moment, down to the shots in the air.
+        </p>
+        <p>
+          One pair of runs is an example, not a score. The rooms come from the 1,000 that agents are scored on. They were picked for variety,
+          including one that the bot loses.
         </p>
       </section>
     </ProjectFrame>

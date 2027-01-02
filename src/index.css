@@ -553,7 +553,13 @@ section.kiln { padding: var(--hero); }
 .kiln-key i { width: 14px; height: 14px; border-radius: 50%; }
 .kiln-play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 22rem); gap: 20px clamp(24px, 4vw, 64px); align-items: center; }
 .kiln-stage { position: relative; }
+.kiln-rooms { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.kiln .kiln-rooms button { flex: 1 1 10rem; text-align: left; font-weight: 400; }
+.kiln .kiln-rooms button b { display: block; }
+.kiln .kiln-rooms button[aria-pressed='true'] { background: rgb(255 255 255 / 0.14); border-color: var(--yellow); }
+.kiln-key svg { width: 14px; height: 14px; fill: #ff947b; flex: none; }
 .kiln-message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgb(14 28 35 / 0.68); text-align: center; }
+.kiln-message p { margin: 0; max-width: 34ch; }
 .kiln-message strong { font-size: var(--h2); line-height: 1.1; }
 .kiln-side h2, .kiln-pair h2 { font-size: var(--h3); }
 .kiln-play:focus-visible { outline-offset: 6px; }
