@@ -86,7 +86,9 @@ export default function Benchmark() {
       <p>
         The <a href="/nadir/">chart on this site</a> now comes from new runs with the fix in place. All 5,890 trials finished,
         and Ellipsoid, Discus and Zakharov are back in. They test badly scaled problems, which are common in practice. Powell’s
-        method solved all three in all 10 runs, in both 2 and 10 dimensions, and it still leads overall.
+        method solved all three in all 10 runs, in both 2 and 10 dimensions. It also leads that chart
+        overall, but partly because many of the functions have their minimum at the exact center of the search area, where
+        Powell’s method finds it easily.
       </p>
 
       <h2>What a fair comparison still needs</h2>

@@ -58,14 +58,15 @@ export default function Heatmap() {
         </table>
       </div>
       <p className="note">
-        A dash means the benchmark skipped that pair because the function has no gradient.
+        A dash means the benchmark skipped that pair because the function has no gradient. It wrongly skipped Powell, Nelder-Mead and COBYLA too, which don’t need one.
       </p>
       <div className="reading">
         <div>
           <h3>Why Powell wins</h3>
           <p>
-            Powell’s method starts by searching along one axis at a time. Most of these functions are separable, which means each
-            axis can be solved on its own, so they play to its strengths. Real problems are rarely that simple. In 10 dimensions its closest rival is NGOpt, which picks an algorithm to suit each problem.
+            Partly because the test is easy for it. Many of these functions have their minimum at the exact center of the search
+            area and can be solved one axis at a time, which suits Powell’s method. When I moved the minimum of Rastrigin slightly
+            off center, Powell went from solving 20 of 20 runs to none. I’m rerunning the benchmark with moved and rotated functions.
           </p>
         </div>
         <div>
