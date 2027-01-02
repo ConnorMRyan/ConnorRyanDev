@@ -7,6 +7,7 @@ import { drawn, maze, Population, randomMaze, SIZES, TRAP_SIZES, trapMaze } from
 import { blocked, castRay, distances, Game, IDLE, isWall, SPRITES, WEAPONS } from '../src/dooom/engine.ts';
 import { LEVELS } from '../src/dooom/maps.ts';
 import { synthesize } from '../src/dooom/sound.ts';
+import neutral from '../src/data/neutral.json' with { type: 'json' };
 import { DISTRICTS, plans, voters } from '../src/redistricting.ts';
 
 const even = plans.find((p) => p.wins === 9)!.map;
