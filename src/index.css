@@ -170,7 +170,7 @@ dd { margin: 0.2em 0 1.3em; }
 .benchmark { padding: var(--section) var(--gutter) 0; }
 .benchmark-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 20px; }
 .benchmark-head > div:first-child { flex: 1 1 420px; }
-.benchmark-head [role='group'] { display: flex; gap: 8px; }
+.benchmark-head [role='group'] { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .scroll { overflow-x: auto; }
 .heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 960px;  }
 .heat thead th { height: 138px; vertical-align: bottom; padding: 0; font-size: 0.9rem; font-weight: 500; }
@@ -181,6 +181,16 @@ dd { margin: 0.2em 0 1.3em; }
 .heat .deep { color: #fff; }
 .heat .none { background: none; color: var(--muted); }
 .heat .total { background: none; font-weight: 700; padding-left: 8px; }
+
+.ranking { border-collapse: collapse; width: 100%; min-width: 520px; margin-bottom: var(--section); }
+.ranking th, .ranking td { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.ranking th:first-child { text-align: left; padding-right: 20px; font-weight: 600; }
+.ranking th:nth-child(2) { text-align: left; }
+.ranking td:nth-child(2) { width: 60%; }
+.ranking thead th, .ranking thead th:first-child { font-weight: 500; font-size: 0.9rem; color: var(--muted); }
+.span { position: relative; height: 18px; margin: 0 9px; }
+.span i { position: absolute; top: 5px; height: 8px; margin: 0 -4px; border-radius: 4px; background: color-mix(in oklab, var(--mark) 35%, var(--pale)); }
+.span b { position: absolute; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--mark); }
 
 .reading { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px clamp(28px, 4vw, 64px); margin-top: 32px; }
 .reading p { margin: 8px 0 0; }
@@ -403,6 +413,10 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
   .tile .mazes { height: 54vw; }
   .race, .race-head, .cafe-head, .drafting-head, .war-head, .kiln-head, .cafe-foot { grid-template-columns: minmax(0, 1fr); }
   .race .surface { height: 88vw; max-height: 60svh; }
+  .ranking { min-width: 0; }
+  .ranking th:nth-child(3), .ranking td:nth-child(3) { display: none; }
+  .ranking th:first-child { padding-right: 8px; font-size: 0.9rem; }
+  .ranking td:nth-child(2) { width: 45%; }
 }
 @media (max-width: 600px) {
   .tabs { gap: 3px; padding: 0; flex-wrap: wrap; }

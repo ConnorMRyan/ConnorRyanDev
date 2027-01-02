@@ -40,7 +40,7 @@ const kilnrun: Project = {
 const nadir: Project = {
   name: 'ProjectNadir',
   color: 'ink',
-  text: 'Five optimizers race down a live 3D landscape, drawn without a 3D library. Press anywhere to start a new race. Behind it is a Python benchmark that pits 17 optimizers against 19 functions.',
+  text: 'Six optimizers race down a live 3D landscape, drawn without a 3D library. Press anywhere to start a new race. Behind it is a Python benchmark that gives 16 optimizers the same budget on 17 functions and ranks them.',
   demo: (motion) => <Surface land={LANDSCAPES[0]} auto={motion} />,
 };
 const coffeeShop: Project = {
