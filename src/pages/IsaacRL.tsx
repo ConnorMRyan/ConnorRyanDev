@@ -246,7 +246,7 @@ export default function IsaacRL() {
         <p>
           The interactive side-by-side demo above is an independent TypeScript adaptation of the JAX 5-room floor mechanics
           running on procedural rooms, so you can generate new floor trees live in your browser and watch the doorway-navigation
-          bottleneck directly. No original game assets, executables or derived room-bank files are bundled; all bar-chart
+          bottleneck directly. It includes no original game assets, and all bar-chart
           numbers come from actual measured runs in the private <code>isaac-rl</code> repository.
         </p>
       </section>

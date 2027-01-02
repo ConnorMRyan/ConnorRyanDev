@@ -22,7 +22,7 @@ const STAGES = [
     name: 'Isaac-RL',
     role: 'The harder world',
     result: '0/32 to 25/32',
-    meaning: 'Five-room branching floors cleared by swapping only room-to-room navigation on top of a frozen combat policy. A clean-room JAX dungeon testbed built for long-horizon exploration and cross-engine transfer.',
+    meaning: 'Five-room branching floors cleared by swapping only room-to-room navigation on top of a frozen combat policy. It’s a JAX dungeon simulator inspired by The Binding of Isaac, built for long-horizon exploration and cross-engine transfer.',
     status: 'Python, JAX, Rust. Source not public.',
     href: '/isaac-rl/',
     link: 'Watch the floor demo',
