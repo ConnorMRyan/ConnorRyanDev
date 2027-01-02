@@ -19,11 +19,34 @@ const VIEWS = [
   { id: 'lined-up', name: 'Lined up by BluePrints', text: `The engine works out the tilt and shift, undoes them, and the real changes jump out. Only ${share(data.linedUp)}% of the ink differs now. Red was removed and green was added.`, alt: 'The lined-up comparison. The bedroom wall and its doors have moved, a kitchen island and a window are new, and another window is wider.' },
 ];
 
+const SAMPLES = 'https://github.com/ConnorMRyan/BluePrints/blob/main/examples';
+
+const REAL = [
+  { id: 'downtowner-april', name: 'April 2017', text: 'The floor plans sent in for an early start on the foundations.', alt: 'Floor plans of both storeys of a vacation rental, in April' },
+  { id: 'downtowner-may', name: 'May 2017', text: 'The same sheet three weeks later, issued for the building permit.', alt: 'The same floor plans, in May' },
+  { id: 'downtowner-changes', name: 'What changed', text: `BluePrints found ${data.real.changes} changes across the whole sheet, large and small. Red was removed and green was added. The grid on the first floor is its floorboards, which turned to run the other way.`, alt: 'The comparison. New steps appear outside, the stairwell and some paving lose their fill, and door labels are added.' },
+];
+
+/** Buttons that switch between pictures of a sheet. */
+function Views({ views, label, width, height }: { views: typeof VIEWS; label: string; width: number; height: number }) {
+  const [view, setView] = useState(views[views.length - 1]);
+  return (
+    <>
+      <div className="picks" role="group" aria-label={label}>
+        {views.map((v) => <button key={v.id} aria-pressed={v === view} onClick={() => setView(v)}>{v.name}</button>)}
+      </div>
+      <figure>
+        <img src={`/blueprints/${view.id}.webp`} width={width} height={height} alt={view.alt} />
+        <figcaption aria-live="polite">{view.text}</figcaption>
+      </figure>
+    </>
+  );
+}
+
 export default function Blueprints() {
   const [hidden, setHidden] = useState<ReadonlySet<Layer>>(new Set());
   const [points, setPoints] = useState<Point[]>([]);
   const [round, setRound] = useState(0);
-  const [view, setView] = useState(VIEWS[3]);
 
   const toggle = (layer: Layer) => {
     const next = new Set(hidden);
@@ -67,13 +90,23 @@ export default function Blueprints() {
       <section className="revisions">
         <h2>Spot what changed</h2>
         <p>Someone sends a new version of a drawing. What moved? BluePrints finds out, even when the new sheet is crooked.</p>
-        <div className="picks" role="group" aria-label="Comparison view">
-          {VIEWS.map((v) => <button key={v.id} aria-pressed={v === view} onClick={() => setView(v)}>{v.name}</button>)}
-        </div>
-        <figure>
-          <img src={`/blueprints/${view.id}.webp`} width="1700" height="1100" alt={view.alt} />
-          <figcaption aria-live="polite">{view.text}</figcaption>
-        </figure>
+        <Views views={VIEWS} label="Comparison view" width={1700} height={1100} />
+      </section>
+
+      <section className="revisions">
+        <h2>Now a real building</h2>
+        <p>
+          The Downtowner is a vacation rental in Lake Geneva, Wisconsin, and its architects publish their drawings. This one sheet
+          holds {data.real.total.toLocaleString('en-US')} line segments. BluePrints read its scale, {data.real.scaleText}, from the notes.
+        </p>
+        <Views views={REAL} label="Downtowner view" width={1950} height={1200} />
+        <p>
+          Drawings by <a href="https://github.com/OpeningDesign/Vacation_Rental">OpeningDesign and the project team</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and compared here under the same
+          license. Get the PDFs: <a href={`${SAMPLES}/downtowner_a101_2017-04-10.pdf`}>April</a>,{' '}
+          <a href={`${SAMPLES}/downtowner_a101_2017-05-03.pdf`}>May</a> and{' '}
+          <a href={`${SAMPLES}/CREDITS.md`}>what was removed from them</a>.
+        </p>
       </section>
 
       <section className="prose">
