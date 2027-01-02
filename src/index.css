@@ -351,6 +351,7 @@ footer a { color: #fff; font-size: 1.2rem; font-weight: 600; margin-right: 28px;
 
 footer .source a { font-size: inherit; display: inline; }
 footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
+footer .version { font-size: .75rem; font-weight: 400; margin: 12px 0 0; opacity: .7; }
 @view-transition { navigation: auto; }
 
 .print { background: #123a8c; color: #fff; }

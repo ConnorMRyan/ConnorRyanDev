@@ -15,8 +15,13 @@ const noUploads = {
       : [],
 };
 
+// Shown in every footer, to tell which version is live. The number goes up by one each time the site is published.
+const { GITHUB_RUN_NUMBER: run, GITHUB_SHA: sha } = process.env;
+const version = run && sha ? `v${run} · ${sha.slice(0, 7)}` : 'dev';
+
 // Each page is its own HTML file, so links work on any static host.
 export default defineConfig({
+  define: { 'import.meta.env.VITE_VERSION': JSON.stringify(version) },
   plugins: [react(), { name: 'theme', transformIndexHtml: () => [{ tag: 'script', children: theme, injectTo: 'head-prepend' }] }, noUploads],
   build: {
     rollupOptions: {
