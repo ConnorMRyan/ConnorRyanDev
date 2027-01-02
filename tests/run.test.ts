@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SUSHI } from '../src/nigirimon/cast.ts';
-import { random } from '../src/nigirimon/engine.ts';
+import { chooseAction, random, resolveTurn } from '../src/nigirimon/engine.ts';
 import {
-  battleFor, CHEFS, COURSES, EMPTY_SAVE, FULL_TEAM, leadWith, newRun, parseSave, perksOf, takeReward, winCourse, type Reward,
+  battleFor, CHEFS, COURSES, EMPTY_SAVE, FULL_TEAM, leadWith, newRun, parseSave, perksOf, restoreBattle, saveBattle, takeReward, winCourse, type Reward,
 } from '../src/nigirimon/run.ts';
 
 const start = () => newRun(SUSHI, ['sakeshi', 'wasabuff', 'norikage'], random);
@@ -66,5 +66,36 @@ test('a save comes back whole, and a broken one is ignored', () => {
   assert.deepEqual(parseSave(SUSHI, 'nonsense'), EMPTY_SAVE);
   for (const change of [{ course: 99 }, { team: [{ id: 'nobody', health: 1 }] }, { offers: [{ kind: 'condiment', id: 'toString' }] }, { rival: null }]) {
     assert.equal(parseSave(SUSHI, JSON.stringify({ ...save, run: { ...save.run, ...change } })).run, undefined);
+  }
+});
+
+test('a battle is picked up exactly where it was left', () => {
+  const run = { ...start(), condiments: ['rice' as const] };
+  let battle = battleFor(SUSHI, run);
+  for (let turn = 0; turn < 2; turn++) {
+    battle = resolveTurn(battle, { player: chooseAction(battle, 'player'), foe: { kind: 'move', index: 0 } }).at(-1)!.battle;
+  }
+  const save = JSON.stringify({ run, battle: saveBattle(battle), best: 0, finished: [] });
+  const read = parseSave(SUSHI, save);
+  assert.deepEqual(JSON.parse(JSON.stringify(restoreBattle(SUSHI, read.run!, read.battle!))), JSON.parse(JSON.stringify(battle)));
+});
+
+test('a saved battle that doesn’t fit is dropped, and the run is kept', () => {
+  const run = start();
+  const good = saveBattle(battleFor(SUSHI, run));
+  const first = good.player.monsters[0];
+  const withFirst = (change: object) => ({ ...good, player: { ...good.player, monsters: [{ ...first, ...change }, ...good.player.monsters.slice(1)] } });
+  for (const battle of [{}, { player: null }, { ...good, foe: { ...good.foe, active: 9 } }, { ...good, foe: { ...good.foe, monsters: [] } },
+    withFirst({ hp: 9999 }), withFirst({ hp: '5' }), withFirst({ pp: [99, 1, 1, 1] }), withFirst({ stages: {} }), withFirst({ status: 'toString' })]) {
+    const read = parseSave(SUSHI, JSON.stringify({ run, battle, best: 0, finished: [] }));
+    assert.equal(read.battle, undefined);
+    assert.deepEqual(read.run, run);
+  }
+});
+
+test('a full meal is only offered when somebody is hurt', () => {
+  const run = start();
+  for (let i = 0; i < 50; i++) {
+    assert.ok(!winCourse(SUSHI, run, battleFor(SUSHI, run), random).offers.some((o) => o.kind === 'feast'));
   }
 });
