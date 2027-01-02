@@ -22,6 +22,14 @@ const GENERALIZATION = [
   { label: 'PPO on seen rooms', rate: 36 },
 ];
 
+/** Sprint 02 paired JAX -> Rust transfer pilot on 32 unseen single-enemy spawns (TRANSFER_PILOT.md). */
+const TRANSFER_PILOT = [
+  { engine: 'JAX random', clears: '32/32', ticks: '112.5', damage: '1.219' },
+  { engine: 'JAX exported actor', clears: '32/32', ticks: '77.6', damage: '0.297' },
+  { engine: 'Rust native random', clears: '31/32', ticks: '128.1', damage: '1.438' },
+  { engine: 'Rust native (same JAX actor)', clears: '32/32', ticks: '79.3', damage: '0.297' },
+];
+
 export default function IsaacRL() {
   return (
     <ProjectFrame name="Isaac-RL">
@@ -29,8 +37,8 @@ export default function IsaacRL() {
         <div className="kiln-head">
           <h1>Fighting wasn’t the hard part. Walking through doors was.</h1>
           <p>
-            Isaac-RL is an asset-free, JAX-native dungeon simulator and PPO trainer informed by static reverse-engineering of a
-            classic Flash roguelike. When a combat-trained agent moved onto 5-room branching floors, it won 0 out of 32 — until
+            Isaac-RL is an asset-free, JAX-native dungeon simulator and PPO trainer inspired by classic twin-stick roguelikes.
+            When a combat-trained agent moved onto 5-room branching floors, it won 0 out of 32 — until
             swapping only room-to-room navigation jumped it to 25 out of 32 with the exact same frozen combat weights.
           </p>
         </div>
@@ -103,13 +111,92 @@ export default function IsaacRL() {
       </section>
 
       <section className="prose">
-        <h2>Two engines, one transfer contract</h2>
+        <h2>Why build this alongside Kilnrun?</h2>
+        <p>
+          <a href="/kilnrun/">Kilnrun</a> and Isaac-RL are both top-down room-clearing RL environments, on purpose — they answer
+          two different questions that are hard to test in the same codebase.
+        </p>
+        <p>
+          <strong>Kilnrun is the clean control benchmark.</strong> Its rules are small, tight, and frozen so learning
+          algorithms can be compared apples-to-apples across 1,000 unseen single-room arenas without extra moving parts.
+        </p>
+        <p>
+          <strong>Isaac-RL is the complex multi-room dungeon testbed.</strong> Instead of a single clean arena, it layers
+          inertia-heavy arcade movement, projectile arcs, branching floor graphs, locked doorways, treasure pedestals, and
+          multi-phase bosses. It exists to test what breaks when RL scales past single-room combat — like door navigation
+          failing at 0/32 — and whether a policy trained fast in JAX can transfer cleanly to a separate native Rust/C++ engine.
+        </p>
+        <table className="compare">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col"><a href="/kilnrun/">Kilnrun</a></th>
+              <th scope="col">Isaac-RL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Role</th>
+              <td>Clean, frozen single-room benchmark</td>
+              <td>Multi-room exploration &amp; transfer testbed</td>
+            </tr>
+            <tr>
+              <th scope="row">Mechanics</th>
+              <td>Minimalist, controlled arena rules</td>
+              <td>Inertia, branching floors, doors, items &amp; bosses</td>
+            </tr>
+            <tr>
+              <th scope="row">Stack</th>
+              <td>Python, Numba, Gymnasium</td>
+              <td>JAX training sim → Rust native simulator</td>
+            </tr>
+            <tr>
+              <th scope="row">Focus</th>
+              <td>Single-room generalization (1,000 unseen rooms)</td>
+              <td>Hierarchical navigation, long horizons &amp; engine transfer</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section className="prose">
+        <h2>Two engines, one verified transfer contract</h2>
         <p>
           Forcing hundreds of heterogeneous items and enemy state machines through XLA fights what JAX is good at. The
-          roadmap splits the work cleanly: keep JAX as a curated, fast GPU training simulator (Chapters 1–3, parameterized
-          enemy archetypes, structured observations and memory), and build a native Rust/C++ engine for exhaustive game parity
-          and a WASM client. The acceptance bar isn’t raw JAX steps per second — it’s whether a JAX-trained policy wins inside
-          the native engine, and eventually whether agents can share experience across floors via <a href="/coffeeshop/">CoffeeShop</a>.
+          architecture splits cleanly across a versioned 800-feature observation and 9/5/2 action contract: JAX acts as the
+          fast training simulator, while a standalone Rust simulator runs native dynamics and evaluates exported JSON actors
+          without importing JAX.
+        </p>
+        <p>
+          In the first Sprint 02 transfer pilot (7/7 shared cross-engine step fixtures passing, 2,536/2,536 native actor
+          decisions matching NumPy), the same JAX-trained policy exported to JSON cleared all 32 unseen single-enemy spawns in
+          both engines — cutting clear time and damage sharply over random play:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr>
+              <th scope="col">Engine / controller</th>
+              <th scope="col">Clears</th>
+              <th scope="col">Mean ticks</th>
+              <th scope="col">Mean damage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRANSFER_PILOT.map((row) => (
+              <tr key={row.engine}>
+                <th scope="row">{row.engine}</th>
+                <td>{row.clears}</td>
+                <td>{row.ticks}</td>
+                <td>{row.damage}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          On this simple single-enemy slice, random play already clears 31–32/32, so the meaningful gains are speed (128.1 →
+          79.3 ticks in Rust) and damage taken (1.438 → 0.297 hearts). Next up: challenging the frozen exported actor with
+          multiple enemies, projectiles, and obstacles, then bringing <a href="/coffeeshop/">CoffeeShop</a> experience sharing
+          onto the multi-floor stack.
         </p>
       </section>
 

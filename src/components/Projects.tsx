@@ -34,7 +34,7 @@ const epsilon: Project = {
 const kilnrun: Project = {
   name: 'Kilnrun',
   color: 'kiln',
-  text: 'A game built to test learning agents, where thousands of rooms run at once and every fight can be replayed exactly. This is a scripted bot clearing one in nine seconds. Try the same room yourself.',
+  text: 'An original, frozen-rule benchmark game built from scratch for apples-to-apples RL evaluation across 1,000 unseen rooms. This is a scripted bot clearing one in nine seconds — try the same room yourself.',
   demo: (motion) => <KilnrunAttract playing={motion} />,
 };
 const nadir: Project = {
@@ -52,7 +52,7 @@ const coffeeShop: Project = {
 const isaacRL: Project = {
   name: 'Isaac-RL',
   color: 'isaac',
-  text: 'An asset-free JAX dungeon simulator and PPO trainer that steps 316k transitions a second on CPU. Watch a controller swap take the same frozen combat weights from 0/32 floor wins to 25/32 across branching rooms and a boss.',
+  text: 'An asset-free JAX roguelike dungeon simulator built to test multi-room exploration, controller swaps (0/32 to 25/32 boss wins), and sim-to-native policy transfer across branching floors.',
   demo: (motion) => <IsaacAttract playing={motion} />,
 };
 const zetaStar: Project = {
