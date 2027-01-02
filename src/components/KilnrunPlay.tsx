@@ -71,7 +71,7 @@ export default function KilnrunPlay({ replay, startFrame, origin, onBack }: {
       shootX: on('shootRight') - on('shootLeft'),
       shootY: on('shootDown') - on('shootUp'),
     });
-    setFrame(g.frame);
+    setFrame(g.view);
     if (g.phase !== 'playing') {
       held.current.clear();
       setPhase(g.phase);

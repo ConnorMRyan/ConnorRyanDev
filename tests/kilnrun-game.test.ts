@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { KilnrunGame, type KilnrunInput } from '../src/live/kilnrunGame.ts';
 import type { Frame, Replay } from '../src/live/kilnrunReplay.ts';
@@ -105,4 +106,33 @@ test('takeover of a terminal frame retains the terminal phase', () => {
   assert.equal(new KilnrunGame(replay, {...initial, player:[2,2,0,6,0]}).phase, 'death');
   assert.equal(new KilnrunGame(replay, {...initial, enemies:[]}).phase,'clear');
   assert.equal(new KilnrunGame(replay, {...initial, tick:3600}).phase,'timeout');
+});
+
+test('the charger does not twitch while it follows a moving player', () => {
+  const data = JSON.parse(readFileSync(new URL('../src/data/kilnrun-replay.json', import.meta.url), 'utf8')) as Replay;
+  const start = data.runs[0].frames[0];
+  const charger = start.enemies.find(e => e[2] === 2)!;
+  const game = new KilnrunGame(data, {...start, player:[7.5,4.5,99,99,0], enemies:[charger]});
+  let [x, y] = charger, heading: number | undefined, sharp = 0;
+  for (let t = 0; t < 900; t++) {
+    ticks(game, 1, {...idle, moveX: Math.sign(Math.round(Math.cos(t / 30))), moveY: Math.sign(Math.round(Math.sin(t / 30)))});
+    const [nx, ny] = game.frame.enemies[0];
+    if (Math.hypot(nx - x, ny - y) > 1e-6) {
+      const next = Math.atan2(ny - y, nx - x);
+      if (heading !== undefined && Math.cos(next - heading) < .8) sharp++;
+      heading = next;
+    }
+    [x, y] = [nx, ny];
+  }
+  assert.ok(sharp <= 20, `${sharp} sharp turns in 15 seconds`);
+});
+
+test('drawing between ticks moves things part of the way', () => {
+  const game = new KilnrunGame(room([2.5,4.5,6,6,0], [[12.5,7.5,1,99,.38]]));
+  ticks(game, 1, {...idle, moveX:1});
+  const from = game.frame.player[0];
+  game.step(1000/60 * 1.5, {...idle, moveX:1});
+  const to = game.frame.player[0];
+  assert.ok(to > from);
+  assert.ok(Math.abs(game.view.player[0] - (from + to) / 2) < 1e-6);
 });

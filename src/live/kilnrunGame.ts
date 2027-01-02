@@ -12,6 +12,12 @@ const FPS = 60;
 const TICK_MS = 1000 / FPS;
 const LIMIT = FPS * 60;
 const DEAD_ZONE = 0.1;
+/** Room an enemy leaves between itself and a corner when it picks a straight line. */
+const CLEARANCE = 0.03;
+/** How far an enemy turns toward its new direction each tick. */
+const TURN = 0.2;
+/** An enemy this close is already touching the player, so it stops instead of shuffling over the same spot. */
+const SETTLE = 0.3;
 const clampInput = (n: number) => Number.isFinite(n) ? Math.max(-1, Math.min(1, n)) : 0;
 const distance = (x: number, y: number, a: number, b: number) => Math.hypot(x - a, y - b);
 
@@ -31,6 +37,9 @@ export class KilnrunGame {
   private bullets: Projectile[] = [];
   private tick = 0;
   private accumulator = 0;
+  /** Where everything was one tick ago, for drawing between ticks. */
+  private before = new Map<object, Point>();
+  private headings = new Map<Enemy, Point>();
   private cooldown = 0;
 
   /** Start fresh, or take over a recorded frame. The recording contains
@@ -59,6 +68,29 @@ export class KilnrunGame {
       enemies: this.enemies.map(enemy => [...enemy]),
       shots: this.shots.map(p => [p.x, p.y]),
       bullets: this.bullets.map(p => [p.x, p.y]),
+    };
+  }
+
+  /**
+   * The frame to draw. Screens rarely refresh exactly once per tick, so this
+   * places everything between the last two ticks instead of letting it stutter.
+   */
+  get view(): Frame {
+    const t = this.phase === 'playing' ? Math.min(1, this.accumulator / TICK_MS) : 1;
+    const at = (body: object, x: number, y: number): Point => {
+      const [px, py] = this.before.get(body) ?? [x, y];
+      return [px + (x - px) * t, py + (y - py) * t];
+    };
+    const [x, y, ...player] = this.player;
+    return {
+      tick: this.tick,
+      player: [...at(this.player, x, y), ...player],
+      enemies: this.enemies.map(enemy => {
+        const [ex, ey, ...rest] = enemy;
+        return [...at(enemy, ex, ey), ...rest];
+      }),
+      shots: this.shots.map(p => at(p, p.x, p.y)),
+      bullets: this.bullets.map(p => at(p, p.x, p.y)),
     };
   }
 
@@ -112,18 +144,44 @@ export class KilnrunGame {
     return d;
   }
 
+  /** True when a body of this radius can slide straight from one point to the other. */
+  private clear(x: number, y: number, tx: number, ty: number, radius: number): boolean {
+    const steps = Math.ceil(distance(x, y, tx, ty) / .1);
+    for (let i = 1; i <= steps; i++) {
+      if (this.blocked(x + (tx - x) * i / steps, y + (ty - y) * i / steps, radius + CLEARANCE)) return false;
+    }
+    return true;
+  }
+
+  /**
+   * Head straight for the player when nothing is in the way. Otherwise follow
+   * the shortest route, aiming at the farthest tile on it that can be reached
+   * in a straight line. Steering tile by tile made enemies twitch back to the
+   * middle of a tile every time the player crossed into another one.
+   */
   private target(enemy: Enemy, flow: Int16Array): Point {
-    const cell = this.tile(enemy[0], enemy[1]);
-    const target = this.tile(this.player[0], this.player[1]);
-    if (cell === target || flow[cell] < 0) return [this.player[0], this.player[1]];
-    const next = this.neighbours(cell).find(n => flow[n] === flow[cell] - 1);
-    if (next === undefined) return [this.player[0], this.player[1]];
-    // Centre within the current corridor before turning through a doorway.
-    const x = cell % this.width + .5, y = Math.floor(cell / this.width) + .5;
-    const nx = next % this.width + .5, ny = Math.floor(next / this.width) + .5;
-    if (nx !== x && Math.abs(enemy[1] - y) > .05) return [enemy[0], y];
-    if (ny !== y && Math.abs(enemy[0] - x) > .05) return [x, enemy[1]];
-    return [nx, ny];
+    const [x, y, , , radius] = enemy;
+    const player: Point = [this.player[0], this.player[1]];
+    let cell = this.tile(x, y);
+    if (flow[cell] <= 0 || this.clear(x, y, ...player, radius)) return player;
+    const centre = (c: number): Point => [c % this.width + .5, Math.floor(c / this.width) + .5];
+    let aim = centre(cell);
+    while (flow[cell] > 0) {
+      cell = this.neighbours(cell).find(n => flow[n] === flow[cell] - 1)!;
+      const next = centre(cell);
+      if (!this.clear(x, y, ...next, radius)) break;
+      aim = next;
+    }
+    return aim;
+  }
+
+  /** Turn an enemy gradually toward a direction, so a changed route bends its path instead of snapping it. */
+  private turn(enemy: Enemy, dx: number, dy: number): Point {
+    const [ox, oy] = this.headings.get(enemy) ?? [dx, dy];
+    const x = ox + (dx - ox) * TURN, y = oy + (dy - oy) * TURN;
+    const heading: Point = [x, y];
+    this.headings.set(enemy, heading);
+    return heading;
   }
 
   private fire(x: number, y: number, dx: number, dy: number, speed: number): Projectile {
@@ -161,6 +219,9 @@ export class KilnrunGame {
 
   private fixedStep(input: KilnrunInput): void {
     this.tick++;
+    this.before.clear();
+    for (const body of [this.player, ...this.enemies]) this.before.set(body, [body[0], body[1]]);
+    for (const p of [...this.shots, ...this.bullets]) this.before.set(p, [p.x, p.y]);
     if (this.cooldown > 0) this.cooldown--;
     if (this.player[4] > 0) this.player[4]--;
 
@@ -187,11 +248,12 @@ export class KilnrunGame {
       } else {
         const [tx, ty] = this.target(enemy, flow);
         const len = distance(tx, ty, x, y);
-        if (len > .001) {
+        if (len > .001 && Math.hypot(dx, dy) > SETTLE) {
           // Chargers periodically move faster; they still follow the open corridor.
           const charge = kind === 2 && (this.tick + index * 23) % 155 < 28;
           const pace = Math.min(len, charge ? .072 : kind === 2 ? .032 : .026);
-          [enemy[0], enemy[1]] = this.move(x, y, (tx - x) * pace / len, (ty - y) * pace / len, radius);
+          const [hx, hy] = this.turn(enemy, (tx - x) / len, (ty - y) / len);
+          [enemy[0], enemy[1]] = this.move(x, y, hx * pace, hy * pace, radius);
         }
       }
       if (distance(enemy[0], enemy[1], this.player[0], this.player[1]) < PLAYER_RADIUS + radius) this.hurt();
