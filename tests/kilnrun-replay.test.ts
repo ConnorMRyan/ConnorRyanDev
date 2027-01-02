@@ -69,3 +69,11 @@ test('smooth playback passes through every recorded position and stays between t
     assert.ok(Math.abs(mid - (f.player[0] + next.player[0]) / 2) < 1e-9);
   });
 });
+
+test('smooth playback never confuses one enemy with another when the recorded order changes', () => {
+  for (const run of data.runs) for (let tick = 0; tick < run.durationTicks; tick++) {
+    const charger = (t: number) => smoothFrame(run, t).enemies.find(e => e[2] === 2);
+    const a = charger(tick), b = charger(tick + 1);
+    if (a && b) assert.ok(Math.hypot(b[0] - a[0], b[1] - a[1]) < .2, `${run.policy} jumps at tick ${tick}`);
+  }
+});
