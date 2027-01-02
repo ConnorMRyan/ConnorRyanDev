@@ -415,18 +415,18 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } @view-transition { navigation: none; } }
 
-@page { size: letter; margin: 0.5in 0.6in; }
+@page { size: letter; margin: 0.42in 0.6in; }
 @media print {
   :root, :root[data-theme='dark'] { --bg: #fff; --text: #10162a; --muted: #4a5168; --line: #c9cedb; --link: #1f5fd6; }
   .bar, footer, .resume .download { display: none; }
-  html, body { font-size: 9.6pt; line-height: 1.38; background: #fff; }
+  html, body { font-size: 9.2pt; line-height: 1.32; background: #fff; }
   .resume { max-width: none; padding: 0; }
   .resume header h1 { font-size: 24pt; }
   .resume .contact { text-align: right; }
   .resume .summary { font-size: 1rem; margin-top: 10pt; }
-  .resume h2 { font-size: 12pt; margin: 10pt 0 5pt; padding-top: 5pt; border-top-width: 1pt; }
+  .resume h2 { font-size: 12pt; margin: 8pt 0 4pt; padding-top: 4pt; border-top-width: 1pt; }
   .resume h3 { font-size: 10.2pt; }
-  .resume .entry { margin-bottom: 6pt; break-inside: avoid; }
+  .resume .entry { margin-bottom: 5pt; break-inside: avoid; }
   .resume a { color: inherit; text-decoration: none; }
 }
 
