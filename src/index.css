@@ -382,7 +382,9 @@ footer .source { font-size: 1rem; font-weight: 400; margin: 0; }
 .war-key i { width: 14px; height: 14px; }
 .war-key .bot { background: var(--yellow); }
 .war-key .ai { background: #ff7a61; }
-.war-key .order { background: #fff; border-radius: 50%; width: 10px; height: 10px; }
+.war-key .building { background: #fff; opacity: 0.5; }
+.war-key .unit { background: #fff; border-radius: 50%; width: 10px; height: 10px; }
+.war-head .picks, .war-head [role='alert'] { grid-column: 1 / -1; }
 .war-key b { font-size: 1.5rem; line-height: 1; }
 .war button { border-color: #fff; background: transparent; color: #fff; }
 .war button:hover { background: rgb(255 255 255 / 0.16); }
