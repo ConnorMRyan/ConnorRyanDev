@@ -32,7 +32,7 @@ const CHART: readonly (readonly number[])[] = [
 /** As in Generation 1, a move's type decides whether it uses attack or special. */
 const SPECIAL: readonly Type[] = ['fire', 'water', 'electric', 'grass', 'ice', 'psychic', 'dragon', 'dark'];
 
-export const isSpecial = (move: Move) => move.type !== undefined && SPECIAL.includes(move.type);
+export const isSpecial = (move: Move) => move.special ?? (move.type !== undefined && SPECIAL.includes(move.type));
 
 export const LEVEL = 50;
 export const TEAM_SIZE = 3;
@@ -52,6 +52,8 @@ export interface Move {
   /** No type means the move ignores matchups. */
   type?: Type;
   power?: number;
+  /** Some games decide this move by move, rather than by type. */
+  special?: boolean;
   accuracy?: number;
   priority?: number;
   /** The chance, out of 100, of leaving the target with a status. */

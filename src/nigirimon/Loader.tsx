@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { problemWith, readGame, RomError, type Game } from './rom/emerald.ts';
+import { RomError, type Game } from './rom/common.ts';
+import { readGame } from './rom/index.ts';
 
 /** Takes a visitor's own game file and reads it here, in their browser. The file is never kept or sent. */
-export default function Loader({ loaded, onLoad }: { loaded?: number; onLoad: (game: Game | undefined) => void }) {
+export default function Loader({ loaded, onLoad }: { loaded?: Game; onLoad: (game: Game | undefined) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -12,10 +13,7 @@ export default function Loader({ loaded, onLoad }: { loaded?: number; onLoad: (g
     setBusy(true);
     setProblem(undefined);
     try {
-      // Check the first few bytes before reading the rest.
-      const wrong = problemWith(file.size, new Uint8Array(await file.slice(0, 0xc0).arrayBuffer()));
-      if (wrong) setProblem(wrong);
-      else onLoad(readGame(new Uint8Array(await file.arrayBuffer())));
+      onLoad(await readGame(file));
     } catch (error) {
       setProblem(error instanceof RomError ? error.message : 'That file couldn’t be read.');
     } finally {
@@ -61,12 +59,13 @@ export default function Loader({ loaded, onLoad }: { loaded?: number; onLoad: (g
     <div className={`loader${over ? ' over' : ''}`}>
       {loaded ? (
         <p>
-          Playing with {loaded} creatures from your own file. They’ll be gone when you reload, so load it again to continue a run.{' '}
+          Playing with {loaded.species.length} creatures from your own file. They’ll be gone when you reload, so load it again to continue a run.{' '}
+          {loaded.untried && 'This page hasn’t been tested with a real copy of this game yet, so something may look wrong. '}
           <button onClick={() => onLoad(undefined)}>Back to sushi</button>
         </p>
       ) : (
         <p>
-          Bonus: if you have your own copy of Pokémon Emerald (US, .gba), you can play with its creatures. The file never leaves your browser.{' '}
+          Bonus: if you have your own copy of a US Pokémon game, from Red to White 2, you can play with its creatures. Zipped is fine, and the file never leaves your browser.{' '}
           <button disabled={busy} onClick={() => input.current!.click()}>{busy ? 'Reading…' : 'Choose a file'}</button>
         </p>
       )}
@@ -74,7 +73,7 @@ export default function Loader({ loaded, onLoad }: { loaded?: number; onLoad: (g
       <input
         ref={input}
         type="file"
-        accept=".gba"
+        accept=".gb,.gbc,.gba,.nds,.zip"
         tabIndex={-1}
         aria-label="Game file"
         onChange={(e) => {
