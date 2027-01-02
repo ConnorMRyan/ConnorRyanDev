@@ -47,13 +47,15 @@ interface Props {
   /** Where the slider starts. The search runs by itself on load. With reduced motion, only its result is shown. */
   initial: number;
   detailed?: boolean;
+  /** Called when the map switches between the made-up city and Ohio. */
+  onPlace?: (place: PlaceName) => void;
   /** Called when a search ends, with the number of districts blue won. */
   onResult?: (place: PlaceName, wins: number) => void;
   children?: ReactNode;
 }
 
 /** Simulated annealing running in the page: pick a result, and the district lines move until it happens. */
-export default function LiveMap({ initial, detailed = false, onResult, children }: Props) {
+export default function LiveMap({ initial, detailed = false, onPlace, onResult, children }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const search = useRef<Annealer | null>(null);
   const shade = useRef(new Float32Array(CITY.at.length));
@@ -152,6 +154,7 @@ export default function LiveMap({ initial, detailed = false, onResult, children 
     search.current = new Annealer(place);
     shade.current = new Float32Array(place.at.length);
     setWhere(next);
+    onPlace?.(next);
     setDistricts(place.districts);
     draw(true);
     aim(goal, PLACES[next].steps, next);

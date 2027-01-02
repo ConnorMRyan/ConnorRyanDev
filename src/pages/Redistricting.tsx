@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import LiveMap from '../components/LiveMap';
+import LiveMap, { type PlaceName } from '../components/LiveMap';
 import NeutralMaps from '../components/NeutralMaps';
 import { GITHUB } from '../components/Layout';
 import { POPULATION_TOLERANCE } from '../live/annealer';
@@ -10,19 +10,29 @@ const runs = plans[0].runs;
 const most = Math.max(...plans.map((p) => p.hits));
 
 export default function Redistricting() {
+  const [place, setPlace] = useState<PlaceName>('city');
   const [yours, setYours] = useState<number | null>(null);
   return (
     <ProjectFrame name="Epsilon">
       <section className="opening">
-        <LiveMap initial={2} detailed onResult={(place, wins) => setYours(place === 'ohio' ? wins : null)}>
+        <LiveMap initial={2} detailed onPlace={setPlace} onResult={(place, wins) => setYours(place === 'ohio' ? wins : null)}>
           <div className="intro">
             <h1>Same voters. You pick the winner.</h1>
-            <p>
-              In this made-up city, blue and red have exactly 1,250 voters each, and none of them ever move. Redraw the lines between {DISTRICTS}{' '}
-              districts, though, and blue can win anywhere from 2 seats to 14. Pick a result and watch your browser make it
-              happen in about four seconds, with every district connected and nearly equal in population. Then switch to
-              Ohio and try it with real votes.
-            </p>
+            {place === 'city' ? (
+              <p>
+                In this made-up city, blue and red have exactly 1,250 voters each, and none of them ever move. Redraw the lines between {DISTRICTS}{' '}
+                districts, though, and blue can win anywhere from 2 seats to 14. Pick a result and watch your browser make it
+                happen in about four seconds, with every district connected and nearly equal in population. Then switch to
+                Ohio and try it with real votes.
+              </p>
+            ) : (
+              <p>
+                This is Ohio, with its real votes for president in 2016. Between the two main parties, blue won 46% and red won
+                54%, and none of those votes ever move. Redraw the lines between 15 districts, though, and blue can win
+                anywhere from 0 seats to 12. Pick a result and watch your browser search for a map that gets there, with every
+                district connected and nearly equal in population.
+              </p>
+            )}
           </div>
         </LiveMap>
       </section>
