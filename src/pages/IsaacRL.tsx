@@ -103,6 +103,55 @@ export default function IsaacRL() {
       </section>
 
       <section className="prose">
+        <h2>Why build this alongside Kilnrun?</h2>
+        <p>
+          <a href="/kilnrun/">Kilnrun</a> and Isaac-RL are both top-down room-clearing RL environments, on purpose — they answer
+          two different questions that are hard to test in the same codebase.
+        </p>
+        <p>
+          <strong>Kilnrun is the clean control benchmark.</strong> Its rules are original, small, and frozen so learning
+          algorithms can be compared apples-to-apples across 1,000 unseen rooms without legacy game quirks getting in the way.
+        </p>
+        <p>
+          <strong>Isaac-RL is the messy real-game stress test.</strong> Its mechanics come from statically decompiling an
+          existing Flash game (ActionScript and P-code), complete with awkward momentum, branching multi-room dungeons,
+          doorway locks, and boss phases. It exists to test what breaks when RL leaves a clean benchmark — like door navigation
+          failing at 0/32 — and whether a policy trained fast in JAX can transfer to a separate native engine.
+        </p>
+        <table className="compare">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col"><a href="/kilnrun/">Kilnrun</a></th>
+              <th scope="col">Isaac-RL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Role</th>
+              <td>Clean, frozen RL benchmark</td>
+              <td>Reverse-engineered transfer testbed</td>
+            </tr>
+            <tr>
+              <th scope="row">Rules</th>
+              <td>Original mechanics designed for ML</td>
+              <td>Recovered from a 2011 Flash SWF</td>
+            </tr>
+            <tr>
+              <th scope="row">Stack</th>
+              <td>Python, Numba, Gymnasium</td>
+              <td>JAX training sim → Rust/C++ native oracle</td>
+            </tr>
+            <tr>
+              <th scope="row">Focus</th>
+              <td>Single-room generalization (1,000 unseen rooms)</td>
+              <td>Multi-room floors, bosses, sim-to-native transfer</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section className="prose">
         <h2>Two engines, one transfer contract</h2>
         <p>
           Forcing hundreds of heterogeneous items and enemy state machines through XLA fights what JAX is good at. The
