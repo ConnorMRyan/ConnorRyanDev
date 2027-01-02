@@ -1,6 +1,6 @@
 // The battle engine, ported from the Java in https://github.com/ConnorMRyan/PokeMaven.
 // tests/engine.test.ts checks its damage rolls against ones recorded from the Java.
-// Poison, sleep, lost turns from numbness, draining, healing and perks exist only here.
+// Statuses, draining and healing work a little differently in the Java, and perks exist only here.
 
 export const TYPES = [
   'normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison',
