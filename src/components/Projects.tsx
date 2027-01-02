@@ -28,7 +28,7 @@ function Comeback({ playing }: { playing: boolean }) {
 const epsilon: Project = {
   name: 'Epsilon',
   color: 'paper',
-  text: 'A Python simulator that draws voting districts seven different ways. A web API hands each job to background workers, and a job whose worker dies goes back in the queue. These five maps all divide the same voters.',
+  text: 'A Python simulator that draws voting districts seven different ways, with a web API and background workers that recover lost jobs. Redraw Ohio in your browser, and the same votes give blue anywhere from 0 to 12 of 15 districts.',
   demo: (motion) => <Plans playing={motion} />,
 };
 const kilnrun: Project = {
@@ -76,7 +76,7 @@ const dooom: Project = {
 const pokeMaven: Project = {
   name: 'PokeMaven',
   color: 'yellow',
-  text: 'A turn-based battle engine in Java that I started in 2020. It loads creatures from a live API, settles who moves first and saves battles mid-fight. Play it as NigiriMon, a TypeScript port with sushi creatures that matches the Java on all 300 recorded attacks.',
+  text: 'A turn-based battle engine in Java that I started in 2020. It loads creatures from a live API, settles who moves first and saves battles mid-fight. Play it as NigiriMon, a TypeScript port that matches the Java on all 300 recorded attacks, and take a team of sushi creatures through a run of seven rivals.',
   demo: () => (
     <div className="sushi" aria-hidden="true">
       {['wasabuff', 'sakeshi', 'ebiblade', 'tamagolem'].map((id) => <Sprite key={id} id={id} />)}

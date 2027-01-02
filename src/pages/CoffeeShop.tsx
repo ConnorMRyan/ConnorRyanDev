@@ -399,7 +399,7 @@ export default function CoffeeShop() {
         </ol>
       </section>
 
-      <section className="prose">
+      <section className="prose" id="results">
         <h2>What the first tests show</h2>
         <p>The mazes above use simple table-based learning. These tests use neural networks trained with PPO, and the results are mixed.</p>
         <dl>
@@ -407,6 +407,8 @@ export default function CoffeeShop() {
           <dd>In a small maze with one safe path, three agents learned the way from one that already knew it. Sharing took them from 0% to 98%. Copying strength matters, too: the original default was so gentle that they averaged 2%, so CoffeeShop now copies four times as fast by default and reaches 98% that way as well. <a href="/notes/finish-line/">Choosing what to share made the difference</a>.</dd>
           <dt>In Overcooked, it depends on the kitchen</dt>
           <dd>In a kitchen where neither cook can score alone, agents that shared whole routes averaged 59 points. Agents that relearned only from their own best steps averaged 33. In an easier kitchen the order flipped: 66 points with sharing and 135 without it. Each average covers ten runs. I haven’t tested why the kitchens differ.</dd>
+          <dt>In Crafter, sharing hurt</dt>
+          <dd>Crafter is a small survival game where agents gather, build and fight. Over a million steps each, agents that shared scored 3.7. Agents that relearned only from their own experience scored 4.9, and agents that did neither scored 5.1. Each figure averages five runs. The likely cause is that copying four players at once blurs their habits together: agents that shared ended up close to choosing at random. I looked for that after seeing the scores, so it’s a strong hint and not proof. <a href={`${GITHUB}/CoffeeShop/blob/92c883f/results/crafter_sharing.md`}>See the full results</a>.</dd>
           <dt>One bad agent can spoil it</dt>
           <dd>When one agent lied about its rewards, the two safeguards in the paper draft didn’t reliably stop it. Trusting others only when copying them pays off worked better, but it gives up too early on skills that are slow to learn.</dd>
           <dt>Learned openness mostly guards against late lies</dt>
@@ -420,9 +422,9 @@ export default function CoffeeShop() {
           <dt>Built so far</dt>
           <dd>The critic, the priority buffer, a PPO agent, openness-weighted imitation, three defenses against bad agents, a population diversity metric, and wrappers for Overcooked, Crafter and NetHack.</dd>
           <dt>Still to prove</dt>
-          <dd>The main claim in the paper draft: that agents do better when openness rises with their own uncertainty than when it’s fixed. The first test, in small mazes, gives it only narrow support, and it hasn’t been compared in a bigger world yet. The adaptive demo above uses a simpler rule of its own.</dd>
+          <dd>The main claim in the paper draft: that agents do better when openness rises with their own uncertainty than when it’s fixed. The first test, in small mazes, gives it only narrow support, and it hasn’t been compared in a bigger world yet. Crafter tested only a fixed openness. The adaptive demo above uses a simpler rule of its own.</dd>
           <dt>Next</dt>
-          <dd>Find out why sharing helps in one Overcooked kitchen and not the other, then run Crafter against a plain PPO baseline. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
+          <dd>Try a gate in Crafter, where an agent copies a peer only while that peer is ahead, and find out why sharing helps in one Overcooked kitchen and not the other. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
         </dl>
         <p>
           See the <a href={`${GITHUB}/CoffeeShop`}>code on GitHub</a> or read{' '}
