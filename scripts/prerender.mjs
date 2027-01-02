@@ -1,8 +1,10 @@
 // Runs after the two Vite builds. Writes each page's content and link-preview tags into its HTML file.
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { html, PAGES, SITE } from '../dist-server/server.js';
+import { validateInternalLinks } from './validate-links.mjs';
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const renderedPages = new Map();
 
 for (const { path, title, description } of PAGES) {
   const file = `dist${path}index.html`;
@@ -36,7 +38,13 @@ for (const { path, title, description } of PAGES) {
   const page = readFileSync(file, 'utf8')
     .replace(/<title>.*<\/title>/, () => tags.join('\n    '))
     .replace('<div id="root"></div>', () => `<div id="root">${html(path)}</div>`);
+  renderedPages.set(path, page);
   writeFileSync(file, page);
+}
+
+const linkErrors = validateInternalLinks(renderedPages, (p) => existsSync(`dist${p}`));
+if (linkErrors.length > 0) {
+  throw new Error(`Broken internal links detected during prerender:\n- ${linkErrors.join('\n- ')}`);
 }
 
 const urls = PAGES.map((p) => `  <url><loc>${SITE}${p.path}</loc></url>`).join('\n');

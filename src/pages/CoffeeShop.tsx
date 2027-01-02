@@ -424,7 +424,7 @@ export default function CoffeeShop() {
           <dt>Still to prove</dt>
           <dd>The main claim in the paper draft: that agents do better when openness rises with their own uncertainty than when it’s fixed. The first test, in small mazes, gives it only narrow support, and it hasn’t been compared in a bigger world yet. Crafter tested only a fixed openness. The adaptive demo above uses a simpler rule of its own.</dd>
           <dt>Next</dt>
-          <dd>Try a gate in Crafter, where an agent copies a peer only while that peer is ahead, and find out why sharing helps in one Overcooked kitchen and not the other. I’m also building AIsaac, a training environment inspired by The Binding of Isaac.</dd>
+          <dd>Try a gate in Crafter, where an agent copies a peer only while that peer is ahead, and find out why sharing helps in one Overcooked kitchen and not the other. I’m also building <a href="/isaac-rl/">Isaac-RL</a>, a fast JAX and Rust dungeon testbed for long-horizon exploration and cross-engine transfer.</dd>
         </dl>
         <p>
           See the <a href={`${GITHUB}/CoffeeShop`}>code on GitHub</a> or read{' '}
