@@ -1,0 +1,127 @@
+import IsaacReplay from '../components/IsaacReplay';
+import ProjectFrame from '../components/ProjectFrame';
+
+/** 32 five-cell development floors from isaac-rl FLOOR.md and runs/nav_curriculum/report.json. */
+const SWAP_SCORES = [
+  { label: 'End-to-end floor PPO (v0.3)', wins: '0 / 32', pct: 0 },
+  { label: 'Learned DAgger nav + frozen combat', wins: '25 / 32', pct: 78 },
+  { label: 'Scripted nav + frozen combat', wins: '25 / 32', pct: 78 },
+  { label: 'Scripted nav + scripted combat', wins: '29 / 32', pct: 91 },
+];
+
+/** 4-core CPU throughput at 4,096 lanes, difficulty-1 template rooms (PR #1). */
+const SPEED_BARS = [
+  { label: 'jax.vmap(step) (runs both cond branches)', rate: '105k steps/s', pct: 33 },
+  { label: 'Sparse batch_step + unrolled 2D sums', rate: '316k steps/s', pct: 100 },
+];
+
+/** 5-seed difficulty-2 held-out room study from the fair-eval branch. */
+const GENERALIZATION = [
+  { label: 'Random player', rate: 9 },
+  { label: 'PPO on 9 unseen rooms', rate: 24 },
+  { label: 'PPO on seen rooms', rate: 36 },
+];
+
+export default function IsaacRL() {
+  return (
+    <ProjectFrame name="Isaac-RL">
+      <section className="isaac">
+        <div className="kiln-head">
+          <h1>Fighting wasn’t the hard part. Walking through doors was.</h1>
+          <p>
+            Isaac-RL is an asset-free, JAX-native dungeon simulator and PPO trainer informed by static reverse-engineering of a
+            classic Flash roguelike. When a combat-trained agent moved onto 5-room branching floors, it won 0 out of 32 — until
+            swapping only room-to-room navigation jumped it to 25 out of 32 with the exact same frozen combat weights.
+          </p>
+        </div>
+        <IsaacReplay />
+      </section>
+
+      <section className="prose">
+        <h2>The controller-swap diagnostic</h2>
+        <p>
+          End-to-end PPO cleared individual rooms on a 5-cell floor, then timed out before reaching the boss. Adding a
+          privileged route-potential shaping reward actually made stochastic combat clears worse. Before training longer,
+          I froze the combat checkpoint and swapped in a separate navigator only after enemies died.
+        </p>
+        <table className="bars kiln-scores">
+          <thead><tr><th scope="col">Controller</th><th scope="col">Boss wins across 32 five-cell floors</th></tr></thead>
+          <tbody>
+            {SWAP_SCORES.map((s) => (
+              <tr key={s.label}>
+                <th scope="row">{s.label}</th>
+                <td><i style={{ width: `${s.pct * 0.8}%` }} />{s.wins} ({s.pct}%)</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          The combat policy already knew how to fight the boss — it had just been trained to dodge away from walls, so its
+          movement head fought committing through doorways. Training a small local-movement MLP with DAgger (30,591 expert
+          labels) matched the scripted navigator on both 32-floor development batches (25/32 wins each, zero timeouts).
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>3× faster on CPU without changing a single trajectory</h2>
+        <p>
+          Under <code>jax.vmap</code>, a per-lane <code>lax.cond</code> runs both branches for every environment — rebuilding
+          a room on every step even when only one lane cleared. Gathering only active transitions into sparse slabs and writing
+          out 2D vector sums by hand (XLA on CPU reduces size-2 minor axes slowly) tripled environment throughput while keeping
+          checkpoint evaluations identical.
+        </p>
+        <table className="bars kiln-scores">
+          <thead><tr><th scope="col">Stepping path (4 CPU cores, 4,096 lanes)</th><th scope="col">Environment transitions / sec</th></tr></thead>
+          <tbody>
+            {SPEED_BARS.map((s) => (
+              <tr key={s.label}>
+                <th scope="row">{s.label}</th>
+                <td><i style={{ width: `${s.pct * 0.78}%` }} />{s.rate}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="prose">
+        <h2>Held-out rooms, not just held-out seeds</h2>
+        <p>
+          Evaluating on new random seeds still reused the same 31 room layouts from training. Splitting off 9 unseen rooms
+          across 5 training seeds showed a clear memorization gap alongside genuine transfer:
+        </p>
+        <table className="bars kiln-scores">
+          <thead><tr><th scope="col">Difficulty-2 three-room evaluation</th><th scope="col">Full episode clear rate</th></tr></thead>
+          <tbody>
+            {GENERALIZATION.map((s) => (
+              <tr key={s.label}>
+                <th scope="row">{s.label}</th>
+                <td><i style={{ width: `${s.rate * 1.8}%` }} />{s.rate}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="prose">
+        <h2>Two engines, one transfer contract</h2>
+        <p>
+          Forcing hundreds of heterogeneous items and enemy state machines through XLA fights what JAX is good at. The
+          roadmap splits the work cleanly: keep JAX as a curated, fast GPU training simulator (Chapters 1–3, parameterized
+          enemy archetypes, structured observations and memory), and build a native Rust/C++ engine for exhaustive game parity
+          and a WASM client. The acceptance bar isn’t raw JAX steps per second — it’s whether a JAX-trained policy wins inside
+          the native engine, and eventually whether agents can share experience across floors via <a href="/coffeeshop/">CoffeeShop</a>.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>About this demo</h2>
+        <p>
+          The interactive side-by-side demo above is an independent TypeScript adaptation of the JAX 5-room floor mechanics
+          running on procedural rooms, so you can generate new floor trees live in your browser and watch the doorway-navigation
+          bottleneck directly. No original game assets, executables or derived room-bank files are bundled; all bar-chart
+          numbers come from actual measured runs in the private <code>isaac-rl</code> repository.
+        </p>
+      </section>
+    </ProjectFrame>
+  );
+}

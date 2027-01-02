@@ -6,6 +6,7 @@ import Blueprints from './pages/Blueprints';
 import CoffeeShop from './pages/CoffeeShop';
 import Dooom from './pages/Dooom';
 import Home from './pages/Home';
+import IsaacRL from './pages/IsaacRL';
 import Kilnrun from './pages/Kilnrun';
 import Nadir from './pages/Nadir';
 import NigiriMon from './pages/NigiriMon';
@@ -29,6 +30,7 @@ const components: Record<PagePath, ComponentType> = {
   '/redistricting/': Redistricting,
   '/nadir/': Nadir,
   '/coffeeshop/': CoffeeShop,
+  '/isaac-rl/': IsaacRL,
   '/dooom/': Dooom,
   '/kilnrun/': Kilnrun,
   '/nigirimon/': NigiriMon,

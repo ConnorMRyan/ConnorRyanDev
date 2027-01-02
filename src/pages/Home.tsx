@@ -21,9 +21,10 @@ const more: { name: string; text: string; tech: string; status?: string; href?: 
   },
   {
     name: 'AIsaac (earlier work)',
-    text: 'A reinforcement learning agent for The Binding of Isaac. It trains in a Python simulation inspired by the game. Early versions ran DQN across parallel environments, and the current one uses PPO, with an experimental DreamerV3 alongside. For the real game, a socket server takes in its state as JSON and answers with button presses.',
+    text: 'The earlier PyTorch/Stable-Baselines3 prototype that led to Isaac-RL. Early versions ran DQN across parallel environments, later moving to PPO and an experimental DreamerV3, with a socket server bridging JSON game state to button presses.',
     tech: 'Python, PyTorch, Stable-Baselines3',
-    status: 'In development, source not public',
+    status: 'Superseded by Isaac-RL (/isaac-rl/)',
+    href: '/isaac-rl/',
   },
   {
     name: 'RuneLite Plugin',

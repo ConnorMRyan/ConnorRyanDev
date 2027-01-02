@@ -15,6 +15,7 @@ const CARDS = [
   { id: 'blueprints', path: '/blueprints/', pick: '.plan-view', wait: 3500, title: 'A PDF you can measure', text: 'BluePrints reads drawings as geometry', bg: '#123a8c', ink: '#fff', size: 72, fit: 'contain' },
   { id: 'zetastar', path: '/zetastar/', pick: '.battle', wait: 12000, title: 'Outgunned, then unstoppable', text: 'A StarCraft II bot’s comeback win', bg: '#11182b', ink: '#fff', size: 64, fit: 'contain' },
   { id: 'kilnrun', path: '/kilnrun/', pick: '.kiln-pair > :first-child svg', wait: 2500, title: 'Can you beat the bot?', text: 'Kilnrun, a game for testing learning agents', bg: '#19272e', ink: '#fff', size: 72, fit: 'contain' },
+  { id: 'isaac-rl', path: '/isaac-rl/', pick: '.kiln-pair > :last-child .isaac-stage', wait: 2500, title: '0/32 to 25/32', text: 'Isaac-RL, a JAX dungeon simulator and PPO trainer', bg: '#241c1a', ink: '#fff', size: 76, fit: 'contain' },
   { id: 'readme', path: '/readme/', pick: '.readme blockquote', wait: 300, title: 'README for Future Employers', text: 'What I value, and what I won’t compromise', bg: '#11182b', ink: '#fff', size: 62, fit: 'contain' },
 ];
 

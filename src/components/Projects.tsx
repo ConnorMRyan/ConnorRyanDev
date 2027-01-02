@@ -5,6 +5,7 @@ import { useMotion } from '../live/useLoop';
 import Sprite from '../nigirimon/Sprite';
 import { project, source, type ProjectName } from '../projects';
 import Battle, { END } from './Battle';
+import { IsaacAttract } from './IsaacReplay';
 import { KilnrunAttract } from './KilnrunReplay';
 import Mazes from './Mazes';
 import Plan from './Plan';
@@ -47,6 +48,12 @@ const coffeeShop: Project = {
   color: 'blue',
   text: 'My framework for AI agents that learn from each other. They pool their experience, and a central Mediator scores which steps are worth copying. In this small demo, yellow trails show the way out as the agents learn it.',
   demo: (motion) => <Mazes openness={0.5} running={motion} limit={600} label="Agents sharing experience" />,
+};
+const isaacRL: Project = {
+  name: 'Isaac-RL',
+  color: 'isaac',
+  text: 'An asset-free JAX dungeon simulator and PPO trainer that steps 316k transitions a second on CPU. Watch a controller swap take the same frozen combat weights from 0/32 floor wins to 25/32 across branching rooms and a boss.',
+  demo: (motion) => <IsaacAttract playing={motion} />,
 };
 const zetaStar: Project = {
   name: 'ZetaStar',
@@ -94,7 +101,7 @@ function Tile({ project: p, motion }: { project: Project; motion: boolean }) {
 
 const GROUPS = [
   { title: 'Engines and tools', projects: [epsilon, pokeMaven, bluePrints, dooom] },
-  { title: 'AI and optimization', projects: [coffeeShop, kilnrun, nadir, zetaStar] },
+  { title: 'AI and optimization', projects: [coffeeShop, isaacRL, kilnrun, nadir, zetaStar] },
 ];
 
 export default function Projects() {
@@ -103,13 +110,15 @@ export default function Projects() {
     <section className="band projects" id="projects" aria-labelledby="projects-title">
       <div className="band-head">
         <h2 id="projects-title">Projects</h2>
-        <p>Try each one in your browser. All but one have their code on GitHub.</p>
+        <p>Try each one in your browser. Most have their code on GitHub.</p>
         <button aria-pressed={!motion} onClick={toggleMotion}>{motion ? 'Pause the demos' : 'Play the demos'}</button>
       </div>
       {GROUPS.map((g) => (
         <div key={g.title} className="project-group">
           <h3>{g.title}</h3>
-          <div className="fours">{g.projects.map((p) => <Tile key={p.name} project={p} motion={motion} />)}</div>
+          <div className={g.projects.length === 5 ? 'fours five' : 'fours'}>
+            {g.projects.map((p) => <Tile key={p.name} project={p} motion={motion} />)}
+          </div>
         </div>
       ))}
     </section>
