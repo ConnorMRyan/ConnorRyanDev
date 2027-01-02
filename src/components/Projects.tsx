@@ -4,7 +4,7 @@ import { LANDSCAPES } from '../live/optimizers';
 import { useMotion } from '../live/useLoop';
 import Sprite from '../nigirimon/Sprite';
 import { project, source, type ProjectName } from '../projects';
-import Battle, { END } from './Battle';
+import Battle, { WIN } from './Battle';
 import { IsaacAttract } from './IsaacReplay';
 import { KilnrunAttract } from './KilnrunReplay';
 import Mazes from './Mazes';
@@ -22,7 +22,7 @@ interface Project {
 /** The replay, from the moment the attack starts. */
 function Comeback({ playing }: { playing: boolean }) {
   const [t, setT] = useState(375);
-  return <Battle t={t} playing={playing} onTime={(next) => setT(next >= END ? 375 : next)} />;
+  return <Battle t={t} playing={playing} onTime={(next) => setT(next >= WIN.end ? 375 : next)} />;
 }
 
 const epsilon: Project = {

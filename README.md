@@ -36,7 +36,7 @@ publishes to GitHub Pages.
 
 - `src/data/blueprint.json` and `public/blueprints/` come from running the BluePrints engine on its sample sheets, with
   `scripts/blueprint.py`.
-- `src/data/zetastar.json` is one saved ZetaStar game against the VeryHard AI, decoded by `scripts/zetastar.py`.
+- `src/data/zetastar.json` and `zetastar-terran.json` are two saved ZetaStar games against the VeryHard AI, a win and a loss, decoded by `scripts/zetastar.py`.
 - `src/data/ohio.json` holds Ohio's people (2010) and presidential votes (2016) in five-kilometer squares. `scripts/ohio.py`
   makes it from the precinct data of the [Metric Geometry and Gerrymandering Group](https://github.com/mggg-states/OH-shapefiles).
   Both are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not this repo's license.
