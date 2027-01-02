@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Annealer, compactness, efficiencyGap, madeUp, mulberry32, POPULATION_TOLERANCE, type Place } from '../src/live/annealer.ts';
 import { OHIO } from '../src/live/ohio.ts';
-import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
+import { BUDGET, LANDSCAPES, moved, Race } from '../src/live/optimizers.ts';
 import { drawn, maze, Population, randomMaze, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
 import { blocked, castRay, Game, isWall, SPRITES } from '../src/dooom/engine.ts';
 import { DISTRICTS, plans, voters } from '../src/redistricting.ts';
@@ -91,6 +91,29 @@ test('CMA-ES finds the bottom of Ackley, and nobody spends more than one step ov
     return race.runners.find((r) => r.id === 'cma')!.error < 1e-3;
   });
   assert.ok(found.length >= 4);
+});
+
+test('a moved landscape keeps its lowest value, at the new place', () => {
+  for (const land of LANDSCAPES) {
+    const copy = moved(land);
+    assert.ok(Math.abs(land.f(...land.lowest) - land.minimum) < 1e-3);
+    assert.ok(Math.abs(copy.f(...copy.lowest) - land.minimum) < 1e-3);
+  }
+});
+
+test('Powell solves Rastrigin only while its lowest point sits in the center', () => {
+  const solved = (land: (typeof LANDSCAPES)[number]) => {
+    let count = 0;
+    for (let i = 0; i < 100; i++) {
+      const race = new Race(land, [-2.4 + 0.53 * (i % 10), -2.3 + 0.5 * Math.floor(i / 10)], mulberry32(i));
+      race.advance(BUDGET);
+      if (race.runners.find((r) => r.id === 'powell')!.error < 0.01) count++;
+    }
+    return count;
+  };
+  const rastrigin = LANDSCAPES.find((l) => l.id === 'rastrigin')!;
+  assert.equal(solved(rastrigin), 100);
+  assert.ok(solved(moved(rastrigin)) < 40);
 });
 
 test('agents that share learn the maze and agents on their own do not', () => {
