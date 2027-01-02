@@ -51,38 +51,38 @@ export default function Loader({ loaded, onLoad }: { loaded?: number; onLoad: (g
     };
   }, []);
 
+  // A drop can land anywhere, so bring the message to wherever the visitor is.
+  const message = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (problem) message.current!.scrollIntoView({ block: 'center' });
+  }, [problem]);
+
   return (
     <div className={`loader${over ? ' over' : ''}`}>
-      <div>
-        {loaded ? (
-          <p><b>You’re playing with {loaded} creatures from your own file.</b> They’ll be gone when you close or reload this page, so drop the file in again to continue a run.</p>
-        ) : (
-          <>
-            <p><b>Have your own copy of Pokémon Emerald?</b> Drop in the US Game Boy Advance file (.gba) to play with its creatures, stats, moves and pictures instead of sushi.</p>
-            <p>The file is read right here in your browser. It’s never uploaded or stored.</p>
-          </>
-        )}
-        <p className="wrong" role="alert">{problem}</p>
-      </div>
-      <div>
-        {loaded ? (
+      {loaded ? (
+        <p>
+          Playing with {loaded} creatures from your own file. They’ll be gone when you reload, so load it again to continue a run.{' '}
           <button onClick={() => onLoad(undefined)}>Back to sushi</button>
-        ) : (
+        </p>
+      ) : (
+        <p>
+          Bonus: if you have your own copy of Pokémon Emerald (US, .gba), you can play with its creatures. The file never leaves your browser.{' '}
           <button disabled={busy} onClick={() => input.current!.click()}>{busy ? 'Reading…' : 'Choose a file'}</button>
-        )}
-        <input
-          ref={input}
-          type="file"
-          accept=".gba"
-          tabIndex={-1}
-          aria-label="Game file"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            e.target.value = '';
-            if (file) void open(file);
-          }}
-        />
-      </div>
+        </p>
+      )}
+      <p ref={message} className="wrong" role="alert">{problem}</p>
+      <input
+        ref={input}
+        type="file"
+        accept=".gba"
+        tabIndex={-1}
+        aria-label="Game file"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (file) void open(file);
+        }}
+      />
     </div>
   );
 }

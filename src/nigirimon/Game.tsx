@@ -44,6 +44,11 @@ function useSave(cast: Cast): [Save, (change: (old: Save) => Save) => void] {
 
 export default function Game() {
   const [rom, setRom] = useState<RomGame>();
+  const [switched, setSwitched] = useState(false);
+  const load = (game: RomGame | undefined) => {
+    setSwitched(true);
+    setRom(game);
+  };
   const cast = useMemo<Cast>(
     () => (rom ? { id: 'emerald', types: [...SUSHI.types, 'dark', 'steel'], species: rom.species } : SUSHI),
     [rom],
@@ -51,7 +56,7 @@ export default function Game() {
   return (
     <CastContext value={cast}>
       <ArtContext value={rom?.art}>
-        <Table key={cast.id} loader={<Loader loaded={rom?.species.length} onLoad={setRom} />} />
+        <Table key={cast.id} switched={switched} loader={<Loader loaded={rom?.species.length} onLoad={load} />} />
       </ArtContext>
     </CastContext>
   );
@@ -63,7 +68,8 @@ type Screen =
   | { kind: 'course'; run: Run; start: Battle }
   | { kind: 'between' };
 
-function Table({ loader }: { loader: ReactNode }) {
+/** When the creatures have just been switched, the page goes back up to show the new ones. */
+function Table({ loader, switched }: { loader: ReactNode; switched: boolean }) {
   const cast = useContext(CastContext);
   const [picked, setPicked] = useState<Species[]>([]);
   const [screen, setScreen] = useState<Screen>({ kind: 'pick' });
@@ -71,7 +77,7 @@ function Table({ loader }: { loader: ReactNode }) {
   const top = useRef<HTMLDivElement>(null);
 
   const scene = screen.kind === 'single' ? `single ${screen.round}` : screen.kind === 'course' ? `course ${screen.run.course}` : screen.kind;
-  const moved = useRef(false);
+  const moved = useRef(switched);
   useEffect(() => {
     if (moved.current) top.current?.scrollIntoView({ block: 'start' });
     moved.current = true;
@@ -144,7 +150,6 @@ function Table({ loader }: { loader: ReactNode }) {
   } else {
     content = (
       <>
-        {loader}
         <Picker
           picked={picked}
           setPicked={setPicked}
@@ -153,6 +158,7 @@ function Table({ loader }: { loader: ReactNode }) {
           onSingle={single}
           onResume={resume}
         />
+        {loader}
       </>
     );
   }
