@@ -40,6 +40,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           Every demo on this site was written from scratch, without game, chart or 3D libraries.{' '}
           <a className="inline" href={`${GITHUB}/ConnorRyanDev`}>See the source code</a>
         </p>
+        <p className="version">{import.meta.env.VITE_VERSION}</p>
       </footer>
     </>
   );
