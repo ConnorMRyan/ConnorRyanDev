@@ -1,26 +1,37 @@
 import { useState } from 'react';
+import Ranking from './Ranking';
 import results from '../data/nadir.json' with { type: 'json' };
 
-const SIZES = ['2', '10'] as const;
+const SIZES = ['2', '5', '10', '20'] as const;
 
 /** Connor's benchmark as a grid: how often each optimizer found each function's minimum. */
 export default function Heatmap() {
   const [size, setSize] = useState<(typeof SIZES)[number]>('10');
-  const { optimizers, functions, hits } = results.dims[size];
+  const { functions, hits, budget } = results.dims[size];
+  const optimizers = results.ranking.map((r) => r.name);
 
   return (
     <section className="benchmark">
+      <h2>A fair race has a new winner</h2>
+      <p>
+        I rebuilt ProjectNadir’s rules so that every optimizer gets the same problems and the same budget, then ran{' '}
+        {results.trials.toLocaleString('en')} trials. L-BFGS-B, which follows gradients, came first. My own CMA-ES came third,
+        right behind Powell’s method. Each bar shows the places an optimizer could hold if the set of functions were different,
+        so optimizers whose bars overlap are close.
+      </p>
+      <Ranking />
       <div className="benchmark-head">
         <div>
-          <h2>Ten dimensions separate the best from the rest</h2>
+          <h2>What each one can solve</h2>
           <p>
             This chart compares ProjectNadir’s {optimizers.length} optimizers on {functions.length} test functions. Each square shows how many of{' '}
-            {results.starts} random starts finished within {results.tolerance} of the true minimum, so darker is better.
+            {results.starts} random starts got within {results.tolerance} of the true minimum, so darker is better. In {size} dimensions, each start gets {budget.toLocaleString('en')} evaluations.
           </p>
         </div>
-        <div role="group" aria-label="Dimensions">
+        <div role="group" aria-label="Number of dimensions">
+          <span>Dimensions</span>
           {SIZES.map((s) => (
-            <button key={s} aria-pressed={s === size} onClick={() => setSize(s)}>{s} dimensions</button>
+            <button key={s} aria-pressed={s === size} onClick={() => setSize(s)}>{s}</button>
           ))}
         </div>
       </div>
@@ -58,29 +69,29 @@ export default function Heatmap() {
         </table>
       </div>
       <p className="note">
-        A dash means the benchmark skipped that pair because the function has no gradient. It wrongly skipped Powell, Nelder-Mead and COBYLA too, which don’t need one.
+        A dash means the function has no gradient and the optimizer needs one.
       </p>
       <div className="reading">
         <div>
-          <h3>Why Powell wins</h3>
+          <h3>Same budget for everyone</h3>
           <p>
-            Partly because the test is easy for it. Many of these functions have their minimum at the exact center of the search
-            area and can be solved one axis at a time, which suits Powell’s method. When I moved the minimum of Rastrigin slightly
-            off center, Powell went from solving 20 of 20 runs to none. I’m rerunning the benchmark with moved and rotated functions.
+            Every optimizer gets the same number of evaluations, and each gradient counts as one. An optimizer that stops early
+            starts again from a new random position, and the best point it finds is the one that counts.
           </p>
         </div>
         <div>
-          <h3>Why Adam barely scores</h3>
+          <h3>No lucky centers</h3>
           <p>
-            The benchmark gives Adam a step size of 0.001 and at most 1,000 steps, so from most starting points it can’t travel far
-            enough to reach the minimum. The result says more about those settings than about Adam.
+            Many textbook functions have their minimum at the exact center of the search area. Here almost every function is moved
+            to a random place and rotated in each trial. My first version didn’t do that, and it flattered Powell’s method.{' '}
+            <a href="/notes/benchmark/">I wrote about that here.</a>
           </p>
         </div>
         <div>
-          <h3>Not an equal race</h3>
+          <h3>Gradients win it</h3>
           <p>
-            The benchmark limits most optimizers by iterations, and some use far more function evaluations per iteration than
-            others. An earlier version also broke three of these functions. <a href="/notes/benchmark/">I wrote about both here.</a>
+            L-BFGS-B is given each function’s exact slope, which real problems don’t always offer. When it had to estimate the
+            slope from extra evaluations instead, it came third, close behind Powell and CMA-ES.
           </p>
         </div>
       </div>
