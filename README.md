@@ -45,9 +45,7 @@ publishes to GitHub Pages.
 - `src/data/redistricting.json` holds output from the [Epsilon_Systems](https://github.com/ConnorMRyan/Epsilon_Systems)
   simulator: voter seed 42, bisection start, 300 runs per target (seeds 42 to 341), keeping the most compact map that hit
   each target. Compactness is recomputed with the full district perimeter.
-- `src/data/nadir.json` counts, for each optimizer and function in
-  [ProjectNadir](https://github.com/ConnorMRyan/ProjectNadir), how many of 10 random starts ended within 0.01 of the true
-  minimum. It was run at commit 173b75d, in 2 and 10 dimensions, with the project's default settings. NGOpt, Ellipsoid, Discus and Zakharov are left out, because the
-  project's overflow guards and warnings-as-errors stop most of those runs.
-
+- `src/data/nadir.json` holds the ranking from [ProjectNadir](https://github.com/ConnorMRyan/ProjectNadir) and how many of 10
+  random starts each optimizer solved on each function, in 2, 5, 10 and 20 dimensions. It comes from
+  `python run_benchmark.py --num-starts 10` and `scripts/nadir.py`.
 - `src/data/kilnrun-rooms.json` contains four rooms from the official Basic-Clear-v1 test levels, with the scripted bot's and the random player's runs stored as their actions (Kilnrun commit `7a0418c`). `src/live/kilnrunGame.ts` is a TypeScript port of the Basic-Clear-v1 rules, including where they round to 32 bits. `tests/fixtures/kilnrun-runs.json` holds both runs for the first 256 test levels with a checksum of the state after every tick, and `tests/kilnrun-game.test.ts` checks that the port reproduces all 512. Both files come from Kilnrun's `scripts/export_demo.py`, which plays the levels as `python -m kilnrun.evaluate` does. Enemies are drawn slightly behind their real position to hide the tile-by-tile steering; the rules use the real one.
