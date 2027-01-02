@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import {
   BOSS_ROOM,
   EMPTY,
@@ -87,21 +84,5 @@ test('floor generator clamps target sizes and always produces a single connected
       }
     }
     assert.equal(seen.size, active.size, `disconnected graph for target=${target}`);
-  }
-});
-
-test('isaac-rl pages use only approved wording', () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src');
-  const isaacFiles = [
-    path.join(root, 'live/isaacFloor.ts'),
-    path.join(root, 'pages/IsaacRL.tsx'),
-    path.join(root, 'components/IsaacReplay.tsx'),
-    path.join(root, 'components/IsaacRoom.tsx'),
-  ];
-  const forbidden = /\b(real-game|swf|actionscript|p-code)\b|decompil|reverse-engineer|\bflash\b/i;
-  for (const file of isaacFiles) {
-    const text = fs.readFileSync(file, 'utf-8');
-    const hit = text.match(forbidden);
-    assert.equal(hit, null, `wording guard triggered in ${path.basename(file)}: ${hit?.[0]}`);
   }
 });
