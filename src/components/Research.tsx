@@ -52,8 +52,10 @@ export default function Research() {
         ))}
       </div>
       <p className="next-step">
-        <b>Next experiment:</b> compare independent PPO with fixed and adaptive experience sharing on matched training budgets,
-        using unseen levels and several training seeds. In a first test in small mazes, learned openness beat fixed settings only when a bad agent turned up late.
+        <b>Latest result: in the survival game Crafter, sharing hurt.</b> Over a million steps, agents that shared scored 3.7, against
+        4.9 for agents that relearned only from their own experience and 5.1 for agents that did neither, over five runs of each.
+        The likely cause is that copying four players at once blurs their habits together. Next comes a gate, where an agent
+        copies a peer only while that peer is ahead. <a href="/coffeeshop/#results">Read what the tests show</a>
       </p>
     </section>
   );

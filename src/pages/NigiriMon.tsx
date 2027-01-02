@@ -74,7 +74,7 @@ export default function NigiriMon() {
       <section className="prose">
         <h2>How it’s tested</h2>
         <p>
-          44 tests cover turn order, damage, stat boosts, the computer’s choices and data loading, and they run on every push.
+          49 tests cover turn order, damage, stat boosts, the computer’s choices and data loading, and they run on every push.
           None of them needs the internet, because a small local web server stands in for PokeAPI. One test confirms that each
           creature is only downloaded once, and another that a made-up name can’t reach files outside the data folder.
         </p>
