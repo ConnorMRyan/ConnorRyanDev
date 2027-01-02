@@ -4,7 +4,9 @@ import { Annealer, compactness, efficiencyGap, madeUp, mulberry32, POPULATION_TO
 import { OHIO } from '../src/live/ohio.ts';
 import { BUDGET, LANDSCAPES, moved, Race } from '../src/live/optimizers.ts';
 import { drawn, maze, Population, randomMaze, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
-import { blocked, castRay, Game, isWall, SPRITES } from '../src/dooom/engine.ts';
+import { blocked, castRay, distances, Game, IDLE, isWall, SPRITES, WEAPONS } from '../src/dooom/engine.ts';
+import { LEVELS } from '../src/dooom/maps.ts';
+import { synthesize } from '../src/dooom/sound.ts';
 import neutral from '../src/data/neutral.json' with { type: 'json' };
 import { DISTRICTS, plans, voters } from '../src/redistricting.ts';
 
@@ -240,8 +242,8 @@ test('a liar ruins a group that trusts everyone, but not one where trust is earn
 });
 
 test('rays stop at walls', () => {
-  assert.ok(Math.abs(castRay(1.5, 1.5, Math.PI).depth - 0.5) < 1e-6);
-  assert.ok(Math.abs(castRay(1.5, 1.5, 0).depth - 12.5) < 1e-6);
+  assert.ok(Math.abs(castRay(LEVELS[0].rows, 1.5, 1.5, Math.PI).depth - 0.5) < 1e-6);
+  assert.ok(Math.abs(castRay(LEVELS[0].rows, 1.5, 1.5, 0).depth - 12.5) < 1e-6);
 });
 
 test('the autopilot clears the first wave without leaving the map', () => {
@@ -250,11 +252,69 @@ test('the autopilot clears the first wave without leaving the map', () => {
     for (let t = 0; t < 120_000 && g.phase === 'playing'; t += 16) {
       if (g.ammo === 0) g.startReload();
       g.update(16, g.autopilot());
-      assert.ok(!isWall(g.x, g.y));
+      assert.ok(!isWall(g.map, g.x, g.y));
     }
     return g.phase === 'clear';
   });
   assert.ok(cleared.length >= 4, `cleared ${cleared.length} of 6`);
+});
+
+/** A game on the first map with one enemy in front of the player, and nothing else around. */
+function duel(kind: 'demon' | 'spitter', distance: number): Game {
+  const g = new Game(mulberry32(1));
+  g.pickups = [];
+  g.y = 8.5;
+  g.enemies = [{ kind, x: g.x + distance, y: g.y, health: kind === 'demon' ? 3 : 2, flash: 0, charge: 0, quiet: 1e9, angle: 0 }];
+  return g;
+}
+
+test('every DOOOM map is closed, and its start leads to every open square', () => {
+  for (const { rows, start } of LEVELS) {
+    assert.ok(rows.length === 15 && rows.every((row) => row.length === 15));
+    assert.ok([...rows[0], ...rows[14], ...rows.map((r) => r[0]), ...rows.map((r) => r[14])].every((ch) => ch === '#'));
+    const open = rows.join('').replaceAll('#', '').length;
+    assert.equal(distances(rows, { x: start[0], y: start[1] }).size, open);
+  }
+});
+
+test('the shotgun kills a demon up close but not across the room, and the pistol reaches both', () => {
+  for (const [weapon, distance, health] of [[1, 2, 0], [1, 10, 2], [0, 2, 2], [0, 10, 2]]) {
+    const g = duel('demon', distance);
+    const [demon] = g.enemies;
+    g.swap(weapon);
+    g.update(16, { ...IDLE, fire: true });
+    assert.equal(demon.health, health, `${WEAPONS[weapon].name} at ${distance}`);
+  }
+});
+
+test('shells run out, and bullets do not', () => {
+  const g = duel('demon', 10);
+  g.enemies[0].health = 1e9;
+  g.health = 1e9;
+  g.swap(1);
+  for (let t = 0; t < 60_000 && g.weapon === 1; t += 16) g.update(16, { ...IDLE, fire: true });
+  assert.deepEqual([g.weapon, g.loaded[1], g.shells], [0, 0, 0]);
+  for (let t = 0; t < 30_000; t += 16) g.update(16, { ...IDLE, fire: true });
+  assert.ok(g.loaded[0] > 0 || g.reload > 0);
+});
+
+test('a spitter hits a player who stands still and misses one who steps aside', () => {
+  const still = duel('spitter', 3.5);
+  for (let t = 0; t < 5000 && still.health === 100; t += 16) still.update(16, IDLE);
+  assert.equal(still.health, 88);
+  assert.ok(Math.abs(still.hurtFrom) < 0.1, 'the hit came from straight ahead');
+
+  const quick = duel('spitter', 3.5);
+  while (quick.fireballs.length === 0) quick.update(16, IDLE);
+  while (quick.fireballs.length > 0) quick.update(16, { ...IDLE, strafe: 1 });
+  assert.equal(quick.health, 100);
+});
+
+test('every sound can be heard without clipping', () => {
+  for (const name of ['pistol', 'shotgun', 'reload', 'step', 'growl', 'spit', 'hit', 'death', 'hurt', 'pickup', 'clear', 'dead'] as const) {
+    const peak = synthesize(name, 8000).reduce((most, s) => Math.max(most, Math.abs(s)), 0);
+    assert.ok(peak > 0.05 && peak <= 1, `${name} peaks at ${peak}`);
+  }
 });
 
 test('enemies go around corners without touching a wall, and always arrive', () => {
@@ -264,7 +324,7 @@ test('enemies go around corners without touching a wall, and always arrive', () 
     const first = new Map(g.enemies.map((e) => [e, Math.hypot(e.x - g.x, e.y - g.y)]));
     for (let t = 0; t < 40000; t += 16) {
       g.update(16, { forward: 0, strafe: 0, turn: 0, fire: false });
-      for (const e of g.enemies) assert.ok(!blocked(e.x, e.y, (SPRITES[e.kind].scale * SPRITES[e.kind].ratio) / 2), `${e.x}, ${e.y}`);
+      for (const e of g.enemies) assert.ok(!blocked(g.map, e.x, e.y, (SPRITES[e.kind].scale * SPRITES[e.kind].ratio) / 2), `${e.x}, ${e.y}`);
     }
     for (const e of g.enemies) assert.ok(Math.hypot(e.x - g.x, e.y - g.y) < 2.5, `started ${first.get(e)} away`);
   }
