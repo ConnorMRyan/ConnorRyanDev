@@ -90,7 +90,7 @@ test('floor generator clamps target sizes and always produces a single connected
   }
 });
 
-test('isaac-rl public source files stay clean-room', () => {
+test('isaac-rl pages use only approved wording', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src');
   const isaacFiles = [
     path.join(root, 'live/isaacFloor.ts'),
@@ -102,6 +102,6 @@ test('isaac-rl public source files stay clean-room', () => {
   for (const file of isaacFiles) {
     const text = fs.readFileSync(file, 'utf-8');
     const hit = text.match(forbidden);
-    assert.equal(hit, null, `clean-room guard triggered in ${path.basename(file)}: ${hit?.[0]}`);
+    assert.equal(hit, null, `wording guard triggered in ${path.basename(file)}: ${hit?.[0]}`);
   }
 });
