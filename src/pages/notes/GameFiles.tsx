@@ -161,7 +161,7 @@ export default function GameFiles() {
       </p>
       <p>
         Blue, Yellow, Gold, Silver, Diamond, Pearl, HeartGold, SoulSilver, White and White 2 haven’t been tried with a real copy,
-        and neither has an unedited Crystal. The page will read those ten games if it can, and tells you they’re untested. Other regions’ versions aren’t supported.
+        and neither has an unedited Crystal. The page will read those ten games if it can, and tells you they’re untested. Most other regions’ versions aren’t supported.
       </p>
 
       <h2>What I’d do next time</h2>
