@@ -9,7 +9,7 @@ import Dex, { MiniStats, STAT_LABEL, STATUS_LABEL, Types, type InBattle } from '
 import Loader from './Loader';
 import { Between, Condiments } from './Between';
 import {
-  battleFor, CHEFS, COURSES, EMPTY_SAVE, newRun, parseSave, shuffle, winCourse,
+  battleFor, CHEFS, COURSES, EMPTY_SAVE, newRun, parseSave, restoreBattle, saveBattle, shuffle, winCourse,
   type Run, type Save,
 } from './run.ts';
 import type { Game as RomGame } from './rom/common.ts';
@@ -62,6 +62,12 @@ export default function Game() {
   );
 }
 
+/** A button that was just switched off still counts as focused for a moment, but the browser is about to let go of it. */
+const focusLost = () => {
+  const at = document.activeElement;
+  return !at || at === document.body || at.matches(':disabled');
+};
+
 type Screen =
   | { kind: 'pick' }
   | { kind: 'single'; round: number; start: Battle }
@@ -79,7 +85,11 @@ function Table({ loader, switched }: { loader: ReactNode; switched: boolean }) {
   const scene = screen.kind === 'single' ? `single ${screen.round}` : screen.kind === 'course' ? `course ${screen.run.course}` : screen.kind;
   const moved = useRef(switched);
   useEffect(() => {
-    if (moved.current) top.current?.scrollIntoView({ block: 'start' });
+    if (moved.current) {
+      top.current?.scrollIntoView({ block: 'start' });
+      // The button that led here is gone, so the keyboard would start from the top of the page again.
+      if (focusLost()) top.current?.focus({ preventScroll: true });
+    }
     moved.current = true;
   }, [scene]);
 
@@ -93,13 +103,19 @@ function Table({ loader, switched }: { loader: ReactNode; switched: boolean }) {
     }));
   };
   const play = (run: Run) => {
-    update((old) => ({ ...old, run }));
+    update((old) => ({ ...old, run, battle: undefined }));
     setScreen({ kind: 'course', run, start: battleFor(cast, run) });
   };
-  const resume = () => (save.run!.offers.length || save.run!.course > 0 ? setScreen({ kind: 'between' }) : play(save.run!));
+  const resume = () => {
+    const run = save.run!;
+    const start = save.battle && restoreBattle(cast, run, save.battle);
+    if (start) setScreen({ kind: 'course', run, start });
+    else if (run.offers.length || run.course > 0) setScreen({ kind: 'between' });
+    else play(run);
+  };
 
   const finish = (run: Run, winner: Side, end: Battle) => {
-    if (winner === 'foe') return update((old) => ({ ...old, run: undefined }));
+    if (winner === 'foe') return update((old) => ({ ...old, run: undefined, battle: undefined }));
     const next = winCourse(cast, run, end, random);
     const won = next.course === COURSES;
     update((old) => ({
@@ -134,7 +150,11 @@ function Table({ loader, switched }: { loader: ReactNode; switched: boolean }) {
         quit="Leave and finish later"
         onQuit={pick}
         banner={<><b>Course {run.course + 1} of {COURSES}: {chef.name}</b><Condiments yours={run.condiments} rivals={run.rival.condiments} /></>}
-        onEnd={(winner, end) => finish(run, winner, end)}
+        onTurn={(battle) => {
+          const winner = winnerOf(battle);
+          if (winner) finish(run, winner, battle);
+          else update((old) => ({ ...old, battle: saveBattle(battle) }));
+        }}
         ending={(winner) => ({
           text: winner === 'foe'
             ? `Your whole team has fainted. ${chef.name} ends your run at course ${run.course + 1}.`
@@ -162,7 +182,7 @@ function Table({ loader, switched }: { loader: ReactNode; switched: boolean }) {
       </>
     );
   }
-  return <div className="game" ref={top}>{content}</div>;
+  return <div className="game" ref={top} tabIndex={-1}>{content}</div>;
 }
 
 interface PickerProps {
@@ -186,6 +206,7 @@ function Picker({ picked, setPicked, save, onRun, onSingle, onResume }: PickerPr
   };
   const left = TEAM_SIZE - picked.length;
   const [dex, setDex] = useState<string>();
+  const [sure, setSure] = useState(false);
   // Types the whole team struggles with: somebody is weak to them and nobody resists.
   const exposed = picked.length === TEAM_SIZE
     ? cast.types.filter((t) => cast.species.some((s) => s.moves.some((m) => m.power && m.type === t))
@@ -195,7 +216,7 @@ function Picker({ picked, setPicked, save, onRun, onSingle, onResume }: PickerPr
     <>
       {save.run && (
         <div className="resume">
-          <p><b>You have a run in progress.</b> Next is course {save.run.course + 1} of {COURSES}, {CHEFS[save.run.course].name}.</p>
+          <p><b>You have a run in progress.</b> {save.battle ? 'You’re in the middle of' : 'Next is'} course {save.run.course + 1} of {COURSES}, {CHEFS[save.run.course].name}.</p>
           <button className="go" onClick={onResume}>Continue your run</button>
         </div>
       )}
@@ -235,9 +256,18 @@ function Picker({ picked, setPicked, save, onRun, onSingle, onResume }: PickerPr
           <button onClick={() => setDex(picked.at(-1)?.id ?? cast.species[0].id)}>Open the dex</button>
           <button onClick={() => setPicked(shuffle(cast.species, random).slice(0, TEAM_SIZE))}>Pick for me</button>
           <button disabled={left > 0} onClick={onSingle}>Single battle</button>
-          <button className="go" disabled={left > 0} onClick={onRun}>{save.run ? 'Start a new run' : 'Start a run'}</button>
+          <button className="go" disabled={left > 0} onClick={() => (save.run ? setSure(true) : onRun())}>{save.run ? 'Start a new run' : 'Start a run'}</button>
         </div>
       </div>
+      {sure && save.run && (
+        <div className="resume sure" role="group" aria-labelledby="sure">
+          <p id="sure">A new run replaces the one you have in progress, which is on course {save.run.course + 1} of {COURSES}.</p>
+          <div>
+            <button className="go" autoFocus onClick={() => setSure(false)}>Keep my run</button>
+            <button disabled={left > 0} onClick={onRun}>Replace it</button>
+          </div>
+        </div>
+      )}
       {dex && <Dex shown={dex} onShow={setDex} onClose={() => setDex(undefined)} />}
     </>
   );
@@ -248,32 +278,44 @@ interface ArenaProps {
   banner?: ReactNode;
   quit: string;
   onQuit: () => void;
-  onEnd?: (winner: Side, end: Battle) => void;
+  /** Called as soon as a turn is decided, before it plays out, so that reloading can't undo it. */
+  onTurn?: (battle: Battle) => void;
   ending: (winner: Side) => { text: string; buttons: ReactNode };
 }
 
-function Arena({ start, banner, quit, onQuit, onEnd, ending }: ArenaProps) {
+const winnerOf = (battle: Battle) => (['player', 'foe'] as Side[]).find((s) => defeated(battle[other(s)]));
+
+/** Plays a turn, then lets the rival replace a fainted creature. */
+function playTurn(battle: Battle, action: Action): Step[] {
+  const steps = resolveTurn(battle, { player: action, foe: chooseAction(battle, 'foe') });
+  const after = steps.at(-1)!.battle;
+  if (!winnerOf(after) && fainted(activeOf(after.foe))) {
+    const sent = replace(after, 'foe', chooseReplacement(after.foe, activeOf(after.player)));
+    steps.push({ text: `The rival sent out ${activeOf(sent.foe).species.name}.`, battle: sent });
+  }
+  return steps;
+}
+
+function Arena({ start, banner, quit, onQuit, onTurn, ending }: ArenaProps) {
   const [battle, setBattle] = useState(start);
   const opening = [activeOf(start.foe).species, activeOf(start.player).species];
   const [queue, setQueue] = useState<Step[]>([]);
-  const [step, setStep] = useState<Pick<Step, 'text' | 'hit'>>({ text: `The rival sent out ${opening[0].name}. Go, ${opening[1].name}!` });
+  const [step, setStep] = useState<Pick<Step, 'text' | 'hit'>>({
+    // A battle can be picked up right after a creature fainted.
+    text: fainted(activeOf(start.player)) ? `${opening[1].name} fainted. Who goes in next?` : `The rival sent out ${opening[0].name}. Go, ${opening[1].name}!`,
+  });
   const [switching, setSwitching] = useState(false);
-  const [seen, setSeen] = useState<ReadonlySet<string>>(new Set([opening[0].id]));
+  const [seen, setSeen] = useState<ReadonlySet<string>>(
+    () => new Set(start.foe.monsters.filter((m, i) => i === start.foe.active || m.hp < m.maxHp).map((m) => m.species.id)),
+  );
   const [dex, setDex] = useState<string>();
 
   const advance = () => {
     const [next, ...rest] = queue;
     if (!next) return;
-    const after = next.battle;
-    const more = [...rest];
-    // Once a turn has played out, the rival replaces a fainted creature.
-    if (!rest.length && fainted(activeOf(after.foe)) && !defeated(after.foe) && !defeated(after.player)) {
-      const sent = replace(after, 'foe', chooseReplacement(after.foe, activeOf(after.player)));
-      more.push({ text: `The rival sent out ${activeOf(sent.foe).species.name}.`, battle: sent });
-    }
-    setBattle(after);
+    setBattle(next.battle);
     setStep(next);
-    setQueue(more);
+    setQueue(rest);
   };
   const advanceRef = useRef(advance);
   advanceRef.current = advance;
@@ -294,19 +336,28 @@ function Arena({ start, banner, quit, onQuit, onEnd, ending }: ArenaProps) {
     hidden: battle.foe.monsters.filter((m) => !seen.has(m.species.id)).length,
     facing: { mine: me, rival },
   };
-  const winner: Side | undefined = busy ? undefined : (['player', 'foe'] as Side[]).find((s) => defeated(battle[other(s)]));
-  const ended = useRef(false);
-  useEffect(() => {
-    if (!winner || ended.current) return;
-    ended.current = true;
-    onEnd?.(winner, battle);
-  });
+  const winner = busy ? undefined : winnerOf(battle);
   const end = winner && ending(winner);
   const mustReplace = !busy && !winner && fainted(me);
 
+  // Buttons are switched off or swapped out as a turn goes on, which drops the keyboard's place. This puts it back:
+  // on the message while a turn plays out, then on the last move used, or the first choice there is.
+  const arena = useRef<HTMLDivElement>(null);
+  const lastMove = useRef(0);
+  useEffect(() => {
+    if (!focusLost()) return;
+    const choices = [...arena.current!.querySelectorAll<HTMLButtonElement>('.choices button')];
+    const usual = !switching && !mustReplace && !end ? choices[lastMove.current] : undefined;
+    const next = busy ? arena.current!.querySelector<HTMLButtonElement>('.log') : usual && !usual.disabled ? usual : choices.find((b) => !b.disabled);
+    next?.focus({ preventScroll: true });
+  });
+
   const act = (action: Action) => {
     if (busy || !isLegal(battle.player, action)) return;
-    const [first, ...rest] = resolveTurn(battle, { player: action, foe: chooseAction(battle, 'foe') });
+    if (action.kind === 'move') lastMove.current = action.index;
+    const steps = playTurn(battle, action);
+    onTurn?.(steps.at(-1)!.battle);
+    const [first, ...rest] = steps;
     setSwitching(false);
     setBattle(first.battle);
     setStep(first);
@@ -315,12 +366,14 @@ function Arena({ start, banner, quit, onQuit, onEnd, ending }: ArenaProps) {
   const sendIn = (index: number) => {
     if (!mustReplace) return act({ kind: 'switch', index });
     const next = replace(battle, 'player', index);
+    onTurn?.(next);
     setBattle(next);
     setStep({ text: `Go, ${activeOf(next.player).species.name}!` });
   };
 
+  // Holding Enter to skip ahead shouldn't also choose the next move.
   return (
-    <div className="arena">
+    <div className="arena" ref={arena} onKeyDown={(e) => e.repeat && e.key === 'Enter' && e.preventDefault()}>
       {banner && <div className="banner">{banner}</div>}
       <div className="scene">
         <div className="noren" aria-hidden="true"><i /><i /><i /><i /><i /></div>

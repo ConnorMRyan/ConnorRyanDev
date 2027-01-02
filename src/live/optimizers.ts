@@ -7,6 +7,8 @@ export interface Landscape {
   /** Lowest and highest value drawn on both axes. */
   range: [number, number];
   minimum: number;
+  /** Where the lowest point is. */
+  lowest: Point;
   f: Objective;
   blurb: string;
 }
@@ -16,31 +18,46 @@ const TAU = Math.PI * 2;
 /** Two-dimensional versions of functions from ProjectNadir. */
 export const LANDSCAPES: readonly Landscape[] = [
   {
-    id: 'ackley', name: 'Ackley', range: [-4, 4], minimum: 0,
+    id: 'ackley', name: 'Ackley', range: [-4, 4], minimum: 0, lowest: [0, 0],
     f: (x, y) => -20 * Math.exp(-0.2 * Math.sqrt((x * x + y * y) / 2)) - Math.exp((Math.cos(TAU * x) + Math.cos(TAU * y)) / 2) + 20 + Math.E,
     blurb: 'One deep hole surrounded by a field of dimples. An optimizer that only moves downhill gets stuck early.',
   },
   {
-    id: 'rastrigin', name: 'Rastrigin', range: [-3, 3], minimum: 0,
+    id: 'rastrigin', name: 'Rastrigin', range: [-3, 3], minimum: 0, lowest: [0, 0],
     f: (x, y) => 20 + x * x - 10 * Math.cos(TAU * x) + y * y - 10 * Math.cos(TAU * y),
     blurb: 'A shallow bowl covered in bumps like an egg carton, with dozens of places to get stuck.',
   },
   {
-    id: 'styblinski', name: 'Styblinski–Tang', range: [-5, 5], minimum: -78.33233,
+    id: 'styblinski', name: 'Styblinski–Tang', range: [-5, 5], minimum: -78.33233, lowest: [-2.903534, -2.903534],
     f: (x, y) => 0.5 * (x ** 4 - 16 * x * x + 5 * x + y ** 4 - 16 * y * y + 5 * y),
     blurb: 'Four valleys, but only one is the deepest. Where an optimizer starts makes a big difference.',
   },
   {
-    id: 'rosenbrock', name: 'Rosenbrock', range: [-2, 2], minimum: 0,
+    id: 'rosenbrock', name: 'Rosenbrock', range: [-2, 2], minimum: 0, lowest: [1, 1],
     f: (x, y) => 100 * (y - x * x) ** 2 + (1 - x) ** 2,
     blurb: 'A long, curved valley that’s easy to find but slow to follow to its lowest point.',
   },
   {
-    id: 'dropwave', name: 'Drop-Wave', range: [-2.5, 2.5], minimum: -1,
+    id: 'dropwave', name: 'Drop-Wave', range: [-2.5, 2.5], minimum: -1, lowest: [0, 0],
     f: (x, y) => -(1 + Math.cos(12 * Math.sqrt(x * x + y * y))) / (0.5 * (x * x + y * y) + 2),
     blurb: 'Ripples spreading out like those from a stone dropped in a pond. An optimizer can get trapped in any ring.',
   },
 ];
+
+/** The same landscape turned by 30 degrees, with its lowest point somewhere else. ProjectNadir does this to every function it can. */
+export function moved(land: Landscape): Landscape {
+  const [lo, hi] = land.range;
+  const lowest: Point = [lo + (hi - lo) * 0.66, lo + (hi - lo) * 0.39];
+  const [cos, sin] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];
+  return {
+    ...land,
+    lowest,
+    f: (x, y) => {
+      const [u, v] = [x - lowest[0], y - lowest[1]];
+      return land.f(land.lowest[0] + cos * u - sin * v, land.lowest[1] + sin * u + cos * v);
+    },
+  };
+}
 
 /** A running optimizer. Each step reports where it is now and how many evaluations the step used. */
 export type Racer = Generator<{ at: Point; cost: number }, void>;
@@ -48,6 +65,7 @@ export type Racer = Generator<{ at: Point; cost: number }, void>;
 interface Setup {
   f: Objective;
   start: Point;
+  range: [number, number];
   /** Width of the drawn area, used to scale step sizes to the landscape. */
   width: number;
   random: () => number;
@@ -219,12 +237,109 @@ function* cmaEs({ f, start, width, random }: Setup): Racer {
   }
 }
 
+/** SciPy's bounded line search (Brent's method), which the benchmark's Powell uses. Returns the best step and its value. */
+function lineSearch(g: (t: number) => number, a: number, b: number): [number, number] {
+  const golden = 0.5 * (3 - Math.sqrt(5));
+  let x = a + golden * (b - a);
+  let [w, v] = [x, x];
+  let fx = g(x);
+  let [fw, fv] = [fx, fx];
+  let d = 0;
+  let e = 0;
+  for (let n = 1; n < 500; n++) {
+    const mid = (a + b) / 2;
+    const tol = 1.5e-8 * Math.abs(x) + 1e-4 / 3;
+    if (Math.abs(x - mid) <= 2 * tol - (b - a) / 2) break;
+    let parabola = false;
+    if (Math.abs(e) > tol) {
+      let r = (x - w) * (fx - fv);
+      let q = (x - v) * (fx - fw);
+      let p = (x - v) * q - (x - w) * r;
+      q = 2 * (q - r);
+      if (q > 0) p = -p;
+      q = Math.abs(q);
+      r = e;
+      e = d;
+      if (Math.abs(p) < Math.abs(0.5 * q * r) && p > q * (a - x) && p < q * (b - x)) {
+        parabola = true;
+        d = p / q;
+        const u = x + d;
+        if (u - a < 2 * tol || b - u < 2 * tol) d = mid >= x ? tol : -tol;
+      }
+    }
+    if (!parabola) {
+      e = x >= mid ? a - x : b - x;
+      d = golden * e;
+    }
+    const u = x + (d >= 0 ? 1 : -1) * Math.max(Math.abs(d), tol);
+    const fu = g(u);
+    if (fu <= fx) {
+      if (u >= x) a = x; else b = x;
+      [v, fv, w, fw, x, fx] = [w, fw, x, fx, u, fu];
+    } else {
+      if (u < x) a = u; else b = u;
+      if (fu <= fw || w === x) [v, fv, w, fw] = [w, fw, u, fu];
+      else if (fu <= fv || v === x || v === w) [v, fv] = [u, fu];
+    }
+  }
+  return [x, fx];
+}
+
+/** Powell's method as SciPy runs it: search along one direction at a time, then try the overall direction of travel. */
+function* powell({ f, start, range: [lo, hi] }: Setup): Racer {
+  let cost = 1;
+  const value = (p: Point) => {
+    cost++;
+    return f(...p);
+  };
+  /** Steps along d that stay inside the range. */
+  const room = (p: Point, d: Point): [number, number] => {
+    const ends = [0, 1].filter((k) => d[k] !== 0).map((k) => [(lo - p[k]) / d[k], (hi - p[k]) / d[k]].sort((a, b) => a - b));
+    return [Math.max(...ends.map((e) => e[0])), Math.min(...ends.map((e) => e[1]))];
+  };
+  /** Takes the result even when it is worse, because SciPy does. That can carry it out of a dip. */
+  const search = (p: Point, d: Point): [Point, number] => {
+    const [from, to] = room(p, d);
+    const [t, ft] = lineSearch((s) => value([p[0] + s * d[0], p[1] + s * d[1]]), from, to);
+    return [[p[0] + t * d[0], p[1] + t * d[1]], ft];
+  };
+  let at = start;
+  let low = f(...start);
+  let dirs: Point[] = [[1, 0], [0, 1]];
+  for (;;) {
+    const [from, before] = [at, low];
+    let drop = 0;
+    let steepest = 0;
+    for (const [i, d] of dirs.entries()) {
+      const last = low;
+      [at, low] = search(at, d);
+      if (last - low > drop) [drop, steepest] = [last - low, i];
+      yield { at, cost };
+      cost = 0;
+    }
+    if (2 * (before - low) <= 1e-4 * (Math.abs(before) + Math.abs(low)) + 1e-20) break;
+    const d: Point = [at[0] - from[0], at[1] - from[1]];
+    const far = Math.min(room(at, d)[1], 1);
+    const ahead = value([at[0] + far * d[0], at[1] + far * d[1]]);
+    if (ahead < before && 2 * (before + ahead - 2 * low) * (before - low - drop) ** 2 < drop * (before - ahead) ** 2) {
+      [at, low] = search(at, d);
+      dirs = [dirs[1 - steepest], d];
+      yield { at, cost };
+      cost = 0;
+    }
+  }
+  // It has settled, so it waits for the others.
+  yield { at, cost };
+  for (;;) yield { at, cost: 1 };
+}
+
 export const RACERS = [
   { id: 'gd', name: 'Gradient descent', color: '#f2583e', start: descent },
   { id: 'adam', name: 'Adam', color: '#ff9fd0', start: adam },
   { id: 'nm', name: 'Nelder–Mead', color: '#ffffff', start: nelderMead },
   { id: 'adaptive', name: 'SmarterAdaptive', color: '#5fe0b7', start: adaptive },
   { id: 'cma', name: 'CMA-ES', color: '#ffc93c', start: cmaEs },
+  { id: 'powell', name: 'Powell', color: '#b79bff', start: powell },
 ] as const;
 
 export const BUDGET = 900;
@@ -241,13 +356,15 @@ export interface Runner {
 /** Runs every optimizer from one start point, keeping them level on function evaluations. */
 export class Race {
   readonly runners: Runner[];
+  readonly start: Point;
   used = 0;
   private readonly gens: Racer[];
   private readonly land: Landscape;
 
   constructor(land: Landscape, start: Point, random: () => number = Math.random) {
     this.land = land;
-    const setup: Setup = { f: land.f, start, width: land.range[1] - land.range[0], random };
+    this.start = start;
+    const setup: Setup = { f: land.f, start, range: land.range, width: land.range[1] - land.range[0], random };
     this.gens = RACERS.map((r) => r.start(setup));
     this.runners = RACERS.map(({ id, name, color }) => ({
       id, name, color, path: [start], used: 0, error: land.f(...start) - land.minimum,

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Annealer, CITY, compactness, efficiencyGap, type Place } from '../live/annealer';
+import { Annealer, CITY, compactness, efficiencyGap, tally, type Place } from '../live/annealer';
+import Districts from './Districts';
 import { useCanvasSize, useLoop } from '../live/useLoop';
 
 const SEARCH_MS = 4200;
@@ -26,20 +27,33 @@ const PLACES = {
     note: 'Votes for president in 2016: 46% for Clinton (blue) and 54% for Trump (red), leaving out other candidates.',
   },
 };
-type PlaceName = keyof typeof PLACES;
+export type PlaceName = keyof typeof PLACES;
 /** About the share of Ohio's districts that matches blue's share of its votes. */
 const OHIO_FIRST = 7;
 const ready = new Annealer(CITY);
+const lessMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** The place and target in a shared link, such as ?place=ohio&blue=12. */
+function shared(): { place: PlaceName; target: number } | null {
+  const query = new URLSearchParams(window.location.search);
+  const place = query.get('place') === 'ohio' ? 'ohio' : 'city';
+  const blue = query.get('blue');
+  if (!blue || !/^\d+$/.test(blue)) return null;
+  const { fewest, most } = PLACES[place];
+  return { place, target: Math.min(most, Math.max(fewest, +blue)) };
+}
 
 interface Props {
-  /** Where the slider starts. The search runs by itself on load, unless the visitor prefers less motion. */
+  /** Where the slider starts. The search runs by itself on load. With reduced motion, only its result is shown. */
   initial: number;
   detailed?: boolean;
+  /** Called when a search ends, with the number of districts blue won. */
+  onResult?: (place: PlaceName, wins: number) => void;
   children?: ReactNode;
 }
 
 /** Simulated annealing running in the page: pick a result, and the district lines move until it happens. */
-export default function LiveMap({ initial, detailed = false, children }: Props) {
+export default function LiveMap({ initial, detailed = false, onResult, children }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const search = useRef<Annealer | null>(null);
   const shade = useRef(new Float32Array(CITY.at.length));
@@ -52,8 +66,11 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
   const [running, setRunning] = useState(false);
   const [attempt, setAttempt] = useState(1);
   const [settling, setSettling] = useState(false);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
+  const going = useRef<PlaceName>('city');
   const [onlyVoters, setOnlyVoters] = useState(false);
-  const [facts, setFacts] = useState({ compact: compactness(CITY.start), spread: ready.maxDeviation, gap: 0 });
+  const [facts, setFacts] = useState({ compact: compactness(CITY.start), spread: ready.maxDeviation, gap: 0, tallies: tally(CITY.start) });
 
   const { steps: SEARCH_STEPS, tries: TRIES, fewest, most, note } = PLACES[where];
   const annealer = () => (search.current ??= new Annealer(CITY));
@@ -98,27 +115,56 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
     g.lineWidth = Math.max(2, unit * 0.26);
     g.lineCap = 'square';
     g.stroke();
+    if (selected === null) return;
+    g.beginPath();
+    for (let i = 0; i < map.length; i++) {
+      if (map[i] !== selected) continue;
+      const x = at[i] % side;
+      const y = Math.floor(at[i] / side);
+      const same = (n: number) => around[i].some((j) => at[j] === n && map[j] === selected);
+      const line = (x0: number, y0: number, x1: number, y1: number) => {
+        g.moveTo(edge(x0), edge(y0));
+        g.lineTo(edge(x1), edge(y1));
+      };
+      if (!same(at[i] - side)) line(x, y, x + 1, y);
+      if (!same(at[i] + side)) line(x, y + 1, x + 1, y + 1);
+      if (!same(at[i] - 1)) line(x, y, x, y + 1);
+      if (!same(at[i] + 1)) line(x + 1, y, x + 1, y + 1);
+    }
+    g.strokeStyle = '#ffc93c';
+    g.lineWidth = Math.max(5, unit * 0.5);
+    g.stroke();
   }
 
   function report() {
     const a = annealer();
     setWins(a.wins);
-    setFacts({ compact: compactness(a.map, a.place), spread: a.maxDeviation, gap: efficiencyGap(a.map, a.place) });
+    setFacts({ compact: compactness(a.map, a.place), spread: a.maxDeviation, gap: efficiencyGap(a.map, a.place), tallies: tally(a.map, a.place) });
   }
 
-  async function go(next: PlaceName) {
-    if (next === where) return;
+  async function go(next: PlaceName, goal = next === 'ohio' ? OHIO_FIRST : initial) {
+    if (next === going.current) return;
+    going.current = next;
+    clearTimeout(opening.current);
+    setRunning(false);
     const place: Place = next === 'ohio' ? (await import('../live/ohio')).OHIO : CITY;
+    if (going.current !== next) return; // The visitor switched back while Ohio was loading.
     search.current = new Annealer(place);
     shade.current = new Float32Array(place.at.length);
     setWhere(next);
     setDistricts(place.districts);
     draw(true);
-    aim(next === 'ohio' ? OHIO_FIRST : initial, PLACES[next].steps);
+    aim(goal, PLACES[next].steps, next);
   }
 
-  function aim(next: number, SEARCH_STEPS = PLACES[where].steps) {
+  function aim(next: number, SEARCH_STEPS = PLACES[where].steps, place = where) {
     clearTimeout(opening.current);
+    setSelected(null);
+    setCopied(false);
+    // The address always matches the map, so it can be shared. Before the first choice, leave it alone.
+    if (detailed && (window.location.search || place !== 'city' || next !== initial)) {
+      window.history.replaceState(null, '', `?place=${place}&blue=${next}${window.location.hash}`);
+    }
     setTarget(next);
     annealer().aim(next, SEARCH_STEPS);
     progress.current = { steps: 0, tries: 0 };
@@ -127,10 +173,15 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
   }
 
   useCanvasSize(canvas, () => draw(true));
-  useEffect(() => draw(true), [onlyVoters]);
+  useEffect(() => draw(true), [onlyVoters, selected]);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    opening.current = setTimeout(() => aim(initial), 900);
+    const link = detailed ? shared() : null;
+    if (link?.place === 'ohio') go('ohio', link.target);
+    else {
+      const goal = link?.target ?? initial;
+      setTarget(goal);
+      opening.current = setTimeout(() => aim(goal), lessMotion() ? 0 : 900);
+    }
     return () => clearTimeout(opening.current);
   }, []);
 
@@ -148,7 +199,7 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
           a.run(n);
           p.steps += n;
         }
-        report();
+        if (!lessMotion() || p.steps >= SEARCH_STEPS) report();
         if (p.steps >= SEARCH_STEPS) {
           if (a.wins !== target && ++p.tries < TRIES) {
             a.aim(target, SEARCH_STEPS);
@@ -156,18 +207,28 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
             setAttempt(p.tries + 1);
           } else {
             setRunning(false);
+            onResult?.(where, a.wins);
             setSettling(true);
             setTimeout(() => setSettling(false), 600);
           }
         }
       }
       // With reduced motion, show only the finished map.
-      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!still) draw();
+      if (!lessMotion()) draw();
       else if (p.steps >= SEARCH_STEPS) draw(true);
     },
     running || settling,
   );
+
+  async function share() {
+    const url = `${window.location.origin}${window.location.pathname}?place=${where}&blue=${target}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      window.history.replaceState(null, '', url); // No clipboard access: leave it in the address bar to copy.
+    }
+  }
 
   const missed = !running && wins !== target && progress.current.steps > 0;
 
@@ -179,6 +240,14 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
         className={where}
         role="img"
         aria-label={`Map of ${where === 'ohio' ? 'Ohio in ' : ''}${districts} districts. Blue wins ${wins} and red wins ${districts - wins}.`}
+        onClick={detailed && !running ? (e) => {
+          const box = e.currentTarget.getBoundingClientRect();
+          const { map, place } = annealer();
+          const x = Math.floor(((e.clientX - box.left) / box.width) * place.side);
+          const y = Math.floor(((e.clientY - box.top) / box.height) * place.side);
+          const d = map[place.at.indexOf(y * place.side + x)];
+          setSelected(d === undefined || d === selected ? null : d);
+        } : undefined}
       />
       <div className="steer">
         {detailed && (
@@ -229,10 +298,16 @@ export default function LiveMap({ initial, detailed = false, children }: Props) 
                 <dd>{facts.gap === 0 ? '–' : `${Math.abs(facts.gap * 100).toFixed(0)}% to ${facts.gap > 0 ? 'blue' : 'red'}`}</dd>
               </div>
             </dl>
-            <button aria-pressed={onlyVoters} onClick={() => setOnlyVoters(!onlyVoters)}>Show the voters</button>
+            <div className="map-actions">
+              <button aria-pressed={onlyVoters} onClick={() => setOnlyVoters(!onlyVoters)}>Show the voters</button>
+              <button onClick={share}>{copied ? 'Link copied' : 'Copy a link'}</button>
+            </div>
           </>
         )}
       </div>
+      {detailed && (
+        <Districts tallies={facts.tallies} selected={selected} onSelect={setSelected} busy={running} voters={where === 'city'} />
+      )}
     </div>
   );
 }

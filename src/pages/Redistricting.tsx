@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import LiveMap from '../components/LiveMap';
+import NeutralMaps from '../components/NeutralMaps';
 import { GITHUB } from '../components/Layout';
 import { POPULATION_TOLERANCE } from '../live/annealer';
 import { DISTRICTS, plans } from '../redistricting';
@@ -8,10 +10,11 @@ const runs = plans[0].runs;
 const most = Math.max(...plans.map((p) => p.hits));
 
 export default function Redistricting() {
+  const [yours, setYours] = useState<number | null>(null);
   return (
     <ProjectFrame name="Epsilon">
       <section className="opening">
-        <LiveMap initial={2} detailed>
+        <LiveMap initial={2} detailed onResult={(place, wins) => setYours(place === 'ohio' ? wins : null)}>
           <div className="intro">
             <h1>Same voters. You pick the winner.</h1>
             <p>
@@ -69,11 +72,36 @@ export default function Redistricting() {
         </p>
       </section>
 
+      <section className="prose" id="neutral">
+        <h2>What happens when nobody picks the winner?</h2>
+        <p>
+          To find out, a program drew 20,000 Ohio maps without ever looking at the votes. It only kept the districts
+          connected and within {POPULATION_TOLERANCE * 100}% of equal population. Only then were blue’s wins counted in each one.
+        </p>
+        <NeutralMaps yours={yours} />
+        <p>
+          Blue usually won 4 to 6 districts, and never fewer than 2 or more than 8. So a map where blue wins{' '}
+          <a href="/redistricting/?place=ohio&blue=12">12</a> or <a href="/redistricting/?place=ohio&blue=0">none</a> never came
+          up by chance here. Getting one took a search that was aiming for it. Blue’s 46% of the vote doesn’t
+          usually turn into 46% of the seats, either, even when nobody is trying to favor a side.
+        </p>
+        <p>
+          The maps come from a method called recombination. It merges two neighboring districts, splits them again at random, and
+          repeats. Four separate runs started from very different maps, including ones where blue won none and 12, and
+          all four gave nearly the same answer.
+        </p>
+        <p>
+          This only describes maps made under these simple rules, from five-kilometer squares and a single election. Different
+          rules or votes would move the numbers, so it can’t tell you whether any real Ohio map is fair.{' '}
+          <a href={`${GITHUB}/ConnorRyanDev/blob/claude/project-thread-w5n2ae/scripts/neutral.ts`}>Read the code</a>.
+        </p>
+      </section>
+
       <section className="prose">
         <h2>It started as a Python simulator</h2>
         <p>
           The idea for this page came from an earlier project of mine, a simulator written in Python. For each target number of
-          blue wins, it drew {runs} maps and scored them only on wins and compactness. Balanced 9–9 splits were easy to find, but
+          blue wins, its first version drew {runs} maps and scored them only on wins and compactness. Balanced 9–9 splits were easy to find, but
           lopsided maps turned up only a few times.
         </p>
         <table className="bars">
@@ -90,8 +118,13 @@ export default function Redistricting() {
           </tbody>
         </table>
         <p>
-          The simulator never found a map with 5 or 13 blue wins. The live search finds both every time in testing. It gives credit
+          That version never found a map with 5 or 13 blue wins. The live search finds both every time in testing. It gives credit
           for near misses and tries about 10,000 times as many changes, in seconds.
+        </p>
+        <p>
+          Since then, the Python simulator has learned the same tricks. It gives credit for near misses, keeps districts within
+          {' '}{POPULATION_TOLERANCE * 100}% of equal population, and tries 200,000 changes per map instead of 300. In a test of 140 maps per target, 127 hit 12 wins
+          and 105 hit 4.
         </p>
       </section>
 
@@ -100,12 +133,12 @@ export default function Redistricting() {
         <ol>
           <li><b>Place the voters.</b> Blue voters cluster around three city centers and thin out elsewhere. The totals are then adjusted to an exact tie.</li>
           <li><b>Divide the grid.</b> Recursive bisection splits it into {DISTRICTS} regions, trying a few cuts at each step and keeping the most compact one.</li>
-          <li><b>Adjust the borders.</b> Simulated annealing moves one cell at a time between neighboring districts, scoring each move on compactness and how close the map is to the target.</li>
+          <li><b>Adjust the borders.</b> Simulated annealing moves one cell at a time between neighboring districts, scoring each move on compactness and how many voters each district is from the result you asked for.</li>
           <li><b>Keep districts connected.</b> Every district has to remain a single connected piece.</li>
         </ol>
         <p>
-          The simulator also supports flood fill, weighted k-means, recombination, node-flip and genetic algorithms. All the results
-          on this page start from bisection.
+          The simulator can also start from flood fill, weighted k-means, recombination, node-flip, integer programming or a
+          genetic algorithm. The 300-map results above all start from bisection.
         </p>
         <p>
           <a href={`${GITHUB}/Epsilon_Systems`}>See the simulator on GitHub</a>
@@ -116,7 +149,7 @@ export default function Redistricting() {
         <h2>About the maps</h2>
         <p>
           The voters in the city are made up and don’t represent any real place. The live search keeps every district within {POPULATION_TOLERANCE * 100}%
-          of equal population, but the Python simulator doesn’t, so its districts can be up to {Math.ceil(Math.max(...plans.map((p) => p.maxDeviation)) * 100)}% larger or
+          of equal population. The first Python version didn’t, so the districts in its 300-map results can be up to {Math.ceil(Math.max(...plans.map((p) => p.maxDeviation)) * 100)}% larger or
           smaller than average. The average compactness of its maps ranges from{' '}
           {Math.min(...plans.map((p) => p.compactness)).toFixed(2)} to{' '}
           {Math.max(...plans.map((p) => p.compactness)).toFixed(2)} on the Polsby–Popper scale, where a circle scores 1.

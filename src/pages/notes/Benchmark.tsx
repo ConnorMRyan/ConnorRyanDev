@@ -84,21 +84,34 @@ export default function Benchmark() {
         50 on these five problems.
       </p>
       <p>
-        The <a href="/nadir/">chart on this site</a> now comes from new runs with the fix in place. All 5,890 trials finished,
-        and Ellipsoid, Discus and Zakharov are back in. They test badly scaled problems, which are common in practice. Powell’s
-        method solved all three in all 10 runs, in both 2 and 10 dimensions, and it still leads overall.
+        Ellipsoid, Discus and Zakharov went back into the benchmark. They test badly scaled problems, which are common in
+        practice. In the next full run, Powell’s method solved all three every time and led overall.
       </p>
 
-      <h2>What a fair comparison still needs</h2>
+      <h2>The winner had help</h2>
+      <p>
+        That lead had a problem of its own. Many textbook functions have their minimum at the exact center of the search area, and
+        Powell’s method tends to land right on it. On a bumpy function called Rastrigin, in 10 dimensions, it solved 20 of 20
+        runs. When the minimum moved by no more than 2% of the width of the search area, it solved none.
+      </p>
+      <p>
+        The comparison was uneven in other ways too. The benchmark counted iterations, which aren’t equal. On one
+        10-dimensional problem, 1,000 iterations took gradient descent about 1,000 evaluations and the project’s Adaptive method
+        21,000.
+      </p>
+
+      <h2>What a fair comparison needed</h2>
       <ul>
-        <li>
-          Give every optimizer the same number of function evaluations. The benchmark counts iterations instead, and those
-          aren’t equal. On one 10-dimensional problem, 1,000 iterations took gradient descent about 1,000 evaluations and the
-          project’s Adaptive method 21,000.
-        </li>
-        <li>Before comparing anything, check that each function returns a finite value at every starting point.</li>
-        <li>Report crashes separately from misses.</li>
+        <li>Almost every function is moved to a random place and rotated in each trial, and every optimizer gets the same ones.</li>
+        <li>Every optimizer gets the same number of evaluations. One that stops early starts again somewhere new.</li>
+        <li>The best point an optimizer finds is the one that counts, even if it moves away afterward.</li>
+        <li>Crashes are reported separately from misses.</li>
       </ul>
+      <p>
+        These rules were fixed before the new run. All 9,840 trials finished, and the order changed: L-BFGS-B, which uses
+        gradients, now comes first. Powell’s method is second and the project’s own CMA-ES is third. The{' '}
+        <a href="/nadir/">full ranking is here</a>, along with a race where you can move the landscape and watch Powell lose its way.
+      </p>
       <p>
         See <a href={`${GITHUB}/ProjectNadir/blob/5b175622ad1012424268ba8f27257b5a51373941/safe_wrappers.py`}>the wrapper with the limit</a> and{' '}
         <a href={`${GITHUB}/ProjectNadir/commit/33cf66dc79dae8c1984137ad28a09b69434f49ec`}>the change that removed it</a> on GitHub.

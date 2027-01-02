@@ -1,8 +1,8 @@
 // A run is seven battles in a row with one team, which grows between them. It exists only in the browser version.
 // Everything in a Run is plain data, so it can be saved as JSON and picked up again later.
 import {
-  createMonster, createTeam, matchup, TEAM_SIZE,
-  type Battle, type Perks, type Rng, type Species, type Stat, type Type,
+  activeOf, createMonster, createTeam, defeated, fainted, matchup, TEAM_SIZE,
+  type Battle, type Monster, type Perks, type Rng, type Side, type Species, type Stat, type Type,
 } from './engine.ts';
 import type { Cast } from './cast.ts';
 
@@ -65,10 +65,10 @@ export const CHEFS: readonly Chef[] = [
   { name: 'The Dishwasher', hint: 'Brings two creatures, usually water or grass.', size: 2, condiments: 0, level: 0.85, likes: ofType('water', 'grass') },
   { name: 'The Delivery Rider', hint: 'Brings two creatures and likes them fast.', size: 2, condiments: 0, level: 0.9, likes: (s) => s.base.spd >= 80 },
   { name: 'The Fermenter', hint: 'Brings two creatures and a condiment, and likes poison and bugs.', size: 2, condiments: 1, level: 0.95, likes: ofType('poison', 'bug', 'grass', 'psychic') },
-  { name: 'The Grill Cook', hint: 'Brings three creatures that hit hard.', size: 3, condiments: 0, level: 0.95, likes: (s) => Math.max(s.base.atk, s.base.spc) >= 95 },
-  { name: 'The Fishmonger', hint: 'Brings three creatures, mostly water, and a condiment.', size: 3, condiments: 1, level: 1, likes: ofType('water') },
-  { name: 'The Food Critic', hint: 'Brings three creatures of rare types and two condiments.', size: 3, condiments: 2, level: 1, likes: ofType('ghost', 'psychic', 'dragon', 'ice', 'normal', 'flying', 'dark', 'steel') },
-  { name: 'The Head Chef', hint: 'Studies your team, then brings four creatures to beat it.', size: 4, condiments: 1, level: 1 },
+  { name: 'The Grill Cook', hint: 'Brings three creatures that hit hard.', size: 3, condiments: 0, level: 1, likes: (s) => Math.max(s.base.atk, s.base.spc) >= 95 },
+  { name: 'The Fishmonger', hint: 'Brings three creatures, mostly water, and a condiment.', size: 3, condiments: 1, level: 1.03, likes: ofType('water') },
+  { name: 'The Food Critic', hint: 'Brings three creatures of rare types and two condiments.', size: 3, condiments: 2, level: 1.05, likes: ofType('ghost', 'psychic', 'dragon', 'ice', 'normal', 'flying', 'dark', 'steel') },
+  { name: 'The Head Chef', hint: 'Studies your team, then brings four creatures to beat it.', size: 4, condiments: 1, level: 1.06 },
 ];
 export const COURSES = CHEFS.length;
 
@@ -146,7 +146,8 @@ function offersFor(run: Run, rng: Rng): Reward[] {
   const fresh = shuffle(ALL_CONDIMENTS.filter((id) => !(CONDIMENTS[id].once && run.condiments.includes(id))), rng)
     .map((id): Reward => ({ kind: 'condiment', id }));
   const guest: Reward = { kind: 'invite', id: run.rival.team[rng.int(run.rival.team.length)] };
-  const comfort: Reward = rng.int(2) === 0 ? { kind: 'tea' } : { kind: 'feast' };
+  // A meal is only worth offering when somebody is hurt.
+  const comfort: Reward = run.team.every((m) => m.health >= 1) || rng.int(2) === 0 ? { kind: 'tea' } : { kind: 'feast' };
   return [fresh[0], run.team.length < FULL_TEAM ? guest : fresh[1], comfort];
 }
 
@@ -159,7 +160,7 @@ export function winCourse(cast: Cast, run: Run, end: Battle, rng: Rng): Run {
   const course = run.course + 1;
   const next = { ...run, course, team, tea: end.player.potions };
   if (course === COURSES) return { ...next, offers: [] };
-  return { ...next, offers: offersFor(run, rng), rival: rivalFor(cast, course, team.map((m) => m.id), rng) };
+  return { ...next, offers: offersFor(next, rng), rival: rivalFor(cast, course, team.map((m) => m.id), rng) };
 }
 
 export function takeReward(cast: Cast, run: Run, reward: Reward, rng: Rng): Run {
@@ -197,15 +198,63 @@ export const describeReward = (cast: Cast, run: Run, reward: Reward): { name: st
   }
 };
 
+type SavedMonster = Pick<Monster, 'hp' | 'stages' | 'status' | 'sleep' | 'pp'>;
+/** The parts of a battle that the run doesn't already say. */
+export type SavedBattle = Record<Side, { active: number; potions: number; monsters: SavedMonster[] }>;
+
+const SIDES: readonly Side[] = ['player', 'foe'];
+
+export function saveBattle(battle: Battle): SavedBattle {
+  const side = ({ active, potions, monsters }: Battle[Side]) =>
+    ({ active, potions, monsters: monsters.map(({ hp, stages, status, sleep, pp }) => ({ hp, stages, status, sleep, pp })) });
+  return { player: side(battle.player), foe: side(battle.foe) };
+}
+
+const STATUSES = ['burn', 'poison', 'numb', 'sleep'];
+const between = (n: unknown, low: number, high: number) => Number.isInteger(n) && (n as number) >= low && (n as number) <= high;
+
+/** Picks a run's battle up where it was left, or returns nothing if the save doesn't fit the run. */
+export function restoreBattle(cast: Cast, run: Run, saved: SavedBattle): Battle | undefined {
+  const battle = battleFor(cast, run);
+  for (const side of SIDES) {
+    const team = battle[side];
+    const { active, potions, monsters } = saved[side];
+    if (!between(active, 0, team.monsters.length - 1) || !between(potions, 0, 999) || monsters.length !== team.monsters.length) return undefined;
+    for (const [i, m] of team.monsters.entries()) {
+      const { hp, stages, status, sleep, pp } = monsters[i];
+      const sound = between(hp, 0, m.maxHp) && between(sleep, 0, 9)
+        && (status === undefined || STATUSES.includes(status))
+        && pp.length === m.pp.length && pp.every((left, k) => between(left, 0, m.pp[k]))
+        && Object.keys(m.stages).every((name) => between(stages[name as Stat], -6, 6));
+      if (!sound) return undefined;
+      Object.assign(m, { hp, stages: { ...stages }, status, sleep, pp: [...pp] });
+    }
+    team.active = active;
+    team.potions = potions;
+    if (defeated(team)) return undefined;
+  }
+  return fainted(activeOf(battle.foe)) ? undefined : battle;
+}
+
 /** What is kept in the browser between visits. */
 export interface Save {
   run?: Run;
+  /** The run's battle, if one is under way. */
+  battle?: SavedBattle;
   /** The most courses cleared in one run. */
   best: number;
   /** Creatures that have been on a winning team. */
   finished: string[];
 }
 export const EMPTY_SAVE: Save = { best: 0, finished: [] };
+
+function readable(read: () => unknown): boolean {
+  try {
+    return read() !== undefined;
+  } catch {
+    return false;
+  }
+}
 
 /** Reads a save, dropping anything that this version of the game can't use. */
 export function parseSave(cast: Cast, text: string | null): Save {
@@ -224,8 +273,10 @@ export function parseSave(cast: Cast, text: string | null): Save {
       && spices(r.condiments) && spices(r.rival.condiments)
       && r.rival.team.length > 0 && r.rival.team.every(known)
       && r.offers.every(offer);
+    const battle = sound && raw.battle && readable(() => restoreBattle(cast, r, raw.battle!)) ? { battle: raw.battle } : {};
     return {
       run: sound ? r : undefined,
+      ...battle,
       best: Number.isInteger(raw.best) ? Math.min(COURSES, Math.max(0, raw.best!)) : 0,
       finished: Array.isArray(raw.finished) ? raw.finished.filter(known) : [],
     };

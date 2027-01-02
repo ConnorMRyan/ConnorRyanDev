@@ -224,19 +224,28 @@ export function compactness(map: ArrayLike<number>, { around, districts }: Place
   return area.reduce((sum, a, d) => sum + (4 * Math.PI * a) / edge[d] ** 2, 0) / districts;
 }
 
+export interface Tally { blue: number; red: number; people: number }
+
+/** The votes and people in each district. */
+export function tally(map: ArrayLike<number>, place: Place = CITY): Tally[] {
+  const all = Array.from({ length: place.districts }, () => ({ blue: 0, red: 0, people: 0 }));
+  for (let i = 0; i < map.length; i++) {
+    const d = all[map[i]];
+    d.blue += place.blue[i];
+    d.red += place.red[i];
+    d.people += place.people[i];
+  }
+  return all;
+}
+
 /**
  * Efficiency gap: the difference in wasted votes, as a share of all votes. Positive favours blue.
  * A vote is wasted if it went to the loser, or to the winner beyond the majority they needed.
  */
 export function efficiencyGap(map: ArrayLike<number>, place: Place = CITY): number {
-  const votes = Array.from({ length: place.districts }, () => [0, 0]);
-  for (let i = 0; i < map.length; i++) {
-    votes[map[i]][0] += place.blue[i];
-    votes[map[i]][1] += place.red[i];
-  }
   let wasted = 0;
   let all = 0;
-  for (const [blue, red] of votes) {
+  for (const { blue, red } of tally(map, place)) {
     const needed = Math.floor((blue + red) / 2) + 1;
     all += blue + red;
     if (blue > red) wasted += red - (blue - needed);
