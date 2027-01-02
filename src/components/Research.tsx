@@ -54,8 +54,8 @@ export default function Research() {
       <p className="next-step">
         <b>Latest result: in the survival game Crafter, it matters whom you copy.</b> Over a million steps, agents that copied
         everyone scored 3.7. Agents that copied only a peer who had earned their trust scored 5.2, against 5.0 for agents that
-        relearned only from their own experience. That last gap is small enough to be luck, so the next step is to sharpen how
-        agents choose, and test again. <a href="/coffeeshop/#results">Read what the tests show</a>
+        relearned only from their own experience. That last gap is small enough to be luck. Choosing carefully removes the
+        harm, but sharing hasn’t yet been shown to beat learning alone. <a href="/coffeeshop/#results">Read what the tests show</a>
       </p>
     </section>
   );
