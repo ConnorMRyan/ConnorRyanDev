@@ -91,7 +91,7 @@ export default function Benchmark() {
       <h2>The winner had help</h2>
       <p>
         That lead had a problem of its own. Many textbook functions have their minimum at the exact center of the search area, and
-        Powell’s method happens to look there early. On a bumpy function called Rastrigin, in 10 dimensions, it solved 20 of 20
+        Powell’s method tends to land right on it. On a bumpy function called Rastrigin, in 10 dimensions, it solved 20 of 20
         runs. When the minimum moved by no more than 2% of the width of the search area, it solved none.
       </p>
       <p>
