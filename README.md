@@ -6,7 +6,7 @@ dependencies are React and a font.
 | Page | What runs there | Where to look |
 | --- | --- | --- |
 | [Home and Redistricting](https://connorryan.dev/redistricting/) | Simulated annealing over district maps, about three million moves per search (ten million for Ohio) | `src/live/annealer.ts`, `src/live/ohio.ts` |
-| [ProjectNadir](https://connorryan.dev/nadir/) | Five optimizers racing over a 3D surface drawn on a 2D canvas | `src/live/optimizers.ts`, `src/components/Surface.tsx` |
+| [ProjectNadir](https://connorryan.dev/nadir/) | Six optimizers racing over a 3D surface drawn on a 2D canvas | `src/live/optimizers.ts`, `src/components/Surface.tsx` |
 | [CoffeeShop](https://connorryan.dev/coffeeshop/) | A toy maze demo of experience sharing, using table-based Q-learning. The framework itself trains PPO agents | `src/live/sharing.ts` |
 | [Isaac-RL](https://connorryan.dev/isaac-rl/) | A side-by-side TypeScript adaptation of the 5-room JAX dungeon and controller-swap diagnostic, with real benchmark charts | `src/live/isaacFloor.ts`, `src/components/IsaacReplay.tsx` |
 | [Kilnrun](https://connorryan.dev/kilnrun/) | Two real Basic-Clear-v1 replays, then a playable browser adaptation from a recorded state or fresh start | `src/components/KilnrunReplay.tsx`, `src/live/kilnrunGame.ts` |
@@ -40,12 +40,12 @@ publishes to GitHub Pages.
 - `src/data/ohio.json` holds Ohio's people (2010) and presidential votes (2016) in five-kilometer squares. `scripts/ohio.py`
   makes it from the precinct data of the [Metric Geometry and Gerrymandering Group](https://github.com/mggg-states/OH-shapefiles).
   Both are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not this repo's license.
+- `src/data/neutral.json` counts blue wins in 20,000 Ohio maps drawn without looking at votes. `scripts/neutral.ts` makes
+  it in about a minute.
 - `src/data/redistricting.json` holds output from the [Epsilon_Systems](https://github.com/ConnorMRyan/Epsilon_Systems)
   simulator: voter seed 42, bisection start, 300 runs per target (seeds 42 to 341), keeping the most compact map that hit
   each target. Compactness is recomputed with the full district perimeter.
-- `src/data/nadir.json` counts, for each optimizer and function in
-  [ProjectNadir](https://github.com/ConnorMRyan/ProjectNadir), how many of 10 random starts ended within 0.01 of the true
-  minimum. It was run at commit 173b75d, in 2 and 10 dimensions, with the project's default settings. NGOpt, Ellipsoid, Discus and Zakharov are left out, because the
-  project's overflow guards and warnings-as-errors stop most of those runs.
-
+- `src/data/nadir.json` holds the ranking from [ProjectNadir](https://github.com/ConnorMRyan/ProjectNadir) and how many of 10
+  random starts each optimizer solved on each function, in 2, 5, 10 and 20 dimensions. It comes from
+  `python run_benchmark.py --num-starts 10` and `scripts/nadir.py`.
 - `src/data/kilnrun-replay.json` contains two actual recordings from the first held-out Basic-Clear-v1 room (level seed 1,000,000, reset and random policy seeds 0) from Kilnrun commit `bb89229dd41c081ef9c5626184a50955ce88f5d3`. Both begin with identical state; the bot clears in 551 ticks, while random play ends in death at 998 ticks. The official evaluator reproduces the outcomes with `python -m kilnrun.evaluate --env Basic-Clear --policy bot --episodes 1 --seed 0` and the same command with `--policy random`. States are sampled every 8 simulation ticks (60 Hz) and the final observation is preserved before autoreset. No private engine source or original assets are bundled. The independent TypeScript room adaptation supports taking over a living player's recorded position, HP, remaining enemies, elapsed time and invulnerability, or restarting at the opening state. Projectile velocities and attack timers are not recorded, so these reset at takeover; playable scores are not official benchmark results.

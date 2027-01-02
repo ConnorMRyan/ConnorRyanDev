@@ -2,26 +2,26 @@ import { GITHUB } from '../components/Layout';
 import Game from '../nigirimon/Game';
 import ProjectFrame from '../components/ProjectFrame';
 
-const JAVA = `${GITHUB}/PokeMaven/blob/6ee659c78b1ad5132e182657b9e738569479e336/src/main/java`;
+const JAVA = `${GITHUB}/PokeMaven/blob/1cf756c856b05d70d8be763a0440b83d7cb1bb0e/src/main/java`;
 
-/** Part of a real session of the Java game: one turn, then saving the battle. */
-const SESSION = `----snorlax----
+/** Part of a real session of the Java game: two turns with the starter teams. */
+const SESSION = `----pikachu----
 ------Moves-----
-body-slam: Has 15 PP out of 15
-earthquake: Has 10 PP out of 10
-headbutt: Has 15 PP out of 15
-ice-punch: Has 15 PP out of 15
+thunderbolt: Has 15 PP out of 15
+quick-attack: Has 30 PP out of 30
+slam: Has 20 PP out of 20
+thunder-wave: Has 19 PP out of 20
 ----------------
 > 1
-blastoise did 63 to snorlax with surf
-snorlax did 116 to blastoise with body-slam
-  and it was a crit
---snorlax--    203 HP out of 266HP
---blastoise--   69 HP out of 185HP
-> 4
-Enter save name:
-> demo
-Battle saved to demo.json`;
+pikachu did 95 to pidgeot with thunderbolt
+  it was super effective!
+pidgeot is fully paralyzed
+--pikachu--   40 HP out of 141HP
+--pidgeot--   69 HP out of 189HP (paralysis)
+> 2
+Red used a Super Potion on pikachu
+pidgeot did 109 to pikachu with double-edge
+pidgeot was hurt by the recoil`;
 
 const TURN_ORDER = `actionQueue.sort(Comparator
     .comparingInt((TurnAction turnAction) -> turnAction.getAction().getPriority())
@@ -46,8 +46,8 @@ export default function NigiriMon() {
           </p>
         </div>
         <figure>
-          <pre tabIndex={0} aria-label="A turn in the Java game"><code>{SESSION}</code></pre>
-          <figcaption>A turn in the Java game, lightly trimmed. The save can be resumed later, even after the game is closed.</figcaption>
+          <pre tabIndex={0} aria-label="Two turns in the Java game"><code>{SESSION}</code></pre>
+          <figcaption>Two turns in the Java game, lightly trimmed. A battle can be saved and resumed later, even after the game is closed.</figcaption>
         </figure>
       </section>
 
@@ -55,8 +55,9 @@ export default function NigiriMon() {
         <h2>Inside the engine</h2>
         <ol>
           <li><b>Every choice is an action.</b> Attacks, items and switches share one base class, so the turn code never needs to know which kind it has been given.</li>
-          <li><b>One class runs the turn.</b> It puts both actions in order, skips any that are no longer legal, such as an attack from a creature that has just fainted, and saves effects like burn damage for the end of the turn.</li>
-          <li><b>Data comes from a live API.</b> Creatures and moves are downloaded from <a href="https://pokeapi.co/">PokeAPI</a> the first time they’re needed, then kept on disk as JSON. Types that arrived in later generations are filtered out, which gives Magnemite its original typing back.</li>
+          <li><b>One class runs the turn.</b> It puts both actions in order, skips any that are no longer legal, such as an attack from a creature that has just fainted, and saves burn and poison damage for the end of the turn.</li>
+          <li><b>Data comes from a live API.</b> Creatures and moves are downloaded from <a href="https://pokeapi.co/">PokeAPI</a> the first time they’re needed, then kept on disk as JSON. </li>
+          <li><b>The numbers are from 1996.</b> PokeAPI describes today’s games but also keeps older values, so the engine looks those up. Chansey gets its 105 Special back instead of 35, and Blizzard hits 90% of the time instead of 70%. Types from later generations are left out, so Magnemite is purely electric again.</li>
           <li><b>Battles can be saved.</b> Both teams, their health and their remaining moves are written to a JSON file. Each move records its own type, so it comes back as the right kind of Java object.</li>
         </ol>
       </section>
@@ -74,20 +75,34 @@ export default function NigiriMon() {
       <section className="prose">
         <h2>How it’s tested</h2>
         <p>
-          49 tests cover turn order, damage, stat boosts, the computer’s choices and data loading, and they run on every push.
+          74 tests cover turn order, damage, statuses, the computer’s choices, saving and data loading, and they run on every push.
           None of them needs the internet, because a small local web server stands in for PokeAPI. One test confirms that each
-          creature is only downloaded once, and another that a made-up name can’t reach files outside the data folder.
+          creature is only downloaded once, and another plays 200 battles between two computers to confirm that they always end.
         </p>
         <p>
-          A few things are still to come. Moves that do no damage can’t be added to a team yet, teams start without items, and
-          side effects such as a chance to burn are skipped.
+          128 of the first generation’s 165 moves can go on a team, with side effects such as Flamethrower’s chance to burn. The
+          rest need things the engine doesn’t have yet, such as evasion and one-hit knockouts.
         </p>
+      </section>
+
+      <section className="prose">
+        <h2>A rival that knows when to leave</h2>
+        <p>
+          The computer used to stay in every fight until its creature fainted. Now it compares how hard each side can hit the
+          other. When it’s losing that comparison, it looks for a teammate who would do much better and can survive a hit on the
+          way in. It stays if it can win the fight right now.
+        </p>
+        <p>
+          To see whether that helps, I had the new rival play the old one 40,000 times in the browser version, with random teams. The
+          new one won 54% of the battles. Both versions of the game now choose this way.
+        </p>
+        <p><a href={`${JAVA}/BattleStuff/AI.java`}>Read the computer player on GitHub</a></p>
       </section>
 
       <section className="nigiri" id="play">
         <div className="intro">
           <h2>NigiriMon, the browser port</h2>
-          <p>Pick three of eighteen sushi creatures and take them through seven battles, from the Dishwasher to the Head Chef. Damage carries over, and every win earns a reward.</p>
+          <p>Pick three of eighteen sushi creatures and take them through seven battles, from the Dishwasher to the Head Chef. Damage carries over, every win earns a reward, and you can close the page mid-battle and pick it up later.</p>
         </div>
         <Game />
       </section>
@@ -105,12 +120,32 @@ export default function NigiriMon() {
           <a href="/notes/port/">the full story is in the notes</a>.
         </p>
         <p>
-          The browser version has also grown past the Java. Sleep, poison, moves that heal, condiments and the seven-battle run
-          exist only here, so the comparison doesn’t cover them. They have tests of their own.
+          The comparison doesn’t cover statuses, healing or switching, and the two versions don’t always agree on those. Sleep can
+          last seven turns in the Java, as it did in the first generation, but two at most here. Condiments and the seven-battle
+          run exist only in the browser. Each version has its own tests for these.
         </p>
+      </section>
+
+      <section className="prose">
+        <h2>Balanced by playing itself</h2>
         <p>
-          For balance, the computer also plays itself 1,500 times to confirm that every battle ends and that no creature is
-          hopeless or unbeatable.
+          To find out which creatures were too strong, I had the computer play 8,000 full runs with random starting teams, then
+          adjusted stats and moves and played 8,000 more.
+        </p>
+        <figure>
+          <table className="sides">
+            <thead>
+              <tr><th scope="col">Runs won by teams that started with</th><th scope="col">Before</th><th scope="col">After</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">The strongest creature</th><td>37% (Unagizap)</td><td>29% (Ikazuchi)</td></tr>
+              <tr><th scope="row">The weakest creature</th><td>10% (Unibarb)</td><td>17% (Tamagolem)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>
+          A smaller check runs before every update to this site. The computer plays itself 1,500 times to confirm that every
+          battle ends and that no creature is hopeless or unbeatable.
         </p>
       </section>
 

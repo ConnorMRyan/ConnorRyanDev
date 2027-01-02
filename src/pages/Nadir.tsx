@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Surface from '../components/Surface';
 import Heatmap from '../components/Heatmap';
-import { BUDGET, LANDSCAPES, RACERS, type Race } from '../live/optimizers';
+import { BUDGET, LANDSCAPES, moved, RACERS, type Race } from '../live/optimizers';
 import { useMotion } from '../live/useLoop';
 import ProjectFrame from '../components/ProjectFrame';
 
@@ -9,6 +9,9 @@ const show = (error: number) => (Math.abs(error) < 0.001 ? '< 0.001' : error < 1
 
 export default function Nadir() {
   const [land, setLand] = useState(LANDSCAPES[1]);
+  const [shifted, setShifted] = useState(false);
+  const [again, setAgain] = useState(0);
+  const shown = useMemo(() => (shifted ? moved(land) : land), [land, shifted]);
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
   const [errors, setErrors] = useState<Record<string, number>>({});
   const [used, setUsed] = useState(0);
@@ -30,12 +33,12 @@ export default function Nadir() {
         <div className="race-head">
           <h1>Which way is down?</h1>
           <p>
-            Five optimizers, one landscape, and none of them can see where they’re going. Press anywhere on the surface to drop them
+            Six optimizers, one landscape, and none of them can see where they’re going. Press anywhere on the surface to drop them
             in and watch them race to the bottom, or drag to rotate the view.
           </p>
         </div>
         <div className="race-view">
-          <Surface land={land} auto={motion} hidden={hidden} onProgress={update} />
+          <Surface land={shown} auto={motion} hidden={hidden} again={again} onProgress={update} />
         </div>
         <div className="race-side">
           <div className="lands" role="group" aria-label="Landscape">
@@ -44,6 +47,13 @@ export default function Nadir() {
             ))}
           </div>
           <p>{land.blurb}</p>
+          <label>
+            <input type="checkbox" checked={shifted} onChange={(e) => setShifted(e.target.checked)} />
+            Move and turn the landscape
+          </label>
+          <p className="note">
+            Powell solves Rastrigin from almost anywhere while the lowest point is in the center. Move it, and Powell usually misses.
+          </p>
           <table>
             <thead>
               <tr><th scope="col">Optimizer</th><th scope="col">Distance above the minimum</th></tr>
@@ -63,7 +73,10 @@ export default function Nadir() {
             </tbody>
           </table>
           <p className="note">Each has used {used} of its {BUDGET} evaluations</p>
-          <button onClick={toggleMotion}>{motion ? 'Stop rotating' : 'Rotate the view'}</button>
+          <div className="lands">
+            <button onClick={() => setAgain(again + 1)}>Race again from the same spot</button>
+            <button onClick={toggleMotion}>{motion ? 'Stop rotating' : 'Rotate the view'}</button>
+          </div>
         </div>
       </section>
 
@@ -72,7 +85,7 @@ export default function Nadir() {
       <section className="prose">
         <h2>About the race</h2>
         <p>
-          The five optimizers here are two-dimensional TypeScript versions of ones that ProjectNadir runs in Python. Each gets {BUDGET}{' '}
+          The six optimizers here are two-dimensional TypeScript versions of ones that ProjectNadir runs in Python. Each gets {BUDGET}{' '}
           evaluations, with a gradient counting as one. Step sizes are scaled to each landscape to make the paths easy to follow, which means a race won’t match the
           benchmark table.
         </p>

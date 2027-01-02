@@ -8,7 +8,7 @@ const SITE = 'http://localhost:4173';
 const CARDS = [
   { id: 'home', path: '/', pick: '.live-map canvas', wait: 7000, title: 'Connor Ryan', text: 'Backend & AI/ML Engineer', bg: '#fff', ink: '#11182b' },
   { id: 'redistricting', path: '/redistricting/', pick: '.live-map canvas', wait: 7000, title: 'Same voters, new lines', text: 'Blue wins 2 seats, or 14. You choose.', bg: '#fff', ink: '#11182b', size: 72 },
-  { id: 'nadir', path: '/nadir/', pick: '.surface', wait: 3500, title: 'Which way is down?', text: 'Five optimizers race to the bottom', bg: '#11182b', ink: '#fff', fit: 'cover' },
+  { id: 'nadir', path: '/nadir/', pick: '.surface', wait: 3500, title: 'Which way is down?', text: 'Six optimizers race to the bottom', bg: '#11182b', ink: '#fff', fit: 'cover' },
   { id: 'coffeeshop', path: '/coffeeshop/', pick: '.pair > :last-child canvas', wait: 11000, title: 'CoffeeShop', text: 'Agents that learn from each other', bg: '#1f5fd6', ink: '#fff', size: 78, fit: 'contain' },
   { id: 'dooom', path: '/dooom/', pick: '.screen canvas', wait: 4000, title: 'DOOOM', text: 'A shooter with no image files. Play it in your browser.', bg: '#2a0c07', ink: '#fff' },
   { id: 'nigirimon', path: '/nigirimon/', pick: '.roster', wait: 800, title: 'PokeMaven', text: 'A Java battle engine, now with sushi', bg: '#ffc93c', ink: '#11182b', size: 70 },

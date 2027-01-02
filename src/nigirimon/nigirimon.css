@@ -14,6 +14,7 @@
 .nigiri .go:hover:enabled { background: #174cb0; }
 .nigiri .go:disabled { background: var(--bg); border-color: var(--ink); color: var(--muted); }
 .game { scroll-margin-top: 12px; }
+.game:focus { outline: none; }
 .sprite { display: block; width: 100%; }
 .pixels { image-rendering: pixelated; }
 
@@ -25,6 +26,8 @@
 .loader input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; background: var(--bg); color: var(--text); border-radius: 10px; padding: 12px 18px; margin-bottom: 16px; }
 .resume p { margin: 0; }
+.resume.sure { margin: 16px 0 0; }
+.resume.sure > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .search { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 12px; }
 .search input { flex: 0 1 280px; min-height: 44px; font: inherit; font-size: 1rem; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--bg); color: var(--text); }
 .roster.large { max-height: min(74vh, 860px); overflow-y: auto; }

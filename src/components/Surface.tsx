@@ -1,5 +1,5 @@
 import { useEffect, useRef, type PointerEvent } from 'react';
-import { BUDGET, Race, type Landscape, type Point } from '../live/optimizers';
+import { BUDGET, Race, RACERS, type Landscape, type Point } from '../live/optimizers';
 import { useCanvasSize, useLoop } from '../live/useLoop';
 
 /** Mesh detail, finest first. A slow device drops to the next one. */
@@ -15,6 +15,8 @@ interface Props {
   /** Whether the surface turns by itself and starts new races. */
   auto: boolean;
   hidden?: ReadonlySet<string>;
+  /** Change this number to run the last race again from the same spot. */
+  again?: number;
   /** Called a few times a second while a race runs. */
   onProgress?: (race: Race) => void;
 }
@@ -54,7 +56,7 @@ function buildMesh({ f, range: [lo, hi] }: Landscape, GRID: number): Mesh {
 }
 
 /** A function drawn as a landscape, with optimizers racing down it. Drag to turn it, press to drop them. */
-export default function Surface({ land, auto, hidden, onProgress }: Props) {
+export default function Surface({ land, auto, hidden, again, onProgress }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const mesh = useRef<Mesh | null>(null);
   const race = useRef<Race | null>(null);
@@ -63,12 +65,15 @@ export default function Surface({ land, auto, hidden, onProgress }: Props) {
   const turn = useRef(0.7);
   const drag = useRef<{ x: number; moved: number } | null>(null);
   const clock = useRef({ rest: 0, tell: 0 });
+  /** A race the visitor started stays on screen. Only the page's own races make way for a new one. */
+  const keep = useRef(false);
 
   const width = land.range[1] - land.range[0];
 
   function drop(at?: Point) {
     const edge = 0.1;
     const spot = () => land.range[0] + width * (edge + Math.random() * (1 - 2 * edge));
+    keep.current = at !== undefined;
     race.current = new Race(land, at ?? [spot(), spot()]);
     clock.current = { rest: 0, tell: 0 };
   }
@@ -81,7 +86,7 @@ export default function Surface({ land, auto, hidden, onProgress }: Props) {
       const x = (u - 0.5) * cos - (v - 0.5) * sin;
       const y = (u - 0.5) * sin + (v - 0.5) * cos;
       const near = 1 / (1.9 - y * 0.55);
-      return [w / 2 + x * size * near * 1.75, h * 0.56 + (y * TILT * 0.62 - (z - 0.35) * HEIGHT) * size * near * 1.75, y];
+      return [w / 2 + x * size * near * 1.75, h * 0.53 + (y * TILT * 0.62 - (z - 0.35) * HEIGHT) * size * near * 1.75, y];
     };
   }
 
@@ -160,6 +165,9 @@ export default function Surface({ land, auto, hidden, onProgress }: Props) {
     onProgress?.(race.current!);
     draw();
   }, [land]);
+  useEffect(() => {
+    if (again) drop(race.current!.start);
+  }, [again]);
   useEffect(draw, [hidden]);
   useCanvasSize(canvas, draw);
 
@@ -181,7 +189,7 @@ export default function Surface({ land, auto, hidden, onProgress }: Props) {
         c.tell = 0;
         onProgress?.(r);
       }
-    } else if (auto && (c.rest += dt) > 3500) {
+    } else if (auto && !keep.current && (c.rest += dt) > 3500) {
       drop();
     }
     if (running || auto || drag.current) draw();
@@ -211,7 +219,7 @@ export default function Surface({ land, auto, hidden, onProgress }: Props) {
       ref={canvas}
       className="surface"
       role="img"
-      aria-label={`The ${land.name} function as a landscape, with five optimizers looking for its lowest point.`}
+      aria-label={`The ${land.name} function as a landscape, with ${RACERS.length} optimizers looking for its lowest point.`}
       onPointerDown={(e) => {
         drag.current = { x: e.clientX, moved: 0 };
         e.currentTarget.setPointerCapture(e.pointerId);
