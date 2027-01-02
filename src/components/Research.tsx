@@ -21,9 +21,11 @@ const STAGES = [
   {
     name: 'Isaac-RL',
     role: 'The harder world',
-    result: '48% to 83%',
-    meaning: 'Two-room runs cleared, from random play to a trained PPO agent, over 64 test episodes. It’s a simulation inspired by the original Flash game. Full-game mechanics and generalization are still to be tested.',
-    status: 'Python, JAX. Early prototype, source not public.',
+    result: '0/32 to 25/32',
+    meaning: 'Five-room branching floors cleared by swapping only room-to-room navigation on top of a frozen combat policy. A clean-room JAX dungeon testbed built for long-horizon exploration and cross-engine transfer.',
+    status: 'Python, JAX. Source not public.',
+    href: '/isaac-rl/',
+    link: 'Watch the floor demo',
   },
 ];
 

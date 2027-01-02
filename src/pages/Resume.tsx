@@ -4,7 +4,7 @@ const SKILLS = [
   ['Languages', 'Java, Python, JavaScript, TypeScript, SQL, R, MATLAB'],
   ['Backend', 'Node.js, Express, Spring, FastAPI, Django, REST APIs, event-driven pipelines'],
   ['Cloud and data', 'AWS (Lambda), Docker, Kubernetes, PostgreSQL, Firebase, Git'],
-  ['AI and ML', 'PyTorch, NumPy, SciPy, reinforcement learning, computer vision'],
+  ['AI and ML', 'PyTorch, JAX, NumPy, SciPy, reinforcement learning, computer vision'],
   ['Testing and process', 'Jest, Mocha, Agile, Scrum'],
 ];
 
@@ -45,7 +45,7 @@ const PROJECTS = [
   },
   {
     name: 'ZetaStar',
-    href: `${GITHUB}/ZetaStar`,
+    href: 'https://connorryan.dev/zetastar/',
     tech: 'Python',
     text: 'A StarCraft II bot that scouts its opponent, picks a build to match, and runs its economy and army through separately tested managers.',
   },
