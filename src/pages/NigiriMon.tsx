@@ -125,6 +125,7 @@ export default function NigiriMon() {
           <li><b>Game Boy.</b> Pictures are packed bit by bit, in two layers that can depend on each other. Some tables are found by their shape, such as rows numbered 1 to 151.</li>
           <li><b>Game Boy Advance.</b> The reader starts from a few known addresses and follows pointers to the names, stats, moves, type chart and pictures.</li>
           <li><b>Nintendo DS.</b> The file holds folders of archives, with scrambled names and, in some games, scrambled pictures. Because it can be hundreds of megabytes, only the parts that are needed are read.</li>
+          <li><b>Zips.</b> A zip with one game in it is opened with the browser’s own decompressor. The sizes written in a zip can be wrong, so the page counts what comes out and stops if it’s more than promised.</li>
         </ul>
         <p>
           The battles still follow NigiriMon’s rules, at level 50. Creatures keep what their own game gave them, such as separate

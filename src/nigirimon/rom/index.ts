@@ -5,6 +5,7 @@ import { readGen1 } from './gen1.ts';
 import { readGen2 } from './gen2.ts';
 import { readGen4 } from './gen4.ts';
 import { readGen5 } from './gen5.ts';
+import { isZip, unzip } from './zip.ts';
 
 const MIB = 1024 * 1024;
 const HEAD = 0x200;
@@ -43,9 +44,16 @@ const GAMES: readonly Entry[] = [
 /** The games whose real copies have been read and looked over. The others are only known from made-up files. */
 const TRIED: ReadonlySet<string> = new Set(['red', 'crystal', 'emerald', 'platinum', 'black', 'black2']);
 
-export async function readGame(file: Blob): Promise<Game> {
-  const head = new Uint8Array(await file.slice(0, HEAD).arrayBuffer());
-  if (head[0] === 0x50 && head[1] === 0x4b) throw new RomError('That’s a zip file. Unzip it first, then choose the game file inside.');
+const start = async (file: Blob) => new Uint8Array(await file.slice(0, HEAD).arrayBuffer());
+
+/** Reads a game, or a zip with one game in it. */
+export async function readGame(chosen: Blob): Promise<Game> {
+  let file = chosen;
+  let head = await start(file);
+  if (isZip(head)) {
+    file = await unzip(file);
+    head = await start(file);
+  }
   const game = GAMES.find(({ at, code }) => String.fromCharCode(...head.subarray(at, at + code.length)) === code);
   if (!game) throw new RomError('That isn’t a file this page can read. It understands the US versions of Red, Blue, Yellow, Gold, Silver, Crystal, Emerald, Diamond, Pearl, Platinum, HeartGold, SoulSilver, and both pairs of Black and White.');
   if (file.size < game.size[0] * MIB) throw new RomError('That file is too small to be a complete copy of the game.');

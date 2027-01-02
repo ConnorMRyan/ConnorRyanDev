@@ -65,7 +65,7 @@ export default function Loader({ loaded, onLoad }: { loaded?: Game; onLoad: (gam
         </p>
       ) : (
         <p>
-          Bonus: if you have your own copy of a US Pokémon game, from Red to White 2, you can play with its creatures. The file never leaves your browser.{' '}
+          Bonus: if you have your own copy of a US Pokémon game, from Red to White 2, you can play with its creatures. Zipped is fine, and the file never leaves your browser.{' '}
           <button disabled={busy} onClick={() => input.current!.click()}>{busy ? 'Reading…' : 'Choose a file'}</button>
         </p>
       )}
@@ -73,7 +73,7 @@ export default function Loader({ loaded, onLoad }: { loaded?: Game; onLoad: (gam
       <input
         ref={input}
         type="file"
-        accept=".gb,.gbc,.gba,.nds"
+        accept=".gb,.gbc,.gba,.nds,.zip"
         tabIndex={-1}
         aria-label="Game file"
         onChange={(e) => {
