@@ -9,8 +9,27 @@ const SKILLS = [
 ];
 
 const JOBS = [
-  { company: 'JPMorgan Chase', title: 'Associate Software Engineer II', where: 'Columbus, OH', dates: 'Jun 2022 – Present', points: [] },
-  { company: 'JPMorgan Chase', title: 'Software Engineering Consultant', where: 'Columbus, OH', dates: 'Jan 2022 – Jun 2022', points: [] },
+  {
+    company: 'JPMorgan Chase',
+    title: 'Associate Software Engineer II',
+    where: 'Columbus, OH',
+    dates: 'Jun 2022 – Present',
+    points: [
+      'Builds event-driven data pipelines in Node.js on AWS Lambda for high-volume, regulated business processes.',
+      'Moves older applications to containerized services on AWS, using Docker and Kubernetes.',
+      'Takes features from business requirements through design, testing and release, working with stakeholders along the way.',
+    ],
+  },
+  {
+    company: 'JPMorgan Chase',
+    title: 'Software Engineering Consultant',
+    where: 'Columbus, OH',
+    dates: 'Jan 2022 – Jun 2022',
+    points: [
+      'Built new Java and Python services that reduced manual inspection in high-volume document processing.',
+      'Built and extended automated document workflows, working with teams across the business.',
+    ],
+  },
   {
     company: 'Infosys',
     title: 'Software Engineer',
