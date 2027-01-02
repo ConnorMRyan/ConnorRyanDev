@@ -1,7 +1,7 @@
 import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   activeOf, chooseAction, chooseReplacement, createTeam, defeated, effectiveness, fainted, isLegal, moveAt, other,
-  POTION_HEAL, random, replace, resolveTurn, STRUGGLE, TEAM_SIZE,
+  POTION_HEAL, random, replace, resolveTurn, STRUGGLE, TEAM_SIZE, TYPES,
   type Action, type Battle, type Monster, type Move, type Side, type Species, type Status, type Step, type Team,
 } from './engine.ts';
 import { CastContext, SUSHI, type Cast } from './cast.ts';
@@ -12,7 +12,7 @@ import {
   battleFor, CHEFS, COURSES, EMPTY_SAVE, newRun, parseSave, shuffle, winCourse,
   type Run, type Save,
 } from './run.ts';
-import type { Game as RomGame } from './rom/emerald.ts';
+import type { Game as RomGame } from './rom/common.ts';
 import Sprite, { ArtContext } from './Sprite';
 
 const STEP_MS = 950;
@@ -50,7 +50,7 @@ export default function Game() {
     setRom(game);
   };
   const cast = useMemo<Cast>(
-    () => (rom ? { id: 'emerald', types: [...SUSHI.types, 'dark', 'steel'], species: rom.species } : SUSHI),
+    () => (rom ? { id: rom.id, types: rom.species.some((s) => s.takes) ? TYPES : SUSHI.types, species: rom.species } : SUSHI),
     [rom],
   );
   return (

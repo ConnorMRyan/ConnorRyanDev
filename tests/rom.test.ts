@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { activeOf, createTeam, effectiveness, resolveTurn } from '../src/nigirimon/engine.ts';
-import { problemWith, readGame, RomError, unpack } from '../src/nigirimon/rom/emerald.ts';
+import { RomError, unpack } from '../src/nigirimon/rom/common.ts';
+import { readGame } from '../src/nigirimon/rom/index.ts';
 import { MADE_UP_COUNT, madeUpGame, pack } from './made-up-game.ts';
 
 const file = madeUpGame();
-const game = readGame(file);
+const read = (bytes: Uint8Array) => readGame(new Blob([bytes as Uint8Array<ArrayBuffer>]));
+const game = await read(file);
 const first = game.species.find((s) => s.id === 'e1')!;
 const second = game.species.find((s) => s.id === 'e2')!;
 
@@ -52,14 +54,14 @@ test('loaded creatures can battle', () => {
   assert.ok(activeOf(steps.at(-1)!.battle.foe).hp < activeOf(battle.foe).hp);
 });
 
-test('other files get a clear message', () => {
-  assert.match(problemWith(5, new Uint8Array([0x50, 0x4b, 3, 4]))!, /zip/);
-  assert.match(problemWith(16 * 1024 * 1024, new Uint8Array(192))!, /only understands/);
-  assert.match(problemWith(100, file.subarray(0, 192))!, /too small/);
-  assert.throws(() => readGame(new Uint8Array()), RomError);
+test('other files get a clear message', async () => {
+  await assert.rejects(read(new Uint8Array([0x50, 0x4b, 3, 4])), /zip/);
+  await assert.rejects(read(new Uint8Array(1000)), /isn’t a file this page can read/);
+  await assert.rejects(read(file.subarray(0, 5000)), /too small/);
+  await assert.rejects(read(new Uint8Array()), RomError);
 });
 
-test('damaged files fail safely', () => {
+test('damaged files fail safely', async () => {
   // Scramble everything after the game code, with fixed seeds. Reading must finish, or refuse with our own error.
   for (let seed = 1; seed <= 12; seed++) {
     const broken = file.slice();
@@ -69,7 +71,7 @@ test('damaged files fail safely', () => {
       for (let i = from + (next() % every); i < to; i += 1 + (next() % every)) broken[i] = next() >> 16;
     }
     try {
-      for (const s of readGame(broken).species) assert.ok(s.moves.length >= 1 && s.moves.length <= 4);
+      for (const s of (await read(broken)).species) assert.ok(s.moves.length >= 1 && s.moves.length <= 4);
     } catch (error) {
       assert.ok(error instanceof RomError, String(error));
     }

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
-import { PICTURE_SIZE, type Art, type Picture } from './rom/emerald.ts';
+import type { Art, Picture } from './rom/common.ts';
 
 const INK = '#11182b';
 
@@ -261,21 +261,21 @@ const LOOKS: Record<string, Look> = {
 /** Pictures from a visitor's own game, while one is loaded. */
 export const ArtContext = createContext<ReadonlyMap<string, Art> | undefined>(undefined);
 
-function Pixels({ picture: { pixels, palette } }: { picture: Picture }) {
+function Pixels({ picture: { size, pixels, palette } }: { picture: Picture }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const image = new ImageData(PICTURE_SIZE, PICTURE_SIZE);
+    const image = new ImageData(size, size);
     // Rest the picture on the bottom edge, so that nobody floats above their plate.
     let last = pixels.length - 1;
     while (last > 0 && !pixels[last]) last--;
-    const shift = (PICTURE_SIZE - 1 - Math.floor(last / PICTURE_SIZE)) * PICTURE_SIZE;
+    const shift = (size - 1 - Math.floor(last / size)) * size;
     for (let i = 0; i + shift < pixels.length; i++) {
       const color = pixels[i] * 3;
       if (color) image.data.set([palette[color], palette[color + 1], palette[color + 2], 255], (i + shift) * 4);
     }
     canvas.current!.getContext('2d')!.putImageData(image, 0, 0);
-  }, [pixels, palette]);
-  return <canvas ref={canvas} className="sprite pixels" width={PICTURE_SIZE} height={PICTURE_SIZE} aria-hidden="true" />;
+  }, [size, pixels, palette]);
+  return <canvas ref={canvas} className="sprite pixels" width={size} height={size} aria-hidden="true" />;
 }
 
 export default function Sprite({ id, from = 'front' }: { id: string; from?: keyof Art }) {
