@@ -9,10 +9,20 @@ const SWAP_SCORES = [
   { label: 'Scripted nav + scripted combat', wins: '29 / 32', pct: 91 },
 ];
 
-/** 4-core CPU throughput at 4,096 lanes, difficulty-1 template rooms (PR #1). */
+/** Verified throughput: 4-core CPU (4,096 lanes, PR #14) and RTX 3060 Ti CUDA (1,024 lanes, JAX 0.12.2). */
 const SPEED_BARS = [
-  { label: 'jax.vmap(step) (runs both cond branches)', rate: '105k steps/s', pct: 33 },
-  { label: 'Sparse batch_step + unrolled 2D sums', rate: '316k steps/s', pct: 100 },
+  { label: 'CPU jax.vmap(step) (4 cores, 4,096 lanes)', rate: '129k steps/s', pct: 13 },
+  { label: 'CPU sparse batch_step — floor (4,096 lanes)', rate: '560k steps/s', pct: 57 },
+  { label: 'CPU sparse batch_step — combat (4,096 lanes)', rate: '704k steps/s', pct: 71 },
+  { label: 'RTX 3060 Ti CUDA — full PPO updates (1,024 lanes)', rate: '645k steps/s', pct: 65 },
+  { label: 'RTX 3060 Ti CUDA — combat env (1,024 lanes)', rate: '989k steps/s', pct: 100 },
+];
+
+/** Local RTX 3060 Ti (8 GB, WSL2 CUDA 13) scaling snapshot at 1,024 parallel lanes. */
+const CUDA_MATRIX = [
+  { mode: 'Combat arena', envSps: '989k / s', ppoSps: '645k / s', vram: '344 MB' },
+  { mode: '5-room floor', envSps: '840k / s', ppoSps: '517k / s', vram: '563 MB' },
+  { mode: 'Grid-collision floor', envSps: '766k / s', ppoSps: '345k / s', vram: '568 MB' },
 ];
 
 /** 5-seed difficulty-2 held-out room study from the fair-eval branch. */
@@ -22,12 +32,13 @@ const GENERALIZATION = [
   { label: 'PPO on seen rooms', rate: 36 },
 ];
 
-/** Sprint 02 paired JAX -> Rust transfer pilot on 32 unseen single-enemy spawns (TRANSFER_PILOT.md). */
-const TRANSFER_PILOT = [
-  { engine: 'JAX random', clears: '32/32', ticks: '112.5', damage: '1.219' },
-  { engine: 'JAX exported actor', clears: '32/32', ticks: '77.6', damage: '0.297' },
-  { engine: 'Rust native random', clears: '31/32', ticks: '128.1', damage: '1.438' },
-  { engine: 'Rust native (same JAX actor)', clears: '32/32', ticks: '79.3', damage: '0.297' },
+/** Paired JAX -> Rust evaluation on 64 randomized dev layouts (16 strata: quadrants x 1-2 enemies x rocks). */
+const TRANSFER_EVAL = [
+  { controller: 'Old frozen actor (constant macro)', jax: '50/64 (18/32 rock)', rust: '49/64 (17/32 rock)', ticks: '211.9 / 210.3' },
+  { controller: 'Horizontal-kite macro (post-hoc)', jax: '52/64 (20/32 rock)', rust: '52/64 (20/32 rock)', ticks: '176.3 / 171.0' },
+  { controller: 'Uniform random', jax: '47/64', rust: '50/64', ticks: '211.9 / 191.6' },
+  { controller: 'Scratch PPO — seed 0', jax: '61/64 (29/32 rock)', rust: '61/64 (29/32 rock)', ticks: '129.1 / 127.9' },
+  { controller: 'Scratch PPO — seed 1', jax: '62/64 (30/32 rock)', rust: '62/64 (30/32 rock)', ticks: '119.3 / 117.4' },
 ];
 
 export default function IsaacRL() {
@@ -71,20 +82,46 @@ export default function IsaacRL() {
       </section>
 
       <section className="prose">
-        <h2>3× faster on CPU without changing a single trajectory</h2>
+        <h2>From 129k to 989k steps/s — without changing a trajectory</h2>
         <p>
           Under <code>jax.vmap</code>, a per-lane <code>lax.cond</code> runs both branches for every environment — rebuilding
-          a room on every step even when only one lane cleared. Gathering only active transitions into sparse slabs and writing
-          out 2D vector sums by hand (XLA on CPU reduces size-2 minor axes slowly) tripled environment throughput while keeping
-          checkpoint evaluations identical.
+          a room on every step even when only one lane cleared. Gathering only active transitions into sparse slabs, writing
+          out 2D vector sums by hand (XLA on CPU reduces size-2 minor axes slowly), and fixing a subtle <code>weak_type</code>{' '}
+          mismatch that forced a hidden second JIT compile pushed 4-core CPU stepping from 129k to 704k arena transitions/s
+          (560k on 5-room floors) while keeping trajectories identical.
         </p>
         <table className="bars kiln-scores">
-          <thead><tr><th scope="col">Stepping path (4 CPU cores, 4,096 lanes)</th><th scope="col">Environment transitions / sec</th></tr></thead>
+          <thead><tr><th scope="col">Stepping path</th><th scope="col">Measured transitions / sec</th></tr></thead>
           <tbody>
             {SPEED_BARS.map((s) => (
               <tr key={s.label}>
                 <th scope="row">{s.label}</th>
                 <td><i style={{ width: `${s.pct * 0.78}%` }} />{s.rate}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          On a single local RTX 3060 Ti (8 GB, WSL2 CUDA 13), isolated 1,024-lane benchmarks reach nearly a million
+          environment steps per second and 645k full PPO transitions per second (rollout, GAE, and 4 epochs × 4 minibatches
+          of Adam updates) while using under 570 MB of peak JAX allocator VRAM:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr>
+              <th scope="col">Mode (1,024 lanes, RTX 3060 Ti)</th>
+              <th scope="col">Env throughput</th>
+              <th scope="col">Full PPO throughput</th>
+              <th scope="col">Peak JAX VRAM (PPO)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CUDA_MATRIX.map((row) => (
+              <tr key={row.mode}>
+                <th scope="row">{row.mode}</th>
+                <td>{row.envSps}</td>
+                <td>{row.ppoSps}</td>
+                <td>{row.vram}</td>
               </tr>
             ))}
           </tbody>
@@ -160,43 +197,47 @@ export default function IsaacRL() {
       </section>
 
       <section className="prose">
-        <h2>Two engines, one verified transfer contract</h2>
+        <h2>Two engines, one verified transfer contract — and catching a shortcut</h2>
         <p>
           Forcing hundreds of heterogeneous items and enemy state machines through XLA fights what JAX is good at. The
           architecture splits cleanly across a versioned 800-feature observation and 9/5/2 action contract: JAX acts as the
           fast training simulator, while a standalone Rust simulator runs native dynamics and evaluates exported JSON actors
-          without importing JAX.
+          without importing JAX. Both engines pass the same deterministic step-fixture suite before any policy is evaluated.
         </p>
         <p>
-          In the first Sprint 02 transfer pilot (7/7 shared cross-engine step fixtures passing, 2,536/2,536 native actor
-          decisions matching NumPy), the same JAX-trained policy exported to JSON cleared all 32 unseen single-enemy spawns in
-          both engines — cutting clear time and damage sharply over random play:
+          The first single-enemy transfer pilot looked great on paper — 32/32 clears in both JAX and Rust — until a
+          512-episode stress audit caught that all 30,141 learned actions were the exact same constant macro (move up, shoot
+          down), leaving obstacle and unused enemy input weights untouched. Replacing that easy setup with a 16-stratum
+          randomized curriculum (four spawn quadrants, 1–2 enemies across all 8 slots, and obstructing rocks) forced real
+          learning across two independent scratch PPO seeds (1.57M transitions each), with 15,703/15,703 native Rust
+          decisions matching NumPy exactly:
         </p>
         <table className="compare">
           <thead>
             <tr>
-              <th scope="col">Engine / controller</th>
-              <th scope="col">Clears</th>
-              <th scope="col">Mean ticks</th>
-              <th scope="col">Mean damage</th>
+              <th scope="col">Controller (64 dev layouts)</th>
+              <th scope="col">JAX clears</th>
+              <th scope="col">Rust clears</th>
+              <th scope="col">Mean ticks (JAX / Rust)</th>
             </tr>
           </thead>
           <tbody>
-            {TRANSFER_PILOT.map((row) => (
-              <tr key={row.engine}>
-                <th scope="row">{row.engine}</th>
-                <td>{row.clears}</td>
+            {TRANSFER_EVAL.map((row) => (
+              <tr key={row.controller}>
+                <th scope="row">{row.controller}</th>
+                <td>{row.jax}</td>
+                <td>{row.rust}</td>
                 <td>{row.ticks}</td>
-                <td>{row.damage}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p>
-          On this simple single-enemy slice, random play already clears 31–32/32, so the meaningful gains are speed (128.1 →
-          79.3 ticks in Rust) and damage taken (1.438 → 0.297 hearts). Next up: challenging the frozen exported actor with
-          multiple enemies, projectiles, and obstacles, then bringing <a href="/coffeeshop/">CoffeeShop</a> experience sharing
-          onto the multi-floor stack.
+          Both PPO seeds beat the old macro and their own dominant horizontal-kite macro by 9–10 clears (29–30/32 on
+          obstructed layouts vs 17–20/32 for fixed macros) with identical clear/fail outcomes on all 64 paired layouts across
+          JAX and Rust. Even so, a counterfactual probe showed both policies still lean heavily on horizontal kiting
+          (0/72 initial-aim switches) — so the next gate adds ranged shooting enemies to both engines with four-direction
+          aim and projectile-dodge audits before scaling to multi-floor <a href="/coffeeshop/">CoffeeShop</a> sharing.
         </p>
       </section>
 
