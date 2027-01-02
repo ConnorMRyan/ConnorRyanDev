@@ -29,8 +29,8 @@ export default function IsaacRL() {
         <div className="kiln-head">
           <h1>Fighting wasn’t the hard part. Walking through doors was.</h1>
           <p>
-            Isaac-RL is an asset-free, JAX-native dungeon simulator and PPO trainer informed by static reverse-engineering of a
-            classic Flash roguelike. When a combat-trained agent moved onto 5-room branching floors, it won 0 out of 32 — until
+            Isaac-RL is an asset-free, JAX-native dungeon simulator and PPO trainer inspired by classic twin-stick roguelikes.
+            When a combat-trained agent moved onto 5-room branching floors, it won 0 out of 32 — until
             swapping only room-to-room navigation jumped it to 25 out of 32 with the exact same frozen combat weights.
           </p>
         </div>
@@ -109,14 +109,14 @@ export default function IsaacRL() {
           two different questions that are hard to test in the same codebase.
         </p>
         <p>
-          <strong>Kilnrun is the clean control benchmark.</strong> Its rules are original, small, and frozen so learning
-          algorithms can be compared apples-to-apples across 1,000 unseen rooms without legacy game quirks getting in the way.
+          <strong>Kilnrun is the clean control benchmark.</strong> Its rules are small, tight, and frozen so learning
+          algorithms can be compared apples-to-apples across 1,000 unseen single-room arenas without extra moving parts.
         </p>
         <p>
-          <strong>Isaac-RL is the messy real-game stress test.</strong> Its mechanics come from statically decompiling an
-          existing Flash game (ActionScript and P-code), complete with awkward momentum, branching multi-room dungeons,
-          doorway locks, and boss phases. It exists to test what breaks when RL leaves a clean benchmark — like door navigation
-          failing at 0/32 — and whether a policy trained fast in JAX can transfer to a separate native engine.
+          <strong>Isaac-RL is the complex multi-room dungeon testbed.</strong> Instead of a single clean arena, it layers
+          inertia-heavy arcade movement, projectile arcs, branching floor graphs, locked doorways, treasure pedestals, and
+          multi-phase bosses. It exists to test what breaks when RL scales past single-room combat — like door navigation
+          failing at 0/32 — and whether a policy trained fast in JAX can transfer cleanly to a separate native Rust/C++ engine.
         </p>
         <table className="compare">
           <thead>
@@ -129,13 +129,13 @@ export default function IsaacRL() {
           <tbody>
             <tr>
               <th scope="row">Role</th>
-              <td>Clean, frozen RL benchmark</td>
-              <td>Reverse-engineered transfer testbed</td>
+              <td>Clean, frozen single-room benchmark</td>
+              <td>Multi-room exploration &amp; transfer testbed</td>
             </tr>
             <tr>
-              <th scope="row">Rules</th>
-              <td>Original mechanics designed for ML</td>
-              <td>Recovered from a 2011 Flash SWF</td>
+              <th scope="row">Mechanics</th>
+              <td>Minimalist, controlled arena rules</td>
+              <td>Inertia, branching floors, doors, items &amp; bosses</td>
             </tr>
             <tr>
               <th scope="row">Stack</th>
@@ -145,7 +145,7 @@ export default function IsaacRL() {
             <tr>
               <th scope="row">Focus</th>
               <td>Single-room generalization (1,000 unseen rooms)</td>
-              <td>Multi-room floors, bosses, sim-to-native transfer</td>
+              <td>Hierarchical navigation, long horizons &amp; engine transfer</td>
             </tr>
           </tbody>
         </table>

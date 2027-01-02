@@ -53,8 +53,8 @@ export default function Kilnrun() {
         <h2>Where it’s going</h2>
         <p>
           The single-room tests are finished, and their rules are frozen so that scores stay comparable. Where{' '}
-          <a href="/isaac-rl/">Isaac-RL</a> stress-tests RL on messy, reverse-engineered Flash dungeon mechanics and
-          cross-engine transfer, Kilnrun stays the clean, original benchmark with zero legacy quirks. Next, I want to use
+          <a href="/isaac-rl/">Isaac-RL</a> stress-tests RL on branching multi-room dungeons, doorway navigation, and
+          cross-engine transfer, Kilnrun stays the clean, minimalist single-room benchmark. Next, I want to use
           Kilnrun to test whether agents that share experience, as they do in <a href="/coffeeshop/">CoffeeShop</a>, learn
           faster than agents on their own.
         </p>

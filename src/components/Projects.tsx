@@ -52,7 +52,7 @@ const coffeeShop: Project = {
 const isaacRL: Project = {
   name: 'Isaac-RL',
   color: 'isaac',
-  text: 'A JAX dungeon simulator derived from static reverse-engineering of a 2011 Flash roguelike — built to test multi-room exploration, controller swaps (0/32 to 25/32 wins), and transfer to a native engine.',
+  text: 'An asset-free JAX roguelike dungeon simulator built to test multi-room exploration, controller swaps (0/32 to 25/32 boss wins), and sim-to-native policy transfer across branching floors.',
   demo: (motion) => <IsaacAttract playing={motion} />,
 };
 const zetaStar: Project = {
