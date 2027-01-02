@@ -2,7 +2,7 @@
  * Independent TypeScript adaptation of Isaac-RL's 5-room branching floor and
  * controller-swap diagnostic for live browser playback.
  *
- * Uses procedural rooms only (no Flash SWF data or original assets). All
+ * Uses purely procedural rooms and asset-free synthetic geometry. All
  * benchmark scores shown on /isaac-rl/ come from actual JAX runs.
  */
 
@@ -230,7 +230,7 @@ function buildRoomLayout(seed: number, cell: number, roomKind: number): { rocks:
     };
   }
 
-  // Procedural combat room (no SWF template data): 2-4 rocks/pits kept clear of door corridors, 2-3 enemies.
+  // Procedural combat room: 2-4 rocks/pits kept clear of door corridors, 2-3 enemies.
   const rocks: RockSnap[] = [];
   const rockCount = 2 + Math.floor(rng() * 3);
   for (let i = 0; i < rockCount; i++) {
