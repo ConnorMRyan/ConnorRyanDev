@@ -52,11 +52,10 @@ export default function Research() {
         ))}
       </div>
       <p className="next-step">
-        <b>Latest result: in the survival game Crafter, sharing hurt.</b> Over a million steps, agents that shared scored 3.7, against
-        4.9 for agents that relearned only from their own experience and 5.1 for agents that did neither, over five runs of each.
-        The likely cause is that copying four players at once blurs their habits together. So CoffeeShop
-        now has a gate, where an agent copies a peer only while that peer is ahead. It helps in small test worlds, and Crafter is
-        its next test. <a href="/coffeeshop/#results">Read what the tests show</a>
+        <b>Latest result: in the survival game Crafter, it matters whom you copy.</b> Over a million steps, agents that copied
+        everyone scored 3.7. Agents that copied only a peer who had earned their trust scored 5.2, against 5.0 for agents that
+        relearned only from their own experience. That last gap is small enough to be luck, so the next step is to sharpen how
+        agents choose, and test again. <a href="/coffeeshop/#results">Read what the tests show</a>
       </p>
     </section>
   );
