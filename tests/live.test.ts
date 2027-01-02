@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Annealer, compactness, efficiencyGap, madeUp, mulberry32, POPULATION_TOLERANCE, type Place } from '../src/live/annealer.ts';
+import { Annealer, compactness, efficiencyGap, madeUp, mulberry32, POPULATION_TOLERANCE, tally, type Place } from '../src/live/annealer.ts';
 import { OHIO } from '../src/live/ohio.ts';
 import { BUDGET, LANDSCAPES, Race } from '../src/live/optimizers.ts';
 import { drawn, maze, Population, randomMaze, SIZES, TRAP_SIZES, trapMaze } from '../src/live/sharing.ts';
 import { blocked, castRay, Game, isWall, SPRITES } from '../src/dooom/engine.ts';
+import neutral from '../src/data/neutral.json' with { type: 'json' };
 import { DISTRICTS, plans, voters } from '../src/redistricting.ts';
 
 const even = plans.find((p) => p.wins === 9)!.map;
@@ -69,6 +70,23 @@ test('Ohio keeps every person and vote in the source', () => {
   for (const [got, want] of [[sum(OHIO.people), 11_536_487], [sum(OHIO.blue), 2_393_911], [sum(OHIO.red), 2_840_380]]) {
     assert.ok(Math.abs(got - want) < 100, `${got} against ${want}`);
   }
+});
+
+test('district tallies add up to everyone in Ohio', () => {
+  const all = tally(OHIO.start, OHIO);
+  const sum = (v: ArrayLike<number>) => Array.from(v).reduce((a, b) => a + b, 0);
+  assert.equal(all.length, OHIO.districts);
+  for (const key of ['people', 'blue', 'red'] as const) {
+    assert.equal(all.reduce((n, d) => n + d[key], 0), sum(OHIO[key]));
+  }
+});
+
+test('the text about neutral maps matches the data', () => {
+  const { maps, wins } = neutral;
+  assert.equal(maps, 20_000);
+  assert.equal(wins.reduce((a, b) => a + b, 0), maps);
+  assert.ok(wins[4] + wins[5] + wins[6] > maps * 0.8, 'usually 4 to 6');
+  assert.deepEqual([wins.findIndex((n) => n > 0), wins.length - 1 - [...wins].reverse().findIndex((n) => n > 0)], [2, 8]);
 });
 
 test('compactness matches the Python simulator', () => {
