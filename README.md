@@ -8,6 +8,7 @@ dependencies are React and a font.
 | [Home and Redistricting](https://connorryan.dev/redistricting/) | Simulated annealing over district maps, about three million moves per search (ten million for Ohio) | `src/live/annealer.ts`, `src/live/ohio.ts` |
 | [ProjectNadir](https://connorryan.dev/nadir/) | Five optimizers racing over a 3D surface drawn on a 2D canvas | `src/live/optimizers.ts`, `src/components/Surface.tsx` |
 | [CoffeeShop](https://connorryan.dev/coffeeshop/) | A toy maze demo of experience sharing, using table-based Q-learning. The framework itself trains PPO agents | `src/live/sharing.ts` |
+| [Isaac-RL](https://connorryan.dev/isaac-rl/) | A side-by-side TypeScript adaptation of the 5-room JAX dungeon and controller-swap diagnostic, with real benchmark charts | `src/live/isaacFloor.ts`, `src/components/IsaacReplay.tsx` |
 | [Kilnrun](https://connorryan.dev/kilnrun/) | Two real Basic-Clear-v1 replays, then a playable browser adaptation from a recorded state or fresh start | `src/components/KilnrunReplay.tsx`, `src/live/kilnrunGame.ts` |
 | [DOOOM](https://connorryan.dev/dooom/) | A raycasting shooter that writes its own pixels | `src/dooom/` |
 | [BluePrints](https://connorryan.dev/blueprints/) | A viewer for geometry extracted from a PDF, with snapping and measuring | `src/components/Plan.tsx` |

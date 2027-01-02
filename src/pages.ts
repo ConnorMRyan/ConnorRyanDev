@@ -23,6 +23,11 @@ export const PAGES = [
     description: 'An experimental multi-agent PPO framework for choosing, sharing and evaluating experience, with live maze demos.',
   },
   {
+    path: '/isaac-rl/',
+    title: 'Isaac-RL | Connor Ryan',
+    description: 'A JAX-native dungeon simulator and PPO trainer. Watch the controller-swap diagnostic turn 0/32 floor wins into 25/32.',
+  },
+  {
     path: '/kilnrun/',
     title: 'Kilnrun | Connor Ryan',
     description: 'A fast, repeatable game for testing learning agents. Watch a scripted bot and a random player face the same room, then play it yourself.',
