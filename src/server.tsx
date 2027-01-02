@@ -16,6 +16,7 @@ import Compactness from './pages/notes/Compactness';
 import FinishLine from './pages/notes/FinishLine';
 import LostJobs from './pages/notes/LostJobs';
 import NearMisses from './pages/notes/NearMisses';
+import GameFiles from './pages/notes/GameFiles';
 import Port from './pages/notes/Port';
 import Notes from './pages/Notes';
 import Readme from './pages/Readme';
@@ -43,6 +44,7 @@ const components: Record<PagePath, ComponentType> = {
   '/notes/near-misses/': NearMisses,
   '/notes/benchmark/': Benchmark,
   '/notes/port/': Port,
+  '/notes/game-files/': GameFiles,
   '/notes/lost-jobs/': LostJobs,
   '/notes/finish-line/': FinishLine,
   '/notes/adam/': Adam,
