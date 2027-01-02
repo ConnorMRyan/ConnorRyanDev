@@ -87,7 +87,7 @@ export default function NigiriMon() {
       <section className="nigiri" id="play">
         <div className="intro">
           <h2>NigiriMon, the browser port</h2>
-          <p>Twelve sushi creatures, and room for three on your team. Study the dex, find your matchups and take down a rival that weighs every move.</p>
+          <p>Pick three of eighteen sushi creatures and take them through seven battles, from the Dishwasher to the Head Chef. Damage carries over, and every win earns a reward.</p>
         </div>
         <Game />
       </section>
@@ -105,8 +105,32 @@ export default function NigiriMon() {
           <a href="/notes/port/">the full story is in the notes</a>.
         </p>
         <p>
+          The browser version has also grown past the Java. Sleep, poison, moves that heal, condiments and the seven-battle run
+          exist only here, so the comparison doesn’t cover them. They have tests of their own.
+        </p>
+        <p>
           For balance, the computer also plays itself 1,500 times to confirm that every battle ends and that no creature is
           hopeless or unbeatable.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>Reading a game you own</h2>
+        <p>
+          The browser version can also play with creatures from your own copy of Pokémon Emerald. A Game Boy Advance file has no
+          list of contents, so the reader starts from a few known addresses and follows pointers to the names, stats, moves,
+          type chart and pictures. The pictures are compressed, so it unpacks them and then puts them together from tiles of
+          eight by eight pixels.
+        </p>
+        <p>
+          The battles still follow NigiriMon’s rules, at level 50. Special attack and special defense are separate for these
+          creatures, as they are in their own game, but abilities, held items and weather are left out. Each creature gets four
+          moves it could know by then, chosen from the ones this engine can play.
+        </p>
+        <p>
+          Your file stays with you. The page that reads it has no code for sending data, and its security policy tells the
+          browser to refuse any connection it tries to open. The file is also treated as untrusted: every read is checked against its bounds, and a
+          damaged creature is skipped. The tests run on a made-up file, so nothing from a real game is part of this site.
         </p>
       </section>
     </ProjectFrame>

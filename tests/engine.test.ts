@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   activeOf, chooseAction, chooseReplacement, createMonster, createTeam, defeated, fainted, isLegal, other,
-  replace, resolveTurn, rollDamage, TYPES,
+  replace, resolveTurn, rollDamage, stat, TYPES,
   type Action, type Battle, type Rng, type Side, type Species, type Type,
 } from '../src/nigirimon/engine.ts';
 import { ROSTER } from '../src/nigirimon/roster.ts';
@@ -89,12 +89,64 @@ test('switching happens before the attack, which hits the newcomer', () => {
   assert.ok(end.player.monsters[1].hp < end.player.monsters[1].maxHp);
 });
 
+/** Always hits, and every side effect takes hold. Sleep lasts the longest it can. */
+const unlucky: Rng = { int: (n) => (n === 38 ? 37 : n === 100 ? 0 : n === 256 ? 100 : n - 1) };
+const finalText = (steps: { text: string }[]) => steps.at(-1)!.text;
+const rest: Action = { kind: 'switch', index: 0 };
+
 test('a burn halves attack and hurts at the end of the turn', () => {
   const battle = battleOf(['wasabuff'], ['tamagolem']);
-  const steps = resolveTurn(battle, { player: use(0), foe: use(3) }, steady);
+  const steps = resolveTurn(battle, { player: use(0), foe: use(3) }, unlucky);
   const golem = activeOf(last(steps).foe);
-  assert.ok(golem.burned);
+  assert.equal(golem.status, 'burn');
+  assert.equal(stat(golem, 'atk'), Math.floor(golem.stats.atk / 2));
   assert.match(steps.at(-1)!.text, /hurt by its burn/);
+});
+
+test('poison hurts more than a burn, and poison types shrug it off', () => {
+  const hurt = last(resolveTurn(battleOf(['unibarb'], ['sakeshi']), { player: use(3), foe: rest }, unlucky)).foe;
+  assert.equal(activeOf(hurt).hp, activeOf(hurt).maxHp - Math.floor(activeOf(hurt).maxHp / 8));
+  const immune = last(resolveTurn(battleOf(['unibarb'], ['fugufu']), { player: use(3), foe: rest }, unlucky)).foe;
+  assert.equal(activeOf(immune).status, undefined);
+});
+
+test('a sleeping creature loses two turns at most, then acts', () => {
+  let battle = last(resolveTurn(battleOf(['takogeist'], ['sakeshi']), { player: use(3), foe: rest }, unlucky));
+  const seen: boolean[] = [];
+  for (let i = 0; i < 3; i++) {
+    const steps = resolveTurn(battle, { player: rest, foe: use(0) }, unlucky);
+    seen.push(steps.some((s) => /used Upstream Rush/.test(s.text)));
+    battle = last(steps);
+  }
+  assert.deepEqual(seen, [false, false, true]);
+  assert.equal(activeOf(battle.foe).pp[0], activeOf(battle.foe).species.moves[0].pp - 1, 'sleeping costs no PP');
+});
+
+test('numbness halves speed and sometimes costs a turn', () => {
+  const battle = last(resolveTurn(battleOf(['ikazuchi'], ['sakeshi']), { player: use(3), foe: rest }, unlucky));
+  const foe = activeOf(battle.foe);
+  assert.equal(stat(foe, 'spd'), Math.floor(foe.stats.spd / 2));
+  const stuck = resolveTurn(battle, { player: rest, foe: use(0) }, { int: () => 0 });
+  assert.match(finalText(stuck), /too numb to move/);
+});
+
+test('draining and healing never go past full health', () => {
+  const battle = battleOf(['norikage'], ['sakeshi']);
+  activeOf(battle.player).hp -= 5;
+  const drained = last(resolveTurn(battle, { player: use(0), foe: rest }, steady)).player;
+  assert.equal(activeOf(drained).hp, activeOf(drained).maxHp);
+
+  const healer = battleOf(['garirin'], ['sakeshi']);
+  activeOf(healer.player).hp = 1;
+  const healed = activeOf(last(resolveTurn(healer, { player: use(3), foe: rest }, steady)).player);
+  assert.equal(healed.hp, 1 + Math.floor(healed.maxHp / 2));
+});
+
+test('tea cures a status, even at full health', () => {
+  const battle = battleOf(['sakeshi'], ['norikage']);
+  activeOf(battle.player).status = 'numb';
+  assert.ok(isLegal(battle.player, { kind: 'potion' }));
+  assert.equal(activeOf(last(resolveTurn(battle, { player: { kind: 'potion' }, foe: rest }, steady)).player).status, undefined);
 });
 
 test('ghosts are immune to normal moves', () => {
