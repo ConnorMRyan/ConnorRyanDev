@@ -408,6 +408,25 @@ const bestDamage = (user: Monster, target: Monster) =>
 /** How much better one monster's best attack is than the other's, as a share of health. */
 export const matchup = (a: Monster, b: Monster) => bestDamage(a, b) / b.maxHp - bestDamage(b, a) / a.maxHp;
 
+/** A creature with the edge stays in. */
+const BAD_MATCHUP = 0;
+/** How much better the next one's matchup has to be, since switching gives the other side a free hit. */
+const SWITCH_GAIN = 0.2;
+
+/** Who to bring in for a creature in a bad matchup, if anyone would do much better and can take a hit first. */
+export function betterMatchup(team: Team, target: Monster): number | undefined {
+  const now = matchup(activeOf(team), target);
+  if (now > BAD_MATCHUP) return undefined;
+  let best: number | undefined;
+  let gain = SWITCH_GAIN;
+  team.monsters.forEach((m, i) => {
+    if (i === team.active || m.hp <= 2 * bestDamage(target, m)) return;
+    const better = matchup(m, target) - now;
+    if (better > gain) [best, gain] = [i, better];
+  });
+  return best;
+}
+
 export function chooseReplacement(team: Team, target: Monster): number {
   const options = team.monsters.map((m, i) => ({ i, m })).filter(({ m }) => !fainted(m));
   return options.reduce((a, b) => (bestDamage(b.m, target) > bestDamage(a.m, target) ? b : a)).i;
@@ -419,6 +438,9 @@ export function chooseAction(battle: Battle, side: Side, rng: Rng = random): Act
   const target = activeOf(battle[other(side)]);
   const best = bestDamage(user, target);
   const canFinish = best >= target.hp;
+
+  const next = canFinish ? undefined : betterMatchup(team, target);
+  if (next !== undefined) return { kind: 'switch', index: next };
 
   if (!canFinish && user.hp < user.maxHp * 0.3 && team.potions > 0) return { kind: 'potion' };
 

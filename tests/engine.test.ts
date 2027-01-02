@@ -178,6 +178,20 @@ test('the computer picks its strongest move', () => {
   assert.deepEqual(chooseAction(battle, 'foe', { int: () => 1 }), use(0));
 });
 
+test('the computer leaves a bad matchup, but not for somebody who can’t take a hit', () => {
+  // Water against fire, with a fire creature in and a grass one waiting.
+  const battle = battleOf(['sakeshi'], ['wasabuff', 'norikage']);
+  assert.deepEqual(chooseAction(battle, 'foe', steady), { kind: 'switch', index: 1 });
+  battle.foe.monsters[1].hp = 20;
+  assert.notEqual(chooseAction(battle, 'foe', steady).kind, 'switch');
+});
+
+test('the computer stays in when it can finish the fight', () => {
+  const battle = battleOf(['sakeshi'], ['wasabuff', 'norikage']);
+  battle.player.monsters[0].hp = 1;
+  assert.equal(chooseAction(battle, 'foe', steady).kind, 'move');
+});
+
 test('resolving a turn leaves the original battle alone', () => {
   const battle = battleOf(['sakeshi'], ['wasabuff']);
   const before = structuredClone(battle);
