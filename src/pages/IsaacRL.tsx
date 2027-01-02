@@ -22,6 +22,14 @@ const GENERALIZATION = [
   { label: 'PPO on seen rooms', rate: 36 },
 ];
 
+/** Sprint 02 paired JAX -> Rust transfer pilot on 32 unseen single-enemy spawns (TRANSFER_PILOT.md). */
+const TRANSFER_PILOT = [
+  { engine: 'JAX random', clears: '32/32', ticks: '112.5', damage: '1.219' },
+  { engine: 'JAX exported actor', clears: '32/32', ticks: '77.6', damage: '0.297' },
+  { engine: 'Rust native random', clears: '31/32', ticks: '128.1', damage: '1.438' },
+  { engine: 'Rust native (same JAX actor)', clears: '32/32', ticks: '79.3', damage: '0.297' },
+];
+
 export default function IsaacRL() {
   return (
     <ProjectFrame name="Isaac-RL">
@@ -140,7 +148,7 @@ export default function IsaacRL() {
             <tr>
               <th scope="row">Stack</th>
               <td>Python, Numba, Gymnasium</td>
-              <td>JAX training sim → Rust/C++ native oracle</td>
+              <td>JAX training sim → Rust native simulator</td>
             </tr>
             <tr>
               <th scope="row">Focus</th>
@@ -152,13 +160,43 @@ export default function IsaacRL() {
       </section>
 
       <section className="prose">
-        <h2>Two engines, one transfer contract</h2>
+        <h2>Two engines, one verified transfer contract</h2>
         <p>
           Forcing hundreds of heterogeneous items and enemy state machines through XLA fights what JAX is good at. The
-          roadmap splits the work cleanly: keep JAX as a curated, fast GPU training simulator (Chapters 1–3, parameterized
-          enemy archetypes, structured observations and memory), and build a native Rust/C++ engine for exhaustive game parity
-          and a WASM client. The acceptance bar isn’t raw JAX steps per second — it’s whether a JAX-trained policy wins inside
-          the native engine, and eventually whether agents can share experience across floors via <a href="/coffeeshop/">CoffeeShop</a>.
+          architecture splits cleanly across a versioned 800-feature observation and 9/5/2 action contract: JAX acts as the
+          fast training simulator, while a standalone Rust simulator runs native dynamics and evaluates exported JSON actors
+          without importing JAX.
+        </p>
+        <p>
+          In the first Sprint 02 transfer pilot (7/7 shared cross-engine step fixtures passing, 2,536/2,536 native actor
+          decisions matching NumPy), the same JAX-trained policy exported to JSON cleared all 32 unseen single-enemy spawns in
+          both engines — cutting clear time and damage sharply over random play:
+        </p>
+        <table className="compare">
+          <thead>
+            <tr>
+              <th scope="col">Engine / controller</th>
+              <th scope="col">Clears</th>
+              <th scope="col">Mean ticks</th>
+              <th scope="col">Mean damage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRANSFER_PILOT.map((row) => (
+              <tr key={row.engine}>
+                <th scope="row">{row.engine}</th>
+                <td>{row.clears}</td>
+                <td>{row.ticks}</td>
+                <td>{row.damage}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          On this simple single-enemy slice, random play already clears 31–32/32, so the meaningful gains are speed (128.1 →
+          79.3 ticks in Rust) and damage taken (1.438 → 0.297 hearts). Next up: challenging the frozen exported actor with
+          multiple enemies, projectiles, and obstacles, then bringing <a href="/coffeeshop/">CoffeeShop</a> experience sharing
+          onto the multi-floor stack.
         </p>
       </section>
 

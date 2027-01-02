@@ -8,7 +8,7 @@ export const PROJECTS = [
   { name: 'BluePrints', path: '/blueprints/', since: 2026, tech: 'Python, PyMuPDF, OpenCV', repo: 'BluePrints' },
   { name: 'DOOOM', path: '/dooom/', since: 2025, tech: 'Python, pygame, TypeScript', repo: 'DOOOM' },
   { name: 'CoffeeShop', path: '/coffeeshop/', since: 2026, tech: 'Python, PyTorch, NumPy', repo: 'CoffeeShop', note: '/notes/finish-line/' },
-  { name: 'Isaac-RL', path: '/isaac-rl/', since: 2026, tech: 'Python, JAX' },
+  { name: 'Isaac-RL', path: '/isaac-rl/', since: 2026, tech: 'Python, JAX, Rust' },
   { name: 'Kilnrun', path: '/kilnrun/', tech: 'Python, Numba, Gymnasium' },
   { name: 'ProjectNadir', path: '/nadir/', since: 2025, tech: 'Python, SciPy, Nevergrad', repo: 'ProjectNadir', note: '/notes/benchmark/' },
   { name: 'ZetaStar', path: '/zetastar/', since: 2026, tech: 'Python, python-sc2', repo: 'ZetaStar' },

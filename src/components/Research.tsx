@@ -23,7 +23,7 @@ const STAGES = [
     role: 'The harder world',
     result: '0/32 to 25/32',
     meaning: 'Five-room branching floors cleared by swapping only room-to-room navigation on top of a frozen combat policy. A clean-room JAX dungeon testbed built for long-horizon exploration and cross-engine transfer.',
-    status: 'Python, JAX. Source not public.',
+    status: 'Python, JAX, Rust. Source not public.',
     href: '/isaac-rl/',
     link: 'Watch the floor demo',
   },
