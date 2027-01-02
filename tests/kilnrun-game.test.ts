@@ -136,3 +136,20 @@ test('drawing between ticks moves things part of the way', () => {
   assert.ok(to > from);
   assert.ok(Math.abs(game.view.player[0] - (from + to) / 2) < 1e-6);
 });
+
+test('enemies change speed and direction gradually, whether the player moves or stands still', () => {
+  const data = JSON.parse(readFileSync(new URL('../src/data/kilnrun-replay.json', import.meta.url), 'utf8')) as Replay;
+  const open = Array.from({length: data.width * data.height}, (_, i) => [i % data.width, Math.floor(i / data.width)])
+    .filter(([x, y]) => !data.blocks.some(([bx, by]) => bx === x && by === y));
+  for (const moving of [true, false]) for (const [kind, radius] of [[0, .33], [2, .38]]) for (const [cx, cy] of open.filter((_, i) => i % 9 === 0)) {
+    const game = new KilnrunGame(data, {tick:0, player:[7.5,4.5,99,99,0], enemies:[[cx + .5, cy + .5, kind, 9, radius]], shots:[], bullets:[]});
+    let [x, y] = game.frame.enemies[0], vx = 0, vy = 0;
+    for (let t = 0; t < 400; t++) {
+      ticks(game, 1, moving ? {...idle, moveX: Math.sign(Math.round(Math.cos(t / 30))), moveY: Math.sign(Math.round(Math.sin(t / 30)))} : idle);
+      const [nx, ny] = game.frame.enemies[0];
+      const jolt = Math.hypot(nx - x - vx, ny - y - vy);
+      assert.ok(jolt < .04, `kind ${kind} from ${cx},${cy} jolts by ${jolt.toFixed(3)} at tick ${t}`);
+      [vx, vy, x, y] = [nx - x, ny - y, nx, ny];
+    }
+  }
+});
