@@ -621,3 +621,13 @@ section.kiln { padding: var(--hero); }
 canvas.ohio { background: none !important; }
 .places button { flex: 1; min-height: 44px; margin: 0; }
 .places button + button { margin-left: -1.5px; }
+
+/* Isaac-RL's wide tables, on phones. */
+@media (max-width: 620px) {
+  .compare { font-size: 0.86rem; table-layout: fixed; }
+  .compare th, .compare td { padding-right: 8px; overflow-wrap: anywhere; }
+  .compare tbody th { white-space: normal; }
+  .isaac ~ .prose .kiln-scores { table-layout: fixed; }
+  .isaac ~ .prose .kiln-scores th { white-space: normal; width: 50%; }
+  .isaac ~ .prose .kiln-scores i { display: block; height: 0.8em; }
+}

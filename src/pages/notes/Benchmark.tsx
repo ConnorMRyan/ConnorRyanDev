@@ -84,7 +84,7 @@ export default function Benchmark() {
         50 on these five problems.
       </p>
       <p>
-        The <a href="/nadir/">chart on this site</a> now comes from a new run with the fix in place. All 5,890 trials finished,
+        The <a href="/nadir/">chart on this site</a> now comes from new runs with the fix in place. All 5,890 trials finished,
         and Ellipsoid, Discus and Zakharov are back in. They test badly scaled problems, which are common in practice. Powell’s
         method solved all three in all 10 runs, in both 2 and 10 dimensions, and it still leads overall.
       </p>

@@ -409,8 +409,10 @@ export default function CoffeeShop() {
           <dd>In a kitchen where neither cook can score alone, agents that shared whole routes averaged 59 points. Agents that relearned only from their own best steps averaged 33. In an easier kitchen the order flipped: 66 points with sharing and 135 without it. Each average covers ten runs. I haven’t tested why the kitchens differ.</dd>
           <dt>In Crafter, sharing hurt</dt>
           <dd>Crafter is a small survival game where agents gather, build and fight. Over a million steps each, agents that shared scored 3.7. Agents that relearned only from their own experience scored 4.9, and agents that did neither scored 5.1. Each figure averages five runs. The likely cause is that copying four players at once blurs their habits together: agents that shared ended up close to choosing at random. I looked for that after seeing the scores, so it’s a strong hint and not proof. <a href={`${GITHUB}/CoffeeShop/blob/92c883f/results/crafter_sharing.md`}>See the full results</a>.</dd>
+          <dt>Copying only from whoever is ahead fixes some of that</dt>
+          <dd>CoffeeShop now has a gate: an agent copies a peer only at something that peer is measurably better at, and only while copying pays off. In a small world where nobody is ahead, copying everyone scored 68%, the gate scored 89% and agents that never copied scored 94%. Where one agent knew the way, the gate passed it on just as well as copying everyone did, 61% each. It isn’t a cure-all: copying everyone did better in a trap maze, 57% to 44%. These are averages over 16 runs in toy worlds, so they don’t yet say what the gate does in Crafter. <a href={`${GITHUB}/CoffeeShop/blob/01081a7/results/gate.md`}>See the full results</a>.</dd>
           <dt>One bad agent can spoil it</dt>
-          <dd>When one agent lied about its rewards, the two safeguards in the paper draft didn’t reliably stop it. Trusting others only when copying them pays off worked better, but it gives up too early on skills that are slow to learn.</dd>
+          <dd>When one agent lied about its rewards, the two safeguards in the paper draft didn’t reliably stop it. Trusting others only when copying them pays off worked better, but it gives up too early on skills that are slow to learn. In later tests the gate beat it against a liar that joined halfway, 54% to 45%, but lost badly against one that was there from the start, 4% to 36%.</dd>
           <dt>Learned openness mostly guards against late lies</dt>
           <dd>The paper’s idea is that agents do better when each one sets its own openness from how unsure it is. As first written, that rule lost to the best fixed setting. Made ten times faster, it won on average over five maze tests, finishing at 88% against 61%, but only because agents had stopped listening by the time a liar turned up. In a trap maze, a fixed setting did better, 93% to 65%. Lowering everyone’s openness on a set schedule stopped late lies just as well. <a href={`${GITHUB}/CoffeeShop/blob/master/results/learned_openness.md`}>See the full results</a>.</dd>
         </dl>
@@ -420,11 +422,11 @@ export default function CoffeeShop() {
         <h2>Where the project stands</h2>
         <dl>
           <dt>Built so far</dt>
-          <dd>The critic, the priority buffer, a PPO agent, openness-weighted imitation, three defenses against bad agents, a population diversity metric, and wrappers for Overcooked, Crafter and NetHack.</dd>
+          <dd>The critic, the priority buffer, a PPO agent, openness-weighted imitation, several defenses against bad agents, the gate, a population diversity metric, and wrappers for Overcooked, Crafter, NetHack and Isaac-RL.</dd>
           <dt>Still to prove</dt>
           <dd>The main claim in the paper draft: that agents do better when openness rises with their own uncertainty than when it’s fixed. The first test, in small mazes, gives it only narrow support, and it hasn’t been compared in a bigger world yet. Crafter tested only a fixed openness. The adaptive demo above uses a simpler rule of its own.</dd>
           <dt>Next</dt>
-          <dd>Try a gate in Crafter, where an agent copies a peer only while that peer is ahead, and find out why sharing helps in one Overcooked kitchen and not the other. I’m also building <a href="/isaac-rl/">Isaac-RL</a>, a fast JAX and Rust dungeon testbed for long-horizon exploration and cross-engine transfer.</dd>
+          <dd>Find out whether the gate holds up in Crafter, and why sharing helps in one Overcooked kitchen and not the other. I’m also building <a href="/isaac-rl/">Isaac-RL</a>, a fast JAX and Rust dungeon testbed for long-horizon exploration and cross-engine transfer.</dd>
         </dl>
         <p>
           See the <a href={`${GITHUB}/CoffeeShop`}>code on GitHub</a> or read{' '}

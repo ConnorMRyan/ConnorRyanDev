@@ -236,8 +236,16 @@ export default function IsaacRL() {
           Both PPO seeds beat the old macro and their own dominant horizontal-kite macro by 9–10 clears (29–30/32 on
           obstructed layouts vs 17–20/32 for fixed macros) with identical clear/fail outcomes on all 64 paired layouts across
           JAX and Rust. Even so, a counterfactual probe showed both policies still lean heavily on horizontal kiting
-          (0/72 initial-aim switches) — so the next gate adds ranged shooting enemies to both engines with four-direction
-          aim and projectile-dodge audits before scaling to multi-floor <a href="/coffeeshop/">CoffeeShop</a> sharing.
+          (0/72 initial-aim switches).
+        </p>
+        <h3>Then the enemies started shooting back</h3>
+        <p>
+          Both engines now have flying enemies that fire aimed shots. A policy trained against them cleared 61 of 64 held-out
+          layouts in JAX and in Rust, and it started to dodge live bullets. It still didn’t learn to aim: it flew to the left
+          wall and fired right, which was enough to win. Putting pits between the player and the enemies blocked that trick, and
+          the best policy fell to 44 of 64. A simple script that aims by looking only at the pits cleared 51, so learning to aim
+          at the enemy itself is still unsolved. Next is a fair test of a network that reads each enemy separately, against the
+          current one at the same size and training budget.
         </p>
       </section>
 
