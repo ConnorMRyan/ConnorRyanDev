@@ -52,7 +52,13 @@ export default function Kilnrun() {
       <section className="prose">
         <h2>Where it’s going</h2>
         <p>
-          The single-room tests are finished, and their rules are frozen so that scores stay comparable. Where{' '}
+          The single-room tests are finished, and their rules are frozen so that scores stay comparable. The next step up is a small
+          floor with one fight, an item to pick up and a boss. The scripted bot wins 81% of 1,000 unseen ones, and the random player
+          wins none. In the first short training runs, PPO learned to fetch the item but hasn’t beaten the boss, so there’s a real
+          challenge waiting.
+        </p>
+        <p>
+          Where{' '}
           <a href="/isaac-rl/">Isaac-RL</a> stress-tests RL on branching multi-room dungeons, doorway navigation, and
           cross-engine transfer, Kilnrun stays the clean, minimalist single-room benchmark. Next, I want to use
           Kilnrun to test whether agents that share experience, as they do in <a href="/coffeeshop/">CoffeeShop</a>, learn
