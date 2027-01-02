@@ -13,7 +13,7 @@ dependencies are React and a font.
 | [DOOOM](https://connorryan.dev/dooom/) | A raycasting shooter that writes its own pixels | `src/dooom/` |
 | [BluePrints](https://connorryan.dev/blueprints/) | A viewer for geometry extracted from a PDF, with snapping and measuring | `src/components/Plan.tsx` |
 | [ZetaStar](https://connorryan.dev/zetastar/) | A StarCraft II game replayed from its replay file | `src/components/Battle.tsx` |
-| [PokeMaven and NigiriMon](https://connorryan.dev/nigirimon/) | A Java battle engine, and its TypeScript port to play in the browser. It can also read creatures from a visitor’s own game files, without uploading it | `src/nigirimon/`, `src/nigirimon/rom/` |
+| [PokeMaven and NigiriMon](https://connorryan.dev/nigirimon/) | A Java battle engine, and its TypeScript port to play in the browser. It can also read creatures from a visitor’s own game files, without uploading them | `src/nigirimon/`, `src/nigirimon/rom/` |
 
 Each project page is wrapped in `src/components/ProjectFrame.tsx`, which shows the tools, source link and related note from
 `src/projects.ts`. Type sizes and spacing are the `--h1` to `--section` values at the top of `src/index.css`.

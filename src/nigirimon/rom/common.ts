@@ -20,6 +20,8 @@ export interface Game {
   id: string;
   species: Species[];
   art: Map<string, Art>;
+  /** Set when nobody has checked the reader against a real copy of this game. */
+  untried?: boolean;
 }
 
 /** Reads numbers from the file, and refuses to look outside it. */
@@ -108,19 +110,22 @@ export function drawTiles(packed: Uint8Array, firstTile: number, pixels: Uint8Ar
 /**
  * Game Boy pictures have four colors and no see-through one. This clears the background,
  * which is whatever part of the lightest color touches the edge, and keeps the rest as a fifth color.
+ * Creatures seen from behind are cut off at the bottom, so nothing gets in from there.
  */
-export function cutOut(size: number, pixels: Uint8Array, colors: Uint8Array): Picture {
+export function cutOut(size: number, pixels: Uint8Array, colors: Uint8Array, behind = false): Picture {
+  let floor = size - 1;
+  if (behind) while (floor > 0 && !pixels.subarray(floor * size, (floor + 1) * size).some((c) => c)) floor--;
   const outside = new Uint8Array(pixels.length);
   const queue: number[] = [];
   const visit = (x: number, y: number) => {
     const i = y * size + x;
-    if (x < 0 || y < 0 || x >= size || y >= size || outside[i] || pixels[i]) return;
+    if (x < 0 || y < 0 || x >= size || y > floor || outside[i] || pixels[i]) return;
     outside[i] = 1;
     queue.push(i);
   };
   for (let k = 0; k < size; k++) {
     visit(k, 0);
-    visit(k, size - 1);
+    if (!behind) visit(k, floor);
     visit(0, k);
     visit(size - 1, k);
   }
@@ -135,7 +140,7 @@ export function cutOut(size: number, pixels: Uint8Array, colors: Uint8Array): Pi
   const palette = new Uint8Array(15);
   palette.set(colors.subarray(0, 12));
   palette.set(colors.subarray(0, 3), 12);
-  return { size, palette, pixels: pixels.map((c, i) => c || (outside[i] ? 0 : 4)) };
+  return { size, palette, pixels: pixels.map((c, i) => c || (outside[i] || i >= (floor + 1) * size ? 0 : 4)) };
 }
 
 /** Matchups since the second generation, up to the fifth. Anything left out is neutral. */

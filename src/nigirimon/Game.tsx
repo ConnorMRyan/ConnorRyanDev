@@ -56,7 +56,7 @@ export default function Game() {
   return (
     <CastContext value={cast}>
       <ArtContext value={rom?.art}>
-        <Table key={cast.id} switched={switched} loader={<Loader loaded={rom?.species.length} onLoad={load} />} />
+        <Table key={cast.id} switched={switched} loader={<Loader loaded={rom} onLoad={load} />} />
       </ArtContext>
     </CastContext>
   );

@@ -134,7 +134,8 @@ export default function NigiriMon() {
         <p>
           Your file stays with you. The page that reads it has no code for sending data, and its security policy tells the
           browser to refuse any connection it tries to open. The file is also treated as untrusted: every read is checked against its bounds, and a
-          damaged creature is skipped. The tests run on made-up files, so nothing from a real game is part of this site.
+          damaged creature is skipped. The tests run on made-up files, so nothing from a real game is part of this site. The readers have also been checked
+          against real copies of Red, Crystal, Emerald, Platinum, Black and Black 2. With any other game, the page tells you it hasn’t been.
         </p>
       </section>
     </ProjectFrame>

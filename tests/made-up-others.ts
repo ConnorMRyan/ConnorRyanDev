@@ -143,8 +143,8 @@ export function madeUpRed(): Uint8Array {
   }
   for (let i = 0; i < 55; i++) w.put(0x13773 + i, [i + 2]);
 
-  // One evolution, then move 3 at level 10, 5 at level 20 and 40 at level 60.
-  w.put(0x3c000 - 0x100, [2, 5, 1, 9, 0, 10, 3, 20, 5, 60, 40, 0]);
+  // One evolution, then move 3 at level 10, 5 at level 20 and 40 at level 127, which edited copies use for "never".
+  w.put(0x3c000 - 0x100, [2, 5, 1, 9, 0, 10, 3, 20, 5, 127, 40, 0]);
   for (let p = 0; p < 190; p++) w.u16(0x3b05c + p * 2, addressOf(0x3c000 - 0x100));
 
   // Everyone uses palette 1: white, red, blue, black.

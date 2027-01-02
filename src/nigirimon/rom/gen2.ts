@@ -76,11 +76,11 @@ function pictureBank(bank: number, crystal: boolean): number {
   return ({ 0x13: 0x1f, 0x14: 0x20, 0x1f: 0x2e } as Record<number, number>)[bank] ?? bank;
 }
 
-function picture(rom: Reader, at: number, crystal: boolean, tiles: number, colors: Uint8Array): Picture {
+function picture(rom: Reader, at: number, crystal: boolean, tiles: number, colors: Uint8Array, behind = false): Picture {
   const from = inBank(pictureBank(rom.u8(at), crystal), rom.u16(at + 1));
   const planes = unpackGen2(rom, from, tiles * tiles * 16);
   if (planes.length < tiles * tiles * 16) throw new RomError('A picture is too small.');
-  return cutOut(tiles * 8, columnTiles(planes, tiles), colors);
+  return cutOut(tiles * 8, columnTiles(planes, tiles), colors, behind);
 }
 
 /** Moves learned by level 50. Evolutions come first in the list and are skipped. */
@@ -92,7 +92,7 @@ function learned(rom: Reader, table: number, index: number): number[] {
   }
   const moves: number[] = [];
   for (at += 1; rom.u8(at) !== 0; at += 2) {
-    if (rom.u8(at) > 100 || rom.u8(at + 1) > MOVES || moves.length > 40) throw new RomError('A list of moves makes no sense.');
+    if (rom.u8(at + 1) > MOVES || moves.length > 40) throw new RomError('A list of moves makes no sense.');
     if (rom.u8(at) <= LEVEL) moves.push(rom.u8(at + 1));
   }
   return moves;
@@ -133,7 +133,7 @@ export async function readGen2(bytes: Uint8Array, id: string): Promise<Game> {
     const pictures = n === LETTERS ? own(LETTER_PICTURES) : own(PICTURES) + (n - 1) * 6;
     const art = {
       front: picture(rom, pictures, crystal, tiles, palette),
-      back: picture(rom, pictures + 3, crystal, 6, palette),
+      back: picture(rom, pictures + 3, crystal, 6, palette, true),
     };
     const taught = machines === undefined ? [] : range(0, MACHINES - 1).filter((i) => (rom.u8(row + 24 + (i >> 3)) >> (i & 7)) & 1).map((i) => rom.u8(machines + i));
     const known = [...learned(rom, learnsets, n - 1), ...taught];

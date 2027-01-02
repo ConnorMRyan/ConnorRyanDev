@@ -116,7 +116,10 @@ export function unpackPicture(rom: Reader, at: number): { tiles: number; pixels:
   return { tiles, pixels: columnTiles(planes, tiles) };
 }
 
-/** Pictures don't say which bank they are in. The game works it out from the creature's place. */
+/**
+ * Pictures don't say which bank they are in. The game works it out from the creature's place.
+ * Only the front has its size recorded, as a check.
+ */
 function picture(rom: Reader, place: number, address: number, size: number | undefined, colors: Uint8Array): Picture {
   const usual = place === 0x15 ? 1 : place === 0xb6 ? 0xb : place < 0x1f ? 0x9 : place < 0x4a ? 0xa : place < 0x74 ? 0xb : place < 0x99 ? 0xc : 0xd;
   for (const bank of new Set([usual, 1, 0x9, 0xa, 0xb, 0xc, 0xd])) {
@@ -124,7 +127,7 @@ function picture(rom: Reader, place: number, address: number, size: number | und
       const at = inBank(bank, address);
       if (size !== undefined && rom.u8(at) !== size) continue;
       const { tiles, pixels } = unpackPicture(rom, at);
-      return cutOut(tiles * 8, pixels, colors);
+      return cutOut(tiles * 8, pixels, colors, size === undefined);
     } catch (error) {
       if (!(error instanceof RomError)) throw error;
     }
@@ -141,7 +144,7 @@ function learned(rom: Reader, table: number, index: number): number[] {
   }
   const moves: number[] = [];
   for (at += 1; rom.u8(at) !== 0; at += 2) {
-    if (rom.u8(at) > 100 || rom.u8(at + 1) > MOVES || moves.length > 40) throw new RomError('A list of moves makes no sense.');
+    if (rom.u8(at + 1) > MOVES || moves.length > 40) throw new RomError('A list of moves makes no sense.');
     if (rom.u8(at) <= LEVEL) moves.push(rom.u8(at + 1));
   }
   return moves;

@@ -40,6 +40,9 @@ const GAMES: readonly Entry[] = [
     .map(([id, code]): Entry => ({ id, at: DS_CODE, code, size: [1, 512], read: readGen5 })),
 ];
 
+/** The games whose real copies have been read and looked over. The others are only known from made-up files. */
+const TRIED: ReadonlySet<string> = new Set(['red', 'crystal', 'emerald', 'platinum', 'black', 'black2']);
+
 export async function readGame(file: Blob): Promise<Game> {
   const head = new Uint8Array(await file.slice(0, HEAD).arrayBuffer());
   if (head[0] === 0x50 && head[1] === 0x4b) throw new RomError('That’s a zip file. Unzip it first, then choose the game file inside.');
@@ -47,5 +50,5 @@ export async function readGame(file: Blob): Promise<Game> {
   if (!game) throw new RomError('That isn’t a file this page can read. It understands the US versions of Red, Blue, Yellow, Gold, Silver, Crystal, Emerald, Diamond, Pearl, Platinum, HeartGold, SoulSilver, and both pairs of Black and White.');
   if (file.size < game.size[0] * MIB) throw new RomError('That file is too small to be a complete copy of the game.');
   if (file.size > game.size[1] * MIB) throw new RomError('That file is too big to be this game.');
-  return game.read(file, game.id);
+  return { ...(await game.read(file, game.id)), untried: !TRIED.has(game.id) };
 }

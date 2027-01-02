@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createMonster, effectiveness, isSpecial, rollDamage, type Move } from '../src/nigirimon/engine.ts';
-import { Reader, RomError, unpack, type Picture } from '../src/nigirimon/rom/common.ts';
+import { cutOut, Reader, RomError, unpack, type Picture } from '../src/nigirimon/rom/common.ts';
 import { unpackPicture } from '../src/nigirimon/rom/gen1.ts';
 import { unpackGen2 } from '../src/nigirimon/rom/gen2.ts';
 import { readGame } from '../src/nigirimon/rom/index.ts';
@@ -32,9 +32,27 @@ test('first generation: all three ways of packing a picture unpack', () => {
   }
 });
 
+test('a light body that runs off the bottom is kept when seen from behind', () => {
+  // An arch: dark sides and top around a light middle, open below, with an empty last row.
+  const pixels = Uint8Array.from([
+    0, 0, 0, 0, 0, 0,
+    0, 3, 3, 3, 3, 0,
+    0, 3, 0, 0, 3, 0,
+    0, 3, 0, 0, 3, 0,
+    0, 3, 0, 0, 3, 0,
+    0, 0, 0, 0, 0, 0,
+  ]);
+  const middle = (behind: boolean) => cutOut(6, pixels, new Uint8Array(12), behind).pixels;
+  assert.equal(middle(true)[4 * 6 + 2], 4);
+  assert.equal(middle(true)[4 * 6], 0, 'beside it is still see-through');
+  assert.equal(middle(true)[5 * 6 + 2], 0, 'so is the empty row');
+  assert.equal(middle(false)[4 * 6 + 2], 0, 'from the front it is background');
+});
+
 test('first generation: a whole game', async () => {
   const game = await read(madeUpRed());
   assert.equal(game.id, 'red');
+  assert.equal(game.untried, false);
   assert.equal(game.species.length, 151);
   const [one, two] = game.species;
   assert.equal(one.name, 'Bun Ab', 'names follow the game’s own order');
@@ -88,6 +106,7 @@ test('second generation: a whole game', async () => {
 for (const kind of ['platinum', 'diamond'] as const) {
   test(`fourth generation: a whole game, laid out like ${kind}`, async () => {
     const game = await read(madeUpDs4(kind));
+    assert.equal(game.untried, kind === 'diamond', 'only checked with a real Platinum');
     assert.equal(game.species.length, FILLED, 'empty creatures are skipped');
     const [one, two] = game.species;
     assert.equal(one.name, 'Bun Ab');

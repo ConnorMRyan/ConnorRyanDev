@@ -3,7 +3,7 @@ import { RomError, type Game } from './rom/common.ts';
 import { readGame } from './rom/index.ts';
 
 /** Takes a visitor's own game file and reads it here, in their browser. The file is never kept or sent. */
-export default function Loader({ loaded, onLoad }: { loaded?: number; onLoad: (game: Game | undefined) => void }) {
+export default function Loader({ loaded, onLoad }: { loaded?: Game; onLoad: (game: Game | undefined) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -59,7 +59,8 @@ export default function Loader({ loaded, onLoad }: { loaded?: number; onLoad: (g
     <div className={`loader${over ? ' over' : ''}`}>
       {loaded ? (
         <p>
-          Playing with {loaded} creatures from your own file. They’ll be gone when you reload, so load it again to continue a run.{' '}
+          Playing with {loaded.species.length} creatures from your own file. They’ll be gone when you reload, so load it again to continue a run.{' '}
+          {loaded.untried && 'This page hasn’t been tested with a real copy of this game yet, so something may look wrong. '}
           <button onClick={() => onLoad(undefined)}>Back to sushi</button>
         </p>
       ) : (
