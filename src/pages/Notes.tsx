@@ -35,6 +35,11 @@ export const NOTES = [
     title: 'The job that ran forever',
     text: 'When a worker died halfway through a simulation, its job said “Running” for good. Now another attempt starts within about half a minute.',
   },
+  {
+    path: '/notes/game-files/',
+    title: 'Five generations, no instructions',
+    text: 'My battle game can play with creatures from your own game files. Each generation stores them differently, and the page can’t trust any of it.',
+  },
 ] as const;
 
 export const NEWEST_NOTES = [...NOTES].reverse();
@@ -43,7 +48,7 @@ export default function Notes() {
   return (
     <section className="notes">
       <h1>Engineering notes</h1>
-      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, a teacher whose every lesson was the same, a dial that wasn’t doing its job, and a job that nobody was running.</p>
+      <p>The detective work behind the projects: a score that broke its own rules, a search that had to learn what “close” means, a benchmark that failed its best contender, a perfect test score that hid two bugs, a teacher whose every lesson was the same, a dial that wasn’t doing its job, a job that nobody was running, and five kinds of game file with no guide to any of them.</p>
       <ul>
         {NEWEST_NOTES.map((n) => (
           <li key={n.path}>

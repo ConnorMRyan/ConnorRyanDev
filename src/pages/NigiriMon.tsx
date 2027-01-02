@@ -119,7 +119,7 @@ export default function NigiriMon() {
         <p>
           The browser version can also play with creatures from your own copy of a Pokémon game, from the first generation to
           the fifth. None of these files comes with a guide to its contents, and each generation stores things differently, so
-          each has its own reader.
+          each has its own reader. <a href="/notes/game-files/">The notes tell how they work</a>.
         </p>
         <ul>
           <li><b>Game Boy.</b> Pictures are packed bit by bit, in two layers that can depend on each other. Some tables are found by their shape, such as rows numbered 1 to 151.</li>

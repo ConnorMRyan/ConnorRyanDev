@@ -83,6 +83,11 @@ export const PAGES = [
     description: 'A worker died halfway through a job, and nothing noticed. How a heartbeat and one careful database update bring lost work back.',
   },
   {
+    path: '/notes/game-files/',
+    title: 'Five generations, no instructions | Connor Ryan',
+    description: 'How a web page reads creatures from five generations of game files, each with its own format, without trusting or uploading any of them.',
+  },
+  {
     path: '/notes/port/',
     title: '300 passing tests, and what they couldn’t see | Connor Ryan',
     description: 'A game rebuilt in TypeScript matched its Java original on all 300 attacks, and two bugs in the original stayed out of sight.',

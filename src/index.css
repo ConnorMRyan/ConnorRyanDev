@@ -280,6 +280,16 @@ code { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
 .sides thead th { border: 0; padding-top: 0; font-weight: 500; color: var(--muted); font-size: 0.95rem; }
 .sides tbody th { font-weight: 600; }
 .sides td:nth-child(n + 3) { font-weight: 700; }
+.sides.formats :is(th, td) { font-weight: inherit; width: auto; }
+.sides.formats th:first-child { font-weight: 600; width: 16%; }
+.layers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.layers li, .note-body .layers li { margin: 0; }
+.layers svg { display: block; width: 100%; border: 1px solid var(--line); margin-bottom: 10px; }
+.layers b, .layers span { display: block; }
+.layers span { color: var(--muted); font-size: 0.95rem; }
+.layers.on-color { grid-template-columns: repeat(2, minmax(0, 220px)); }
+.layers.on-color svg { background: #5fa8d8; }
+@media (max-width: 640px) { .layers { grid-template-columns: 1fr 1fr; } }
 .note-body { max-width: 712px; margin-top: 12px; }
 .note-body h2 { font-size: var(--h3); margin: 1.8em 0 0.5em; }
 .note-body p { margin: 0 0 1em; }
